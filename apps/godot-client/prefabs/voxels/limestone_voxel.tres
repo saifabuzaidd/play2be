@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://yyb8dcwv81cv"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_00cul"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k54tj"]
+albedo_color = Color(0.9137255, 0.9254902, 0.9372549, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp4qo"]
+material = SubResource("StandardMaterial3D_k54tj")
+
+[resource]
+script = ExtResource("1_00cul")
+id = "limestone"
+display_name = "حجر جيري أبيض"
+item_drop_id = "limestone_item"
+mesh = SubResource("BoxMesh_pp4qo")
+hardness = 2

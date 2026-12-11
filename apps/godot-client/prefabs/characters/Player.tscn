@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dhil6232mhdox"]
+
+[ext_resource type="Script" uid="uid://cexo1ompbbgdx" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="PackedScene" uid="uid://cjokvgeajllcj" path="res://prefabs/props/PalmDesert.tscn" id="2_75vfm"]
+[ext_resource type="PackedScene" uid="uid://dq3kdohqk1r3s" path="res://prefabs/props/TreeFall.tscn" id="3_0owmy"]
+[ext_resource type="PackedScene" uid="uid://biliyfwbp8hsd" path="res://prefabs/props/TreeOak.tscn" id="4_qek5x"]
+[ext_resource type="PackedScene" uid="uid://dek4uf2jdvx4" path="res://prefabs/props/FenceCorner.tscn" id="5_5gtgg"]
+[ext_resource type="PackedScene" uid="uid://b2incqin6qfgy" path="res://prefabs/props/CampfireBricks.tscn" id="6_h17s1"]
+[ext_resource type="PackedScene" uid="uid://detdek57ogj2h" path="res://assets/models/characters/character-e.glb" id="7_0owmy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8im1r"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1796092493]
+script = ExtResource("1_8afob")
+palm_scene = ExtResource("2_75vfm")
+fall_tree_scene = ExtResource("3_0owmy")
+oak_tree_scene = ExtResource("4_qek5x")
+palm_desert_scene = ExtResource("2_75vfm")
+fence_scene = ExtResource("5_5gtgg")
+campfire_scene = ExtResource("6_h17s1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=274616216]
+shape = SubResource("CapsuleShape3D_8im1r")
+
+[node name="character-e2" parent="." unique_id=496102783 instance=ExtResource("7_0owmy")]
+transform = Transform3D(-0.7, 0, -6.119594e-08, 0, 0.7, 0, 6.119594e-08, 0, -0.7, 0, -1, 0.015)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1427130885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=2035754610]
+
+[node name="InteractionRay" type="RayCast3D" parent="SpringArm3D/Camera3D" unique_id=953190200]
+target_position = Vector3(0, 0, -5)
+collision_mask = 5

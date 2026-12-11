@@ -1,0 +1,72 @@
+[gd_scene format=4 uid="uid://wfy07ieg1yt0"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_gr8sn"]
+[ext_resource type="PackedScene" uid="uid://c2exp2cdmmt3w" path="res://assets/models/kenney_nature_kit/plant_flatTall.glb" id="2_etvvw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7bk37"]
+resource_name = "leafsGreen"
+albedo_color = Color(0.4376298, 0.90041584, 0.8381871, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jdd3g"]
+_surfaces = [{
+"aabb": AABB(-0.13582781, 1.2127739e-31, -0.13582781, 0.27165562, 0.28430942, 0.27165562),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAAACAAoAAgAAAAoAAAADAAEACwAJAAMACQALAAMAAwAJAAYACQADAAYAAAADAAYAAwAAAAYAAAAGAAoABgAAAAoAAwAAAAQAAAACAAQAAgAMAAoADAACAAoAAgAMAA0ADAACAA0ACgAFAAwABQAKAAwAAAAEAA4ABAAAAA4ADgAPAAQADwAOAAQACAAOAAAADgAIAAAAAQAQAAAAEAABAAAAAQARABAAEQABABAAAAAHABAABwAAABAA"),
+"lods": [0.03560145, PackedByteArray("AAABAAIAAAAHAAEABwAAAAEAAAACAAQABAAIAAAACAAEAAAAAAACAAUAAgAAAAUAAAADAAEAAwAAAAQABgAAAAUAAAAGAAUAAwAAAAYAAAADAAYACQADAAYAAwAJAAYA"), 0.08002779, PackedByteArray("AAABAAIAAAADAAEAAAACAAQAAwAAAAQAAAACAAUAAgAAAAUAAwAAAAYAAAADAAYAAAAGAAUABgAAAAUA")],
+"name": "leafsGreen",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("/3/Bof9/AAAdvgAA/38AAP9/AAAdvgAA/38AAOFBAADhQQAA/38AAP9///8N3wAA/3////EgAAAN333L/38AAPEgfcv/fwAA/38JVFU2AAD/f33L/38AAP9/7GYAAAAA/38JVKnJAAD/f+xm//8AAFU2zEL/fwAAAADQUf9/AACpycxC/38AAP//0FH/fwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5rx67"]
+resource_name = "plant_flatTall_Mesh plant_flatTall"
+_surfaces = [{
+"aabb": AABB(-0.13582781, 1.2127739e-31, -0.13582781, 0.27165562, 0.28430942, 0.27165562),
+"attribute_data": PackedByteArray("/3+XNuyrV5ITVFeS/3+XNuyrV5ITVFeSHb6OjP9/vjMN3wAA8SAAAOFBjoz/f74zHb6OjA3fAADxIAAA4UGOjBNUV5L/f5c27KtXkv9/lzbsq1eSE1RXkv9/vjMN39QcHb6OjOFBjozxINQcDd/UHP9/vjMdvo6M8SDUHOFBjoxVNmpeVTZqXv//ol+pyeBnVTbgZwAAol///6JfqcngZ1U24GcAAKJfqclqXv//C1T/f9QcAAALVKnJal7//wtU/3/UHAAAC1Q="),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAIgAYACMAIwAYABYAFgAXACMAJAAaABYAFgAZACQAJQAkABkAHQAmACcAHQAnABwAGwAcACcAHgAoABwAHwAcACgAKAApAB8AAwAEAAUABgAqACsAKgAGACwALAAIACoABgAHACwABwAJACwABwAKAAkACgAgAAkALQAgAAoALgAMAC8ADAAuADAADQAwAC4ACwAMADAADgALADAADwALAA4AIQAPAA4AIQAxAA8AEAARABIAEwAUABUA"),
+"lods": [0.03560145, PackedByteArray("AAABAAIAFgAXABgAGQAaABYAGwAcAB0AHgAfABwAAwAEAAUABgAHAAgABwAJAAgABwAKAAkACgAgAAkACwAMAA0ADgALAA0ADwALAA4AIQAPAA4AEAARABIAEwAUABUA"), 0.08002779, PackedByteArray("AAABAAIAAwAEAAUABgAHAAgABwAJAAgABwAKAAkACwAMAA0ADgALAA0ADwALAA4AEAARABIAEwAUABUA")],
+"material": SubResource("StandardMaterial3D_7bk37"),
+"name": "leafsGreen",
+"primitive": 3,
+"uv_scale": Vector4(10.695103, 20.386568, 0, 0),
+"vertex_count": 50,
+"vertex_data": PackedByteArray("/3/Bof9/i6EdvgAA/3+Lof9/AAAdvouh/3/Bof9/i6H/fwAAHb6LoeFBAAD/f4uh/38AAB2+/7//f8Gh/3//v/9///8N3/+//3////Eg/7//fwAA4UH/v/9/waH/fwAA/38AAB2+AAD/f///Dd8AAP9////xIAAA/38AAOFBAAD/fwAA4UFE4P9/waH/f0Tg4UEAAP9/ROD/f8Gh/39E4P9/AADhQUTgHb4AAP9/ROD/f8Gh/38AgA3ffcv/fwCAHb4AAP9/AIDhQQAA/38AgPEgfcv/fwCADd99y/9/AAD/f8Gh/38AAB2+AAD/fwAA8SB9y/9/AADhQQAA/38AAP9/CVRVNv+//38JVFU2AAD//9BR/38AgKnJzEL/fwCAVTbMQv9/AIAAANBR/38AgP//0FH/fwAAqcnMQv9/AABVNsxC/38AAAAA0FH/fwAA/38JVKnJ/7//f+xm////v/9/fcv/f/+//3/sZgAA/7//fwlUqckAAP9/7Gb//wAA/399y/9/AAD/f+xmAAAAANemdxvXpncb16Z3G3ebJtl3mybZd5sm2f9/////f////3////9/////f////7//f/+//3//v/9//7//f/+//3+6hW3suoVt7LqFbeyRk7sFkZO7BZGTuwX/f////3////9/////f////3///////3////9/////f////3////9//3////+//3//f////3////9/////f///////f////3////9/////f/9/////f////3////9/////v/9//7//f/+//3//v/9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_jdd3g")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gr8sn"]
+resource_name = "leafsGreen"
+albedo_color = Color(0.4376298, 0.90041584, 0.8381871, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_etvvw"]
+size = Vector3(0.27165562, 0.28430942, 0.27165562)
+
+[node name="plant_flatTall" type="StaticBody3D" unique_id=911216628]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+script = ExtResource("1_gr8sn")
+custom_item_drop_id = "papyrus_plant"
+metadata/category = "PLANT"
+metadata/healing_type = "DIGESTIVE"
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=891051054 instance=ExtResource("2_etvvw")]
+
+[node name="plant_flatTall2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1866901738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_5rx67")
+surface_material_override/0 = SubResource("StandardMaterial3D_gr8sn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1985342775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14215471, 0)
+shape = SubResource("BoxShape3D_etvvw")

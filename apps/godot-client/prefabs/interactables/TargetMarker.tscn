@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ptymdw5tqqyr"]
+
+[ext_resource type="Script" uid="uid://r6pbx0d8ca6r" path="res://scripts/ui/target_marker.gd" id="1_1h6vh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8im1r"]
+transparency = 1
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8im1r"]
+material = SubResource("StandardMaterial3D_8im1r")
+
+[node name="TargetMarker" type="Node3D" unique_id=1746680895]
+script = ExtResource("1_1h6vh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2070021411]
+mesh = SubResource("CylinderMesh_8im1r")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=435237379]
+shadow_enabled = true

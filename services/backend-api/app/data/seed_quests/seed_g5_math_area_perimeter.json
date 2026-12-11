@@ -1,0 +1,203 @@
+{
+  "quest_id": "seed_g5_math_area_perimeter",
+  "title": "المحيط والمساحة",
+  "description": "المسلة محتاجة سور حواليها. ابنِ شكل مقفول بمحيط محدد وقارن عدد الأحجار.",
+  "category": "GEOMETRIC_ARCHITECTURE",
+  "meta": {
+    "title": "المحيط والمساحة",
+    "category": "GEOMETRIC_ARCHITECTURE",
+    "complexity_level": "MEDIUM",
+    "core_concept": "المحيط هو مجموع أطوال الأضلاع، والمساحة عدد المربعات جوه الشكل.",
+    "icon_id": "icon_default",
+    "grade_id": "g5",
+    "subject_id": "math",
+    "grade_name_ar": "الصف الخامس الابتدائي"
+  },
+  "skill_rewards": {
+    "engineering": 6,
+    "logic": 6,
+    "creativity": 3,
+    "mathematics": 9,
+    "planning": 5
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "obelisk_main",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "statue_obelisk",
+        "grid_position": {
+          "x": 3,
+          "y": 0.0,
+          "z": 3
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "rock_smalla",
+        "grid_position": {
+          "x": -3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "sandstone",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "limestone",
+        "grid_position": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 1200,
+    "allowed_zones": [
+      "obelisk_main"
+    ],
+    "forbidden_items": [
+      "basalt"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "المحيط هو مجموع أطوال الأضلاع، والمساحة عدد المربعات جوه الشكل.",
+    "global_success_message": "ممتاز! المحيط اتحسب صح وسورك مقفول.",
+    "misconceptions_map": {
+      "basalt": "تغيير نوع الحجر مايغيّرش المحيط، المحيط بيتحسب من الأضلاع."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "المحيط هو مجموع كل الأضلاع."
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "لو في ضلع ناقص يبقى الشكل مش مقفول."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "GEOMETRY_BUILD",
+      "title": "ابنِ سور مقفول",
+      "description": "ابنِ مربع بمحيط 8 وحدات.",
+      "payload": {
+        "required_items": [
+          {
+            "id": "sandstone",
+            "count": 8
+          }
+        ],
+        "geometry_rules": {
+          "is_closed_shape": true,
+          "expected_perimeter": 8
+        },
+        "validation_error_text": "📐 السور لسه مفتوح، اقفل الضلع الناقص."
+      },
+      "id": "step_1_geometry_build"
+    },
+    {
+      "type": "MEASURE_BALANCE",
+      "title": "قارن الأحجار",
+      "description": "حط الأحجار بنسبة 1 إلى 2.",
+      "payload": {
+        "mode": "RATIO",
+        "zones": [
+          {
+            "zone_id": "zone_a",
+            "label": "حجر رملي",
+            "anchor_entity": "statue_obelisk",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "item_ids": [
+              "sandstone"
+            ],
+            "target_count": 2
+          },
+          {
+            "zone_id": "zone_b",
+            "label": "جير",
+            "anchor_entity": "rock_smalla",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "item_ids": [
+              "limestone"
+            ],
+            "target_count": 4
+          }
+        ],
+        "ratio": [
+          1,
+          2
+        ]
+      },
+      "id": "step_2_measure_balance"
+    },
+    {
+      "type": "SEQUENCE_ORDER",
+      "title": "رتّب البناء",
+      "description": "اتحرك للمكانين بالترتيب.",
+      "payload": {
+        "mode": "ACTIVATE",
+        "reset_on_error": true,
+        "activation_radius": 3.5,
+        "sequence": [
+          {
+            "step_id": "s1",
+            "label": "ابدأ من الركن",
+            "target_entity": "statue_obelisk",
+            "anchor_index": 0
+          },
+          {
+            "step_id": "s2",
+            "label": "كمّل للضلع التاني",
+            "target_entity": "rock_smalla",
+            "anchor_index": 0
+          }
+        ]
+      },
+      "id": "step_3_sequence_order"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 15
+    }
+  ]
+}

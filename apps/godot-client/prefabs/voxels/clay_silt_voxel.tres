@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://dxorh7bnhwj3j"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_efmj8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15esm"]
+albedo_color = Color(0.36078432, 0.23921569, 0.18039216, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtxcu"]
+material = SubResource("StandardMaterial3D_15esm")
+
+[resource]
+script = ExtResource("1_efmj8")
+id = "clay_silt"
+display_name = "طمي النيل المقوى"
+item_drop_id = "clay_item"
+mesh = SubResource("BoxMesh_vtxcu")

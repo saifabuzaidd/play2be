@@ -1,0 +1,45 @@
+{
+  "default_mode": "HYBRID_AUTO",
+  "providers": [
+    {
+      "provider_id": "gemini",
+      "kind": "gemini",
+      "display_name": "Google Gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "model": "gemini-2.5-flash",
+      "api_key_env": "GEMINI_API_KEY",
+      "priority": 1,
+      "max_concurrency": 4,
+      "monthly_usd_cap": 50.0,
+      "timeout_sec": 90,
+      "is_enabled": 1
+    },
+    {
+      "provider_id": "local_ollama",
+      "kind": "openai_compatible",
+      "display_name": "Ollama / OpenAI-compatible (محلي)",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5:7b-instruct",
+      "api_key_env": "",
+      "priority": 2,
+      "max_concurrency": 2,
+      "monthly_usd_cap": 0.0,
+      "timeout_sec": 120,
+      "is_enabled": 0
+    }
+  ],
+  "pricing": [
+    {
+      "provider_id": "gemini",
+      "model": "gemini-2.5-flash",
+      "usd_per_1m_input": 0.3,
+      "usd_per_1m_output": 2.5
+    },
+    {
+      "provider_id": "local_ollama",
+      "model": "qwen2.5:7b-instruct",
+      "usd_per_1m_input": 0.0,
+      "usd_per_1m_output": 0.0
+    }
+  ]
+}

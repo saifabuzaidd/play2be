@@ -1,0 +1,161 @@
+{
+  "quest_id": "seed_g4_soc_village_roles",
+  "title": "أماكن القرية المصرية",
+  "description": "في قرية جنب الأهرامات، المجلس الشعبي عايز يحدد أماكن الخدمات. ساعدهم يختاروا مكان مناسب للبئر والنخلة.",
+  "category": "RESOURCE_MANAGEMENT",
+  "meta": {
+    "title": "أماكن القرية المصرية",
+    "category": "RESOURCE_MANAGEMENT",
+    "complexity_level": "EASY",
+    "core_concept": "كل مكان في القرية له دور بيخدم الناس، ولازم نعرف مكانه.",
+    "icon_id": "icon_default",
+    "grade_id": "g4",
+    "subject_id": "soc",
+    "grade_name_ar": "الصف الرابع الابتدائي"
+  },
+  "skill_rewards": {
+    "engineering": 3,
+    "logic": 4,
+    "creativity": 5,
+    "mathematics": 2,
+    "planning": 8
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "pyramid_main",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "pot_large",
+        "grid_position": {
+          "x": 3,
+          "y": 0.0,
+          "z": 2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "palm_desert",
+        "grid_position": {
+          "x": -3,
+          "y": 0.0,
+          "z": 2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "sandstone",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 900,
+    "allowed_zones": [
+      "pyramid_main"
+    ],
+    "forbidden_items": [
+      "basalt"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "كل مكان في القرية له دور بيخدم الناس، ولازم نعرف مكانه.",
+    "global_success_message": "رائع! عرفت إن القرية بتتنظم حوالين مصدر الميه والخدمات.",
+    "misconceptions_map": {
+      "basalt": "البازلت مش مادة بناء أساسية للقرى القديمة، الحجر الرملي والطوب هما الأشهر."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "إيه أهم حاجة تحتاجها أي قرية؟"
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "اقف جنب البئر مش جنب النخلة."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "DISCOVER_SIGN",
+      "title": "اقرا اللوحة",
+      "description": "قرّب من اللوحة واقرا الحكاية للآخر.",
+      "payload": {
+        "sign_id": "sign",
+        "story_text": "القرية المصرية بتقوم جنب مصدر الميه، والنخيل بيدّي ضل وتمر للناس كلها.",
+        "sequence_list": [
+          {
+            "sign_id": "sign",
+            "story_text": "القرية المصرية بتقوم جنب مصدر الميه، والنخيل بيدّي ضل وتمر للناس كلها.",
+            "next_hint": "قرّب من البئر وبعدين من النخلة."
+          }
+        ],
+        "enforce_sequence": true
+      },
+      "id": "step_1_discover_sign"
+    },
+    {
+      "type": "PROXIMITY_SETTLE",
+      "title": "اختار موقع التجمع",
+      "description": "قف قريب من البئر وبعيد عن النخلة الكبيرة.",
+      "payload": {
+        "core_entity": "player",
+        "proximity_rules": [
+          {
+            "target_entity": "pot_large",
+            "rule": "NEAR",
+            "max_distance": 3.0
+          },
+          {
+            "target_entity": "palm_desert",
+            "rule": "FAR",
+            "max_distance": 6.0
+          }
+        ]
+      },
+      "id": "step_2_proximity_settle"
+    },
+    {
+      "type": "PLACE_VOXEL",
+      "title": "ابنِ المصطبة",
+      "description": "حط حجرين رملي كمصطبة للقاعدين.",
+      "payload": {
+        "target_voxel_id": "sandstone",
+        "required_count": 2
+      },
+      "id": "step_3_place_voxel"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 10
+    }
+  ]
+}

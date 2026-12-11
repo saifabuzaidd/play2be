@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://b3ypto411cuc1"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_mx0of"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk4ab"]
+albedo_color = Color(0.8039216, 0.49803922, 0.19607843, 1)
+metallic = 0.75
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_qfl4r"]
+material = SubResource("StandardMaterial3D_nk4ab")
+
+[resource]
+script = ExtResource("1_mx0of")
+id = "copper"
+display_name = "خام النحاس"
+item_drop_id = "copper_ore_item"
+mesh = SubResource("BoxMesh_qfl4r")
+hardness = 2

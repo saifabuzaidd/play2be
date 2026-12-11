@@ -1,0 +1,61 @@
+{
+  "manifest_version": 2,
+  "description": "World catalog. Client renders it dynamically; the backend GET /api/v1/worlds can override status. Worlds hold scenery only; quest logic lives in handler_<type>.gd.",
+  "default_world_id": "world_01_pharaonic_island",
+  "future_notice_ar": "هذا العالم مخصص للتوسعات المستقبلية وسيُفعّل تلقائياً من المنصة السحابية",
+  "future_badge_ar": "توسعة مستقبلية",
+  "worlds": [
+    {
+      "world_id": "world_01_pharaonic_island",
+      "entitlement_key": "world_1",
+      "name_ar": "عالم الحضارة ووادي النيل",
+      "status": "active",
+      "supported_grades": [
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ],
+      "scene": "res://worlds/world_01_pharaonic_island/world_01_pharaonic_island.tscn"
+    },
+    {
+      "world_id": "world_02_marine_engineering",
+      "entitlement_key": "world_2",
+      "name_ar": "عالم البحار والهندسة",
+      "status": "coming_soon",
+      "supported_grades": [
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ],
+      "scene": ""
+    },
+    {
+      "world_id": "world_03_solar_frontier",
+      "entitlement_key": "world_3",
+      "name_ar": "عالم الطاقة والصحراء",
+      "status": "coming_soon",
+      "supported_grades": [
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ],
+      "scene": ""
+    },
+    {
+      "world_id": "world_04_space_innovation",
+      "entitlement_key": "world_4",
+      "name_ar": "عالم الفضاء والابتكار",
+      "status": "coming_soon",
+      "supported_grades": [
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ],
+      "scene": ""
+    }
+  ]
+}

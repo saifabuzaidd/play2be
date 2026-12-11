@@ -1,0 +1,39 @@
+{
+  "curriculum_version": 1,
+  "extensible": true,
+  "note": "v1.0 ships exactly these grades. Add a grade by adding a file and an entry; activation is controlled by is_active and the backend grade_levels table.",
+  "grade_levels": [
+    {
+      "grade_id": "g4",
+      "name_ar": "الصف الرابع الابتدائي",
+      "stage": "PRIMARY",
+      "level": 4,
+      "is_active": true,
+      "file": "g4.json"
+    },
+    {
+      "grade_id": "g5",
+      "name_ar": "الصف الخامس الابتدائي",
+      "stage": "PRIMARY",
+      "level": 5,
+      "is_active": true,
+      "file": "g5.json"
+    },
+    {
+      "grade_id": "g6",
+      "name_ar": "الصف السادس الابتدائي",
+      "stage": "PRIMARY",
+      "level": 6,
+      "is_active": true,
+      "file": "g6.json"
+    },
+    {
+      "grade_id": "g7",
+      "name_ar": "الصف الأول الإعدادي",
+      "stage": "PREPARATORY",
+      "level": 7,
+      "is_active": true,
+      "file": "g7.json"
+    }
+  ]
+}

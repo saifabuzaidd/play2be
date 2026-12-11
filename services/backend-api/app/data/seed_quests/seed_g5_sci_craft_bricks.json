@@ -1,0 +1,154 @@
+{
+  "quest_id": "seed_g5_sci_craft_bricks",
+  "title": "صناعة الطوب والتعدين",
+  "description": "المهندس «ياسر» عايز يبني فرن صغير. لازم تجمع الخامة وتحفر الخامة التانية وتصنع الحجر الكبير.",
+  "category": "MATERIAL_SCIENCE",
+  "meta": {
+    "title": "صناعة الطوب والتعدين",
+    "category": "MATERIAL_SCIENCE",
+    "complexity_level": "MEDIUM",
+    "core_concept": "المواد بتتغير بالتسخين والتجميع، والتعدين بيطلع الخامات من الأرض.",
+    "icon_id": "icon_default",
+    "grade_id": "g5",
+    "subject_id": "sci",
+    "grade_name_ar": "الصف الخامس الابتدائي"
+  },
+  "skill_rewards": {
+    "engineering": 8,
+    "logic": 5,
+    "creativity": 4,
+    "mathematics": 3,
+    "planning": 6
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "pyramid_main",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "campfire_bricks",
+        "grid_position": {
+          "x": 3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "stone_largea",
+        "grid_position": {
+          "x": -3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "sandstone",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "iron",
+        "grid_position": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 1200,
+    "allowed_zones": [
+      "pyramid_main"
+    ],
+    "forbidden_items": [
+      "gold"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "المواد بتتغير بالتسخين والتجميع، والتعدين بيطلع الخامات من الأرض.",
+    "global_success_message": "عظيم! عرفت إن التسخين والتجميع بيصنعوا مادة جديدة.",
+    "misconceptions_map": {
+      "gold": "الدهب خامة نادرة، مش بتدخل في صناعة الطوب العادي."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "عشان تحفر لازم تنزل لتحت."
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "الموقد هو المكان اللي بتصنع فيه."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "HARVEST",
+      "title": "اجمع الحجر الرملي",
+      "description": "اكسر 3 قطع حجر رملي.",
+      "payload": {
+        "target_id": "sandstone",
+        "required_count": 3
+      },
+      "id": "step_1_harvest"
+    },
+    {
+      "type": "VOXEL_DIG",
+      "title": "احفر الحديد",
+      "description": "احفر لتحت واستخرج الحديد.",
+      "payload": {
+        "target_voxel_id": "iron",
+        "expected_volume": 2,
+        "min_depth_y": -1.5
+      },
+      "id": "step_2_voxel_dig"
+    },
+    {
+      "type": "CRAFT_COMBINE",
+      "title": "اصنع الحجر الكبير",
+      "description": "استخدم الموقد وصنّع الحجر الكبير.",
+      "payload": {
+        "output_entity_id": "stone_largea",
+        "craft_station_prop": "campfire_bricks",
+        "required_count": 1
+      },
+      "id": "step_3_craft_combine"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 15
+    }
+  ]
+}

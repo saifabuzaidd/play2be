@@ -1,0 +1,377 @@
+{
+  "grade_id": "g4",
+  "name_ar": "الصف الرابع الابتدائي",
+  "stage": "PRIMARY",
+  "level": 4,
+  "is_active": true,
+  "age_range": [
+    9,
+    10
+  ],
+  "subjects": [
+    {
+      "subject_id": "sci",
+      "name_ar": "علوم",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 15,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "SORT_CLASSIFY",
+        "HARVEST",
+        "CRAFT_COMBINE",
+        "DISCOVER_SIGN",
+        "VOXEL_DIG"
+      ],
+      "landmark_ids": [
+        "pyramid_main",
+        "obelisk_main",
+        "tent_spawn"
+      ],
+      "asset_ids": [
+        "basalt",
+        "bed",
+        "bridge_wood",
+        "campfire_bricks",
+        "campfire_logs",
+        "canoe"
+      ],
+      "units": [
+        {
+          "unit_id": "g4_sci_u1",
+          "title_ar": "الكائنات الحية والبيئة",
+          "lesson_ar": "تصنيف النباتات والحيوانات حسب بيئتها في وادي النيل",
+          "objective_types": [
+            "SORT_CLASSIFY",
+            "HARVEST"
+          ],
+          "landmark_ids": [
+            "pyramid_main"
+          ],
+          "asset_ids": [
+            "basalt",
+            "bed",
+            "bridge_wood"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_sci_u2",
+          "title_ar": "الخامات والمواد",
+          "lesson_ar": "تمييز المواد الطبيعية والمصنعة واستخداماتها",
+          "objective_types": [
+            "HARVEST",
+            "CRAFT_COMBINE"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main"
+          ],
+          "asset_ids": [
+            "basalt",
+            "bed",
+            "bridge_wood"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_sci_u3",
+          "title_ar": "الطاقة والحرارة",
+          "lesson_ar": "مصادر الحرارة وكيف نستخدمها بأمان",
+          "objective_types": [
+            "CRAFT_COMBINE",
+            "DISCOVER_SIGN"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main",
+            "tent_spawn"
+          ],
+          "asset_ids": [
+            "basalt",
+            "bed",
+            "bridge_wood"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 15
+        }
+      ]
+    },
+    {
+      "subject_id": "math",
+      "name_ar": "رياضيات",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 15,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "RATIO_BALANCE",
+        "GEOMETRY_BUILD",
+        "MEASURE_BALANCE",
+        "SEQUENCE_ORDER"
+      ],
+      "landmark_ids": [
+        "pyramid_main",
+        "obelisk_main",
+        "tent_spawn"
+      ],
+      "asset_ids": [
+        "canoe_paddle",
+        "clay_silt",
+        "cliff_waterfall_rock",
+        "coal",
+        "copper",
+        "crop_carrot"
+      ],
+      "units": [
+        {
+          "unit_id": "g4_math_u1",
+          "title_ar": "الأعداد حتى 100000",
+          "lesson_ar": "القيمة المكانية وترتيب الأعداد",
+          "objective_types": [
+            "RATIO_BALANCE",
+            "GEOMETRY_BUILD"
+          ],
+          "landmark_ids": [
+            "pyramid_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_math_u2",
+          "title_ar": "الكسور البسيطة",
+          "lesson_ar": "مقارنة الكسور وتمثيلها",
+          "objective_types": [
+            "GEOMETRY_BUILD",
+            "MEASURE_BALANCE"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_math_u3",
+          "title_ar": "المحيط والمساحة",
+          "lesson_ar": "حساب محيط المستطيل والمربع",
+          "objective_types": [
+            "MEASURE_BALANCE",
+            "SEQUENCE_ORDER"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main",
+            "tent_spawn"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 15
+        }
+      ]
+    },
+    {
+      "subject_id": "soc",
+      "name_ar": "دراسات اجتماعية",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 15,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "PROXIMITY_SETTLE",
+        "ROUTE_BUILD",
+        "PLACE_BIOME",
+        "DISCOVER_SIGN",
+        "PLACE_VOXEL"
+      ],
+      "landmark_ids": [
+        "pyramid_main",
+        "obelisk_main",
+        "tent_spawn"
+      ],
+      "asset_ids": [
+        "canoe_paddle",
+        "clay_silt",
+        "cliff_waterfall_rock",
+        "coal",
+        "copper",
+        "crop_carrot"
+      ],
+      "units": [
+        {
+          "unit_id": "g4_soc_u1",
+          "title_ar": "نهر النيل هبة مصر",
+          "lesson_ar": "أهمية النيل وتوزيع السكان على ضفافه",
+          "objective_types": [
+            "PROXIMITY_SETTLE",
+            "ROUTE_BUILD"
+          ],
+          "landmark_ids": [
+            "pyramid_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_soc_u2",
+          "title_ar": "مصر القديمة",
+          "lesson_ar": "الأهرامات وحياة المصريين القدماء",
+          "objective_types": [
+            "ROUTE_BUILD",
+            "PLACE_BIOME"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_soc_u3",
+          "title_ar": "خريطة مصر",
+          "lesson_ar": "المحافظات والاتجاهات الأربعة",
+          "objective_types": [
+            "PLACE_BIOME",
+            "DISCOVER_SIGN"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main",
+            "tent_spawn"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 15
+        }
+      ]
+    },
+    {
+      "subject_id": "ict",
+      "name_ar": "تكنولوجيا المعلومات",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 15,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "SEQUENCE_ORDER",
+        "FLOW_CONNECT",
+        "SORT_CLASSIFY",
+        "ROUTE_BUILD"
+      ],
+      "landmark_ids": [
+        "fertile_island_3",
+        "ratio_test_zone"
+      ],
+      "asset_ids": [
+        "canoe_paddle",
+        "clay_silt",
+        "cliff_waterfall_rock",
+        "coal",
+        "copper",
+        "crop_carrot"
+      ],
+      "units": [
+        {
+          "unit_id": "g4_ict_u1",
+          "title_ar": "مكونات الحاسوب",
+          "lesson_ar": "تمييز وحدات الإدخال والإخراج",
+          "objective_types": [
+            "SEQUENCE_ORDER",
+            "FLOW_CONNECT"
+          ],
+          "landmark_ids": [
+            "fertile_island_3"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_ict_u2",
+          "title_ar": "خطوات حل المشكلة",
+          "lesson_ar": "ترتيب الخطوات بتسلسل منطقي",
+          "objective_types": [
+            "FLOW_CONNECT",
+            "SORT_CLASSIFY"
+          ],
+          "landmark_ids": [
+            "fertile_island_3",
+            "ratio_test_zone"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 15
+        },
+        {
+          "unit_id": "g4_ict_u3",
+          "title_ar": "الأمان الرقمي",
+          "lesson_ar": "حماية البيانات وكلمات المرور",
+          "objective_types": [
+            "SORT_CLASSIFY",
+            "ROUTE_BUILD"
+          ],
+          "landmark_ids": [
+            "fertile_island_3",
+            "ratio_test_zone"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 15
+        }
+      ]
+    }
+  ]
+}

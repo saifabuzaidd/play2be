@@ -1,0 +1,377 @@
+{
+  "grade_id": "g5",
+  "name_ar": "الصف الخامس الابتدائي",
+  "stage": "PRIMARY",
+  "level": 5,
+  "is_active": true,
+  "age_range": [
+    10,
+    11
+  ],
+  "subjects": [
+    {
+      "subject_id": "sci",
+      "name_ar": "علوم",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 20,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "SORT_CLASSIFY",
+        "HARVEST",
+        "CRAFT_COMBINE",
+        "DISCOVER_SIGN",
+        "VOXEL_DIG"
+      ],
+      "landmark_ids": [
+        "pyramid_main",
+        "obelisk_main",
+        "tent_spawn"
+      ],
+      "asset_ids": [
+        "basalt",
+        "bed",
+        "bridge_wood",
+        "campfire_bricks",
+        "campfire_logs",
+        "canoe"
+      ],
+      "units": [
+        {
+          "unit_id": "g5_sci_u1",
+          "title_ar": "الجهاز الهضمي",
+          "lesson_ar": "مراحل الهضم ووظائف الأعضاء",
+          "objective_types": [
+            "SORT_CLASSIFY",
+            "HARVEST"
+          ],
+          "landmark_ids": [
+            "pyramid_main"
+          ],
+          "asset_ids": [
+            "basalt",
+            "bed",
+            "bridge_wood"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_sci_u2",
+          "title_ar": "الدوائر الكهربية البسيطة",
+          "lesson_ar": "مكونات الدائرة ومساراتها",
+          "objective_types": [
+            "HARVEST",
+            "CRAFT_COMBINE"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main"
+          ],
+          "asset_ids": [
+            "basalt",
+            "bed",
+            "bridge_wood"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_sci_u3",
+          "title_ar": "الخلائط والمحاليل",
+          "lesson_ar": "فصل مكونات الخليط",
+          "objective_types": [
+            "CRAFT_COMBINE",
+            "DISCOVER_SIGN"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main",
+            "tent_spawn"
+          ],
+          "asset_ids": [
+            "basalt",
+            "bed",
+            "bridge_wood"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 20
+        }
+      ]
+    },
+    {
+      "subject_id": "math",
+      "name_ar": "رياضيات",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 20,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "RATIO_BALANCE",
+        "GEOMETRY_BUILD",
+        "MEASURE_BALANCE",
+        "SEQUENCE_ORDER"
+      ],
+      "landmark_ids": [
+        "pyramid_main",
+        "obelisk_main",
+        "tent_spawn"
+      ],
+      "asset_ids": [
+        "canoe_paddle",
+        "clay_silt",
+        "cliff_waterfall_rock",
+        "coal",
+        "copper",
+        "crop_carrot"
+      ],
+      "units": [
+        {
+          "unit_id": "g5_math_u1",
+          "title_ar": "الكسور العشرية",
+          "lesson_ar": "جمع وطرح الكسور العشرية",
+          "objective_types": [
+            "RATIO_BALANCE",
+            "GEOMETRY_BUILD"
+          ],
+          "landmark_ids": [
+            "pyramid_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_math_u2",
+          "title_ar": "النسبة والتناسب",
+          "lesson_ar": "تبسيط النسب وحل مسائل بسيطة",
+          "objective_types": [
+            "GEOMETRY_BUILD",
+            "MEASURE_BALANCE"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_math_u3",
+          "title_ar": "الأشكال الهندسية",
+          "lesson_ar": "خصائص المثلث والمربع والمستطيل",
+          "objective_types": [
+            "MEASURE_BALANCE",
+            "SEQUENCE_ORDER"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main",
+            "tent_spawn"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 20
+        }
+      ]
+    },
+    {
+      "subject_id": "soc",
+      "name_ar": "دراسات اجتماعية",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 20,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "PROXIMITY_SETTLE",
+        "ROUTE_BUILD",
+        "PLACE_BIOME",
+        "DISCOVER_SIGN",
+        "PLACE_VOXEL"
+      ],
+      "landmark_ids": [
+        "pyramid_main",
+        "obelisk_main",
+        "tent_spawn"
+      ],
+      "asset_ids": [
+        "canoe_paddle",
+        "clay_silt",
+        "cliff_waterfall_rock",
+        "coal",
+        "copper",
+        "crop_carrot"
+      ],
+      "units": [
+        {
+          "unit_id": "g5_soc_u1",
+          "title_ar": "الحضارة الفرعونية",
+          "lesson_ar": "الكتابة الهيروغليفية وعمارة المعابد",
+          "objective_types": [
+            "PROXIMITY_SETTLE",
+            "ROUTE_BUILD"
+          ],
+          "landmark_ids": [
+            "pyramid_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_soc_u2",
+          "title_ar": "موارد مصر الطبيعية",
+          "lesson_ar": "الزراعة والمعادن والصناعة",
+          "objective_types": [
+            "ROUTE_BUILD",
+            "PLACE_BIOME"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_soc_u3",
+          "title_ar": "الوحدة الوطنية",
+          "lesson_ar": "قيم المواطنة والتعاون",
+          "objective_types": [
+            "PLACE_BIOME",
+            "DISCOVER_SIGN"
+          ],
+          "landmark_ids": [
+            "pyramid_main",
+            "obelisk_main",
+            "tent_spawn"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 20
+        }
+      ]
+    },
+    {
+      "subject_id": "ict",
+      "name_ar": "تكنولوجيا المعلومات",
+      "difficulty": {
+        "min": 1,
+        "max": 2
+      },
+      "time_limit_minutes": 20,
+      "max_objectives_per_quest": 3,
+      "allowed_objective_types": [
+        "SEQUENCE_ORDER",
+        "FLOW_CONNECT",
+        "SORT_CLASSIFY",
+        "ROUTE_BUILD"
+      ],
+      "landmark_ids": [
+        "fertile_island_3",
+        "ratio_test_zone"
+      ],
+      "asset_ids": [
+        "canoe_paddle",
+        "clay_silt",
+        "cliff_waterfall_rock",
+        "coal",
+        "copper",
+        "crop_carrot"
+      ],
+      "units": [
+        {
+          "unit_id": "g5_ict_u1",
+          "title_ar": "البرمجة بالمكعبات",
+          "lesson_ar": "التسلسل والتكرار في الخوارزميات",
+          "objective_types": [
+            "SEQUENCE_ORDER",
+            "FLOW_CONNECT"
+          ],
+          "landmark_ids": [
+            "fertile_island_3"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_ict_u2",
+          "title_ar": "الشبكات والإنترنت",
+          "lesson_ar": "كيف ترتبط الأجهزة ببعضها",
+          "objective_types": [
+            "FLOW_CONNECT",
+            "SORT_CLASSIFY"
+          ],
+          "landmark_ids": [
+            "fertile_island_3",
+            "ratio_test_zone"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 1,
+          "time_limit_minutes": 20
+        },
+        {
+          "unit_id": "g5_ict_u3",
+          "title_ar": "المعالجة الرقمية",
+          "lesson_ar": "تنظيم الملفات والمجلدات",
+          "objective_types": [
+            "SORT_CLASSIFY",
+            "ROUTE_BUILD"
+          ],
+          "landmark_ids": [
+            "fertile_island_3",
+            "ratio_test_zone"
+          ],
+          "asset_ids": [
+            "canoe_paddle",
+            "clay_silt",
+            "cliff_waterfall_rock"
+          ],
+          "difficulty": 2,
+          "time_limit_minutes": 20
+        }
+      ]
+    }
+  ]
+}

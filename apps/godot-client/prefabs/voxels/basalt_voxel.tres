@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://c0hpqtewv21g8"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_7yu58"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr50q"]
+albedo_color = Color(0.16862746, 0.1764706, 0.25882354, 1)
+metallic = 0.1
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_bwjdl"]
+material = SubResource("StandardMaterial3D_jr50q")
+
+[resource]
+script = ExtResource("1_7yu58")
+id = "basalt"
+display_name = "حجر البازلت البركاني"
+item_drop_id = "basalt_item"
+mesh = SubResource("BoxMesh_bwjdl")
+hardness = 4

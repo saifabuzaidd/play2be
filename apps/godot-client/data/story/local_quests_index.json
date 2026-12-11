@@ -1,0 +1,9 @@
+{
+  "index_version": 1,
+  "bundled": [
+    {
+      "quest_id": "metals_nonmetals_01",
+      "path": "res://data/quests/test_quest.json"
+    }
+  ]
+}

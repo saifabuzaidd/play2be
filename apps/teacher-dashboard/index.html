@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play2Be | بوابة المدرسة</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="/logo/logo_white_back.png" alt="Play2Be" class="logo"><span>بوابة Play2Be</span></div>
+  <nav id="nav" class="nav"></nav>
+  <div class="actions">
+    <a id="download-btn" class="btn btn-download" href="/api/v1/client-download">تحميل لعبة الطالب (Windows)</a>
+    <button id="logout-btn" class="btn btn-ghost" hidden>تسجيل الخروج</button>
+  </div>
+</header>
+<div id="toast" class="toast" hidden></div>
+<main id="view" class="view"></main>
+<script src="/js/api.js"></script>
+<script src="/js/roles/principal.js"></script>
+<script src="/js/roles/teacher.js"></script>
+<script src="/js/roles/parent.js"></script>
+<script src="/js/roles/super_admin.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

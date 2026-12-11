@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cjokvgeajllcj"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_34pbn"]
+[ext_resource type="PackedScene" uid="uid://cbvoiftu35v03" path="res://assets/models/nature/trees/tree_palm.glb" id="2_dgcq5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_leuh1"]
+height = 1.5145906
+radius = 0.50638175
+
+[node name="palm_desert" type="StaticBody3D" unique_id=44651695]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+script = ExtResource("1_34pbn")
+custom_item_drop_id = "desert_palm"
+metadata/category = "TREE"
+metadata/water_retention = "high"
+metadata/item_drop_id = "palm_desert_wood"
+
+[node name="tree_palm2" type="Node3D" parent="." unique_id=1784653536 instance=ExtResource("2_dgcq5")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1201800049]
+transform = Transform3D(0.25, 0, 0, 0, 0.7, 0, 0, 0, 0.25, 0, 0.7572953, 0)
+shape = SubResource("CylinderShape3D_leuh1")

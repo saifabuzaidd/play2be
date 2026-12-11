@@ -1,0 +1,73 @@
+[gd_scene format=4 uid="uid://b2incqin6qfgy"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_0juac"]
+[ext_resource type="PackedScene" uid="uid://b43vla282yh83" path="res://assets/models/kenney_nature_kit/campfire_bricks.glb" id="2_3wmpw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amls1"]
+resource_name = "stone"
+albedo_color = Color(0.8658767, 0.9482425, 0.9592555, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_4fj2g"]
+_surfaces = [{
+"aabb": AABB(-0.2346, 1.4025947e-31, -0.2346, 0.4692, 0.067600004, 0.4692),
+"format": 34896613377,
+"index_count": 360,
+"index_data": PackedByteArray("AAABAAIAAwABAAAABAACAAEAAQADAAQAAgAFAAAABQACAAQAAAAGAAMABgAAAAUABAADAAYABQAHAAYABgAHAAQABAAHAAUACAAJAAoACgAJAAsACwAJAAgACwAMAAoACgAMAA0ADgAMAAsADAAOAA0ACwAPAA4ACAAPAAsADwAQAA4AEAAPAAgADgAQAA0ADQAQAAgACgARAAgACAARAA0ADQARAAoAEgATABQAEwASABUAFgATABUAFAATABYAFQAXABYAFAAYABIAGQAVABIAGQAXABUAEgAYABkAFwAZABoAGAAaABkAFgAXABoAGgAYABQAFgAbABQAFAAbABoAGgAbABYAHAAdAB4AHgAdAB8AHwAdABwAHgAgABwAHAAhAB8AIQAiAB8AHwAjAB4AIAAeACMAIwAfACIAHAAgACQAIwAkACAAJQAhABwAJQAiACEAJAAlABwAIgAlACMAJQAkACMAJgAnACgAJwAmACkAKAAqACYAKQAmACoAKAAnACsAKQArACcAKwAsACgALAArACkALQAqACgAKAAsAC0AKgAtACkAKQAuACwALQAuACkALgAvACwALAAvAC0ALgAtAC8AMAAxADIAMgAxADMAMwAxADAAMgA0ADAANQA0ADIAMAA0ADUAMwA2ADIAMgA2ADUANQA2ADMAMwA3ADUANQA4ADAANwA4ADUAMAA5ADMAOQA3ADMAOAA5ADAAOAA3ADkAOgA7ADwAPQA8ADsAPgA8AD0APAA+ADoAOwA/AD0APwA7ADoAPQBAAD4AQAA9AD8AOgA+AEAAPwBBAEAAQABBADoAOgBBAD8AQgBDAEQARABDAEUARQBDAEIARQBGAEQARwBGAEUARABGAEcARQBIAEcAQgBIAEUARwBIAEIARABJAEIAQgBKAEcASQBKAEIARwBLAEQASwBJAEQASgBLAEcASwBKAEkA"),
+"name": "stone",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 76,
+"vertex_data": PackedByteArray("bNUAAFmqAAAK8AAA+MQAAArw///4xAAA+MQAAArwAAD4xP//CvAAAGzV//9ZqgAAWaoAAGzVAABZqv//bNUAAHSeAABZ2gAAimEAAFnaAACKYQAA//8AAIphQbRZ2gAAimFBtP//AAB0niBa//8AAH9zQbT//wAAdJ5BtFnaAAB0nkG0LfkAAHSeAAD//wAAWdpjjophAABZ2gAAimEAAP//AACKYQAAWdpjjv9/AABZ2gAAdJ4AAFnaIFp0ngAA//9jjophAAAN4mOOdJ4AAP//Y450ngAA//8AAHSeAAD4xAAA9A8AAFmqAACSKgAAbNUAAKVVAABZqiDakioAAArwAAAGOwAA+MTmJ/QPAABhviDaihYAAGzVINqlVQAACvAg2gY7AACPyyDaihYAAJIqAABZqgAA9A8AAPjEAAAGOwAACvAAAJIqINpZqgAApVUAAGzVAAD0DyDa+MQAAAY7INoK8AAApVWqJWzVAABGUiDaDdIAAEZSINrK2AAAimH//wAAAACKYf//pSUAAIphAAClJQAAdJ7//6UlAACKYQAAAAAAAHSeAAAAAAAAdJ4AAKUlAAB0nv//lAoAAHSeAMkAAAAALXT//wAAAAAGO0G09A8AAPQPQbQGOwAA9A8AAAY7AACSKgAApVUAAAY7AAD0DwAAkipBtKVVAAClVQAAkioAAKVVQbSSKgAApSVjjnSeAAAAAGOOdJ4AAAAAY46KYQAAAAAAAHSeAAAAAAAAimEAAKUlAACKYQAApSUAAHSeAAD/HmOOimEAAKUlY46KlgAApSUecophAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pm8wk"]
+resource_name = "campfire_bricks_Mesh campfire_bricks"
+_surfaces = [{
+"aabb": AABB(-0.2346, 1.4025947e-31, -0.2346, 0.4692, 0.067600004, 0.4692),
+"attribute_data": PackedByteArray("pSWAjAAAgIwAADlrpSU5a4phB950ngfedJ7//4ph//9Z2hF1//8Rdf//gIxZ2oCMpSX9eaUlgIwAAICMAAD9ef7/OWv+/4CMWdqAjFnaOWsGO2cnpVVsP5IqSWb0D0RODeL7p1nagIxZ2gVx//8Fcf//+6ds1beyCvC8yvjEmfFZqpTZAAA5a6UlOWulJYCMAACAjIphEXV0nhF1dJ6AjIphgIz+/xF1/v+AjFnagIxZ2hF1l19jqxWLY6sEipa4/3/9eXSeyYB0noCMimGAjIph/XmKYSVwdJ4lcHSegIyKYYCM///9ef//gIxZ2oCMWdrJgA3i/XmSKreypVWU2QY7mfH0D7zKpSWAjAAAgIwAAMmA0QYRdaUlEXWRtbNHrrNFUSeWs0d0nvo6imH6OophAhktdAIZdJ6OIophAhl0ngIZdJ76Ooph+jqlJfunAAD7pwAABXH/HgVxpSXYoAAABXGlJQVxpSX7pwAA+6eKYf15dJ79eXSegIyKYYCMdJ6AjIphgIyKYSVwIpUlcHSeUId/c///imH//4phB950ngfedJ7Y+YphJXB0niVwdJ6AjIphgIylJSVwpSWAjAAAgIwAAFCHUQklcGzVSWZZqmw/Yb5ZLY/LWS0K8ERObzSviJ1Br4gGO5ugdJ6AjIphgIyKYTlrdJ45a/jEmfFZqpTZbNW3sgrwvMp0njlrdJ6AjIphgIyKYTlrdJ7JgHSegIyKYYCMimERdX9zEXX+/4CMWdqAjFnaJXD+/yVwWdolcP7/JXD+/4CMWdqAjFnaBXH//wVx///7p1na+6f4xGcnCvBETmzVSWZZqmw/dJ4RdXSegIyKYYCMimERdYphOWt0njlrdJ6AjIphgIx0noCMimGAjIph/Xl0nv15dJ6AjIphgIyKYRF1dJ4RdaUl/XmlJYCMAACAjAAA/XkAABF1pSURdaUlgIwAAICMkipJZvQPRE4GO2cnpVVsP6Ulm4elJYCMAACAjAAAJXDhICVw///9ef//gIxZ2oCMWdqqff/g/XmHgYDa9X7Nzoqqzc7//4CMWdqAjFnaOWtq9Tlr//9fcnSegIyKYYCMimH9eXRp/Xl0nqp9BjuZ8fQPvMqSKreyRlKK1kZSn9x0niVwdJ6AjIphgIyKYZuHTmYlcHSeOWt0noCMimGAjIphX3LRizlrdqnKQt90yztKqss78S0Ua5IqvII0JxRr"),
+"format": 34896613399,
+"index_count": 360,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAGwAcABgAHQAeAB8AHwAgAB0AIQAiACMAIwAkACEAJQAmACcAJwAoACUAKQAqACsAKwAsACkALQAuAC8AMAAxADIAMgAzADAAMwA0ADAANQA2ADcANwA4ADUAOQA6ADsAOwA8ADkAPAA9ADkAPgA/AEAAQABBAD4AQgBDAEQARABFAEIARQBGAEIARwBIAEkASgBLAEwATABNAEoATQBOAEoATwBQAFEAUQBSAE8AUwBUAFUAVQBWAFMAVgBXAFMAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwAYABhAGIAYgBjAGAAYwBkAGAAZQBmAGcAZwBoAGUAaABpAGUAagBrAGwAbABtAGoAbgBvAHAAcABxAG4AcQByAG4AcwB0AHUAdQB2AHMAdgB3AHMAeAB5AHoAewB8AH0AfQB+AHsAfwCAAIEAgQCCAH8AgwCEAIUAhQCGAIMAhwCIAIkAiQCKAIcAigCLAIcAjACNAI4AjgCPAIwAkACRAJIAkgCTAJAAlACVAJYAlgCXAJQAmACZAJoAmgCbAJgAnACdAJ4AngCfAJwAoAChAKIAogCjAKAApAClAKYApgCnAKQAqACpAKoAqgCrAKgArACtAK4ArgCvAKwAsACxALIAsgCzALAAtAC1ALYAtgC3ALQAuAC5ALoAugC7ALgAuwC8ALgAvQC+AL8AvwDAAL0AwADBAL0AwgDDAMQAxQDGAMcAxwDIAMUAyADJAMUAygDLAMwAzADNAMoAzQDOAMoAzwDQANEA0QDSAM8A0gDTAM8A1ADVANYA1gDXANQA1wDYANQA2QDaANsA2wDcANkA3ADdANkA3gDfAOAA4QDiAOMA"),
+"material": SubResource("StandardMaterial3D_amls1"),
+"name": "stone",
+"primitive": 3,
+"uv_scale": Vector4(18.47244, 20.47244, 0, 0),
+"vertex_count": 228,
+"vertex_data": PackedByteArray("bNUAAFmq/98K8AAA+MT/3wrw///4xP/fbNX//1mq/990ngAAWdr//4phAABZ2v//imEAAP////90ngAA/////4phQbRZ2v+/imFBtP///7+KYQAA////v4phAABZ2v+/Wdpjjoph//9Z2gAAimH/////AACKYf////9jjoph///4xP//CvD/n/jEAAAK8P+fWaoAAGzV/59Zqv//bNX/n/jEAAD0D///WaoAAJIq//9s1QAApVX//wrwAAAGO///DeJjjnSe/79Z2mOO/3//v1naY46KYf+///9jjoph/7///2OOdJ7/v5IqAABZqv//9A8AAPjE//8GOwAACvD//6VVAABs1f//imH//wAA/7+KYf//pSX/v4phAAClJf+/imEAAAAA/78GO0G09A//3/QPQbQGO//f9A8AAAY7/98GOwAA9A//3wY7QbT0D//fBjsAAPQP/9+lVQAAkir/36VVQbSSKv/ff3NBtP//fpR0nkG0Lfl+lHSeIFr//36UWdpjjv9//79Z2iBadJ7/v1naAAB0nv+/WdoAAIph/79Z2mOOimH/v1mqINqSKv+fbNUg2qVV/59s1QAApVX/n1mqAACSKv+f//9jjnSeAID//wAAdJ4AgFnaAAB0ngCAWdogWnSeAIAN4mOOdJ4AgGzVAABZqv//WaoAAGzV///4xAAACvD//wrwAAD4xP//dJ4AAFna/790ngAA////v3SeIFr///+/dJ5BtC35/790nkG0Wdr/vw3iY450nly9WdogWnSeXL1Z2mOO/39cvXSe//+lJf+/imH//6Ul/7+KYf//AAD/vy10//8AAP+/dJ7//5QK/790ngAAAAD//4phAAAAAP//imEAAKUl//90ngAApSX//6UlY450nv+/AABjjnSe/78AAGOOimH/v/8eY46KYf+/pSVjjoqW/7///wAAimH//1naAACKYf//WdoAAHSe/////wAAdJ7//wAAY46KYf+/AABjjnSe/78AAAAAdJ7/vwAAAACKYf+/+MQAAPQP/98K8AAABjv/3wrwINoGO//fj8sg2ooW/9/4xOYn9A//339zQbT///+/imFBtP///7+KYUG0Wdr/v3SeQbRZ2v+/dJ5BtC35/7/0DyDa+MT/nwY7INoK8P+fBjsAAArw/5/0DwAA+MT/n1mqINqSKv/fWaoAAJIq/9/4xAAA9A//3/jE5if0D//fYb4g2ooW/99s1SDapVX/v1mqINqSKv+/Yb4g2ooW/7+PyyDaihb/vwrwINoGO/+/j8sg2ooW//9hviDaihb///jE5if0D///CvAAAPjE/5/4xAAACvD/n/jE//8K8P+fCvD///jE/5/4xP//CvD/v1mq//9s1f+/bNX//1mq/78K8P//+MT/v3Se//+lJQCAdJ4AAKUlAICKYQAApSUAgIph//+lJQCAdJ4gWv//AIB0ngAA//8AgIphAAD//wCAimFBtP//AIB/c0G0//8AgArwAAAGO/+fbNUAAKVV/59s1SDapVX/nwrwINoGO/+fkiog2lmq/9/0DyDa+MT/3/QPAAD4xP/fkioAAFmq/9+lJQAAimH//wAAAACKYf//AAAAAHSe//+lJQAAdJ7//wY7AAD0D///9A8AAAY7//+SKgAApVX//6VVAACSKv//imFBtFna//+KYQAAWdr//3SeAABZ2v//dJ5BtFna//9s1f//War/31mq//9s1f/fWaoAAGzV/99s1QAAWar/3///AACKYf+///8AAHSe/7///2OOdJ7/v///Y46KYf+/pVUAAJIq/5+SKgAApVX/n5IqQbSlVf+fpVVBtJIq/5+lJWOOdJ4AgKUlAAB0ngCAAAAAAHSeAIAAAGOOdJ4AgPQPQbQGO/+fkipBtKVV/5+SKgAApVX/n/QPAAAGO/+fkipBtKVV/7/0D0G0Bjv/vwY7QbT0D/+/pVVBtJIq/7+lVaolbNX/n6VVAABs1f+fBjsAAArw/58GOyDaCvD/n0ZSINrK2P+fAABjjoph//8AAAAAimH//6UlAACKYf//pSUecoph////HmOOimH//3SeAMkAAAj3dJ7//5QKCPctdP//AAAI93SeAAAAAP+/dJ4AAKUl/790nv//pSX/v3Se//+UCv+/dJ4AyQAA/7+lJQAAimH/v6UlAAB0nv+/pSVjjnSe/7+lJWOOipb/v6UlHnKKYf+/Bjsg2grw/7/0DyDa+MT/v5IqINpZqv+/RlIg2g3S/79GUiDaytj/v5IqINpZqv/fkioAAFmq/9+lVQAAbNX/36VVqiVs1f/fRlIg2g3S/9+KYf//AAD//4phAAAAAP//dJ4AAAAA//90ngDJAAD//y10//8AAP//pSUecophy82lJWOOipbLzf8eY46KYcvNRlIg2g3SKsClVaolbNUqwEZSINrK2CrA/38AAP9/AAD/fwAA/38AAP9//z//f/8//3//P/9//z//f////3////9/////f////3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8/////f////3////9/////f////3//f/8//3//P/9//z//f/8//3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAAeeJHW3niR1t54kdb/3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8//38AAP9/AAD/fwAA/38AAP9/AADiovLB4qLyweKi8sH///9/////f////3////9/////f/9//z//f/8//3//P/9//z/+//9/////f////3////9//v//f/9//z//f/8//3//P/9//z//f////3////9/////f////38AAP9/AAD/fwAA/38AAP9/AAD///9/////f////3////9/////f/9/////f////3////9/////f////3////9//v//f/7//3///////3////9/////f////3////9//3+l8f9/pfH/f6Xx/38AAP9/AAD/fwAA/38AAP///3////9/////f////3//f////3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f///////f////3////9/////f/9/AAD/fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9///+Erf4EhK3+BISt/gT/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA////f////3////9/////f/7//3//fwAA/38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f///jsG7Ho7Bux6OwbseoY5QB6GOUAehjlAH")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_4fj2g")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0juac"]
+resource_name = "stone"
+albedo_color = Color(0.8658767, 0.9482425, 0.9592555, 1)
+metallic = 0.05
+roughness = 0.7
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3wmpw"]
+height = 0.1
+radius = 0.2346
+
+[node name="campfire_bricks" type="StaticBody3D" unique_id=880064592]
+transform = Transform3D(9.6, 0, 0, 0, 9.6, 0, 0, 0, 9.6, 0, 0, 0)
+script = ExtResource("1_0juac")
+custom_item_drop_id = "campfire_bricks"
+metadata/category = "PROP"
+metadata/temperature = 300
+metadata/is_heat_source = true
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=902419299 instance=ExtResource("2_3wmpw")]
+
+[node name="campfire_bricks2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=705001612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_pm8wk")
+surface_material_override/0 = SubResource("StandardMaterial3D_0juac")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1992827717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033800002, 0)
+shape = SubResource("CylinderShape3D_3wmpw")

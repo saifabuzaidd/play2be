@@ -1,0 +1,65 @@
+# Play2Be API with a selectable database backend.
+#   SQLite (default, single node):   docker compose up api
+#   PostgreSQL:                      docker compose --profile postgres up
+#   MySQL:                           docker compose --profile mysql up
+# Build context is the repository root:  docker compose -f services/backend-api/docker-compose.yml ...
+# Secrets come from the environment / an .env file next to this compose file; nothing is hardcoded.
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: services/backend-api/Dockerfile
+    image: play2be-api:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      SUPER_ADMIN_PASSWORD: ${SUPER_ADMIN_PASSWORD:?set SUPER_ADMIN_PASSWORD}
+      PLAY2BE_ACCESS_CODE_PEPPER: ${PLAY2BE_ACCESS_CODE_PEPPER:?set PLAY2BE_ACCESS_CODE_PEPPER}
+      PLAY2BE_DEVICE_SECRET: ${PLAY2BE_DEVICE_SECRET:?set PLAY2BE_DEVICE_SECRET}
+      PLAY2BE_CORS_ORIGINS: ${PLAY2BE_CORS_ORIGINS:-}
+    volumes:
+      - play2be_data:/data
+
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: play2be
+      POSTGRES_USER: play2be
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - play2be_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U play2be -d play2be"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mysql:
+    profiles: ["mysql"]
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: play2be
+      MYSQL_USER: play2be
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - play2be_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uplay2be -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  play2be_data:
+  play2be_pg:
+  play2be_mysql:
+# Set DATABASE_URL to postgresql://play2be:${DB_PASSWORD}@postgres:5432/play2be
+# or mysql://play2be:${DB_PASSWORD}@mysql:3306/play2be when using a profile.

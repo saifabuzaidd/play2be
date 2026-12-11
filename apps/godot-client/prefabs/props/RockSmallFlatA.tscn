@@ -1,0 +1,101 @@
+[gd_scene format=4 uid="uid://dsgjimbgenx8t"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_iirh2"]
+[ext_resource type="PackedScene" uid="uid://ccwddgnrofit3" path="res://assets/models/kenney_nature_kit/rock_smallFlatA.glb" id="2_s4ru5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvbd7"]
+resource_name = "dirt"
+albedo_color = Color(0.9482425, 0.7443257, 0.6190008, 1)
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agwdk"]
+resource_name = "grass"
+albedo_color = Color(0.45234028, 0.92950165, 0.8658767, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_eogvy"]
+_surfaces = [{
+"aabb": AABB(-0.24789487, 0, -0.21478868, 0.49578974, 0.06494399, 0.42957735),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAwAEAAIAAgAFAAAAAAAFAAYABAADAAcABwADAAAABwAIAAQABgAJAAAABwAAAAkACgAJAAYACQAKAAcACAAHAAoABgALAAoACgALAAgA"),
+"name": "dirt",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("W8YAAAAAAAD//wAASZwAAKLw///kmAAAF7kAAJTXAAA9sv//Es0AAOm9//9cDwAAmUT//1wPAABwUwAA//8AAMlY//+i8AAAfzwAAAAAAAAAAAAAEnQAAFwP//+BdQAA")
+}, {
+"aabb": AABB(-0.21814752, 0.06494399, -0.18901403, 0.43629503, 1e-05, 0.37802806),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAwAEAAAAAwAFAAQA"),
+"name": "grass",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("cFMAAP//AAAAAAAAEnQAAH88AAAAAAAAW8YAAAAAAAAXuQAAlNcAAP//AABJnAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_8uns1"]
+resource_name = "rock_smallFlatA_Mesh rock_smallFlatA"
+_surfaces = [{
+"aabb": AABB(-0.24789487, 0, -0.21478868, 0.49578974, 0.06494399, 0.42957735),
+"attribute_data": PackedByteArray("fMrWtVA31rUJQLmQjMG5kPxKSJVEskiVH7m1usFDtbrAmdiFQ503qr8xN6oiO9iFZbuFkn/DwbejOcG3FUKFkn/DEhv//96Cjqz//6M5EhvnRtrbAADVpim6S4sXwgiw6y4IsKY4S4uNzoKIRNkPrbWBD62AgYKI"),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAEgAUABMAFAAVABMAFgAXABgAGAAZABYAGgAbABwAHAAdABoA"),
+"material": SubResource("StandardMaterial3D_lvbd7"),
+"name": "dirt",
+"primitive": 3,
+"uv_scale": Vector4(19.519281, 18.912495, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("W8YAAAAATtH//wAASZxO0aLw///kmE7R6b3//1wPTtGZRP//XA/v1lwP//+Bde/WAAAAABJ079Z/PAAAAADv1j2y//8SzYiSF7kAAJTXiJJwUwAA//+IkslY//+i8IiSmUT//1wP//9/PAAAAAD//1vGAAAAAP//6b3//1wP//9/PAAAAAD//wAAAAASdP//cFMAAP////9bxgAAAAD//xe5AACU1/////8AAEmc///JWP//ovClqXBTAAD//6WpAAAAABJ0palcD///gXWlqaLw///kmLec//8AAEmct5wXuQAAlNe3nD2y//8SzbecT54QDE+eEAxPnhAMT54QDO2KveHtir3h7Yq94e2KveEFw2k5BcNpOQXDaTkFw2k5/39z6/9/c+v/f3Pr/39z6/9//z//f/8//3//P/9//z//f/8//3//PwacPNUGnDzVBpw81QacPNWUs/MmlLPzJpSz8yaUs/Mm")
+}, {
+"aabb": AABB(-0.21814752, 0.06494399, -0.18901403, 0.43629503, 1e-05, 0.37802806),
+"attribute_data": PackedByteArray("cFP//wAApoR/PFMeW8ZTHhe5Xtz//xmo"),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAwAEAAAAAwAFAAQA"),
+"material": SubResource("StandardMaterial3D_agwdk"),
+"name": "grass",
+"primitive": 3,
+"uv_scale": Vector4(17.17697, 16.882996, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("cFMAAP///78AAAAAEnT/v388AAAAAP+/W8YAAAAA/78XuQAAlNf/v///AABJnP+/////f////3////9/////f/7//3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_eogvy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iirh2"]
+resource_name = "dirt"
+albedo_color = Color(0.9482425, 0.7443257, 0.6190008, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s4ru5"]
+resource_name = "grass"
+albedo_color = Color(0.45234028, 0.92950165, 0.8658767, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_55g0d"]
+size = Vector3(0.49578974, 0.1, 0.42957735)
+
+[node name="rock_smallFlatA" type="StaticBody3D" unique_id=1869880873]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+script = ExtResource("1_iirh2")
+custom_item_drop_id = "flat_stone"
+metadata/category = "ROCK"
+metadata/mass = 1.0
+metadata/density = 2.0
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=208341651 instance=ExtResource("2_s4ru5")]
+
+[node name="rock_smallFlatA2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1529899148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_8uns1")
+surface_material_override/0 = SubResource("StandardMaterial3D_iirh2")
+surface_material_override/1 = SubResource("StandardMaterial3D_s4ru5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=759141394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.032476995, 0)
+shape = SubResource("BoxShape3D_55g0d")

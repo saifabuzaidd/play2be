@@ -1,0 +1,1218 @@
+[gd_scene format=3 uid="uid://7863svidgal4w"]
+[ext_resource type="Texture2D" uid="uid://bhcgjl620qovp" path="res://assets/textures/ground/dry_ground_rocks/dry_ground_rocks_diff_2k.png" id="1_214bh"]
+[ext_resource type="PackedScene" uid="uid://csddog7nwf4q8" path="res://assets/models/plants/grass.glb" id="1_dnftk"]
+[ext_resource type="Texture2D" uid="uid://btmv4ulehtui6" path="res://assets/textures/ground/dry_ground_rocks/dry_ground_rocks_nor_gl_2k.png" id="2_dnftk"]
+[ext_resource type="Texture2D" uid="uid://cg2pc2h5cddcp" path="res://assets/textures/rock/rock_wall_02/rock_wall_02_nor_gl_2k.png" id="4_214bh"]
+[ext_resource type="Texture2D" uid="uid://nk7qwuuytxbh" path="res://assets/textures/sand/aerial_beach/aerial_beach_01_nor_gl_2k.png" id="4_dnftk"]
+[ext_resource type="Texture2D" uid="uid://cuiaiskgsqidn" path="res://assets/textures/rock/rock_wall_02/rock_wall_02_diff_2k.png" id="5_fpd5e"]
+[ext_resource type="Shader" uid="uid://br5qsqp3vxmq0" path="res://scenes/levels/river_shader.gdshader" id="6_214bh"]
+[ext_resource type="Texture2D" uid="uid://dh84a02fnq7sa" path="res://assets/textures/plant/sparse_grass/sparse_grass_diff_2k.png" id="7_xw3i5"]
+[ext_resource type="Texture2D" uid="uid://cp5hfxaslh1ff" path="res://assets/textures/plant/sparse_grass/sparse_grass_nor_gl_2k.png" id="8_qb1ua"]
+[ext_resource type="Texture2D" uid="uid://d2x0nfylkcx4i" path="res://assets/textures/plant/brown_mud/brown_mud_leaves_01_diff_2k.png" id="9_1x1s3"]
+[ext_resource type="Texture2D" uid="uid://b8ll2t5qsqxsg" path="res://assets/textures/plant/brown_mud/brown_mud_leaves_01_nor_gl_2k.png" id="10_viy5o"]
+[ext_resource type="PackedScene" uid="uid://cn6ho77kx1e5h" path="res://prefabs/props/Pyramid.tscn" id="12_sqrxc"]
+[ext_resource type="PackedScene" uid="uid://ecq6y4w6y6hq" path="res://prefabs/props/Obelisk.tscn" id="13_u0b8w"]
+[ext_resource type="Script" uid="uid://b38rvsfndskcu" path="res://scripts/world_gen/nature_manager.gd" id="14_2c50g"]
+[ext_resource type="PackedScene" uid="uid://bk2jwesdsuali" path="res://prefabs/props/VoxelPalm1.tscn" id="14_u0b8w"]
+[ext_resource type="PackedScene" uid="uid://dekvioi2jvqgg" path="res://prefabs/props/TentDetailedOpen.tscn" id="19_1faj8"]
+[ext_resource type="PackedScene" uid="uid://ddi88wi2gbqwn" path="res://prefabs/props/Bed.tscn" id="20_4d2gm"]
+[ext_resource type="PackedScene" uid="uid://dq3kdohqk1r3s" path="res://prefabs/props/TreeFall.tscn" id="20_hfayo"]
+[ext_resource type="PackedScene" uid="uid://biliyfwbp8hsd" path="res://prefabs/props/TreeOak.tscn" id="21_evf6v"]
+[ext_resource type="PackedScene" uid="uid://sxo2n826c5hl" path="res://prefabs/props/StoneLargeA.tscn" id="21_pqxyo"]
+[ext_resource type="PackedScene" uid="uid://cjokvgeajllcj" path="res://prefabs/props/PalmDesert.tscn" id="22_evf6v"]
+[ext_resource type="PackedScene" uid="uid://b2incqin6qfgy" path="res://prefabs/props/CampfireBricks.tscn" id="22_utbmu"]
+[ext_resource type="PackedScene" uid="uid://ct2u1y25k4d20" path="res://prefabs/props/CampfireLogs.tscn" id="23_6p710"]
+[ext_resource type="PackedScene" uid="uid://fw28wqbtvs5y" path="res://prefabs/props/Canoe.tscn" id="24_aqffh"]
+[ext_resource type="PackedScene" uid="uid://fhq3e4sb11ns" path="res://prefabs/props/CanoePaddle.tscn" id="25_vixvy"]
+[ext_resource type="PackedScene" uid="uid://dek4uf2jdvx4" path="res://prefabs/props/FenceCorner.tscn" id="26_6p710"]
+[ext_resource type="PackedScene" uid="uid://c2cln2njsp1oq" path="res://prefabs/props/FenceGate.tscn" id="27_vixvy"]
+[ext_resource type="PackedScene" uid="uid://kwc7phn7xnc8" path="res://prefabs/props/FencePlanks.tscn" id="28_qlprg"]
+[ext_resource type="PackedScene" uid="uid://dmt6rvv1uq1um" path="res://prefabs/props/PotLarge.tscn" id="29_qlprg"]
+[ext_resource type="PackedScene" uid="uid://4wh8kw8oe6h7" path="res://prefabs/props/Sign.tscn" id="30_55vla"]
+[ext_resource type="PackedScene" uid="uid://leadxapfrxnl" path="res://prefabs/props/StatueObelisk.tscn" id="31_r6kky"]
+[ext_resource type="PackedScene" uid="uid://bk56uvybghd4w" path="res://prefabs/props/RockLargeA.tscn" id="32_f1hjj"]
+[ext_resource type="PackedScene" uid="uid://dsgjimbgenx8t" path="res://prefabs/props/RockSmallFlatA.tscn" id="33_cmvaf"]
+[ext_resource type="Texture2D" uid="uid://bsor2av6bf12m" path="res://assets/textures/sand/aerial_beach/aerial_beach_01_diff_2k.png" id="39_sand"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_34j6a"]
+sky_top_color = Color(0.15618584, 0.40337494, 0.7404807, 1)
+sky_horizon_color = Color(0.9693026, 0.88289243, 0.79486316, 1)
+ground_bottom_color = Color(0.07058824, 0.105882354, 0.15686275, 1)
+sun_angle_max = 100.0
+sun_curve = 0.05
+
+[sub_resource type="Sky" id="Sky_c7wqm"]
+sky_material = SubResource("ProceduralSkyMaterial_34j6a")
+
+[sub_resource type="Environment" id="Environment_8im1r"]
+background_mode = 2
+sky = SubResource("Sky_c7wqm")
+tonemap_mode = 3
+tonemap_exposure = 1.2
+ssao_enabled = true
+glow_enabled = true
+glow_bloom = 0.15
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.014
+volumetric_fog_albedo = Color(0.92156863, 0.95686275, 0.9843137, 1)
+volumetric_fog_emission_energy = 0.05
+volumetric_fog_anisotropy = 0.3
+
+[sub_resource type="Gradient" id="Gradient_2xall"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ngxpg"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mk31d"]
+noise = SubResource("FastNoiseLite_ngxpg")
+color_ramp = SubResource("Gradient_2xall")
+seamless = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_uc4y6"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"enable_macro_variation": null,
+&"enable_projection": null,
+&"flat_terrain_normals": null,
+&"macro_variation1": null,
+&"macro_variation2": null,
+&"macro_variation_slope": null,
+&"mipmap_bias": null,
+&"noise1_angle": null,
+&"noise1_offset": null,
+&"noise1_scale": null,
+&"noise2_scale": null,
+&"noise_texture": SubResource("NoiseTexture2D_mk31d"),
+&"projection_threshold": null
+}
+world_background = 0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_214bh"]
+name = "grass"
+scene_file = ExtResource("1_dnftk")
+density = 0.01
+last_lod = 8
+last_shadow_lod = 2
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_viy5o"]
+name = "Ground"
+albedo_texture = ExtResource("1_214bh")
+normal_texture = ExtResource("2_dnftk")
+uv_scale = 0.25
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_qd7ug"]
+name = "Sand"
+id = 1
+albedo_color = Color(1, 1, 0.75686276, 1)
+albedo_texture = ExtResource("39_sand")
+normal_texture = ExtResource("4_dnftk")
+roughness = 0.9
+uv_scale = 0.2
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_7j3l0"]
+name = "Rock"
+id = 2
+albedo_texture = ExtResource("5_fpd5e")
+normal_texture = ExtResource("4_214bh")
+uv_scale = 0.4
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_dt23x"]
+name = "plant1"
+id = 3
+albedo_texture = ExtResource("7_xw3i5")
+normal_texture = ExtResource("8_qb1ua")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_sqrxc"]
+name = "plant2"
+id = 4
+albedo_texture = ExtResource("9_1x1s3")
+normal_texture = ExtResource("10_viy5o")
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_lpo8v"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_214bh")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_viy5o"), SubResource("Terrain3DTextureAsset_qd7ug"), SubResource("Terrain3DTextureAsset_7j3l0"), SubResource("Terrain3DTextureAsset_dt23x"), SubResource("Terrain3DTextureAsset_sqrxc")])
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3ijqg"]
+noise_type = 4
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dnftk"]
+noise = SubResource("FastNoiseLite_3ijqg")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dnftk"]
+render_priority = 0
+shader = ExtResource("6_214bh")
+shader_parameter/water_color = Color(0, 0.45, 0.65, 0.75)
+shader_parameter/deep_color = Color(0, 0.15, 0.35, 0.95)
+shader_parameter/depth_distance = 2.5
+shader_parameter/flow_direction = Vector2(-1, 0.25)
+shader_parameter/flow_speed = 0.50000002375
+shader_parameter/normal_map = SubResource("NoiseTexture2D_dnftk")
+shader_parameter/scale = 0.1
+shader_parameter/roughness = 0.50000002375
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8im1r"]
+
+[node name="World01PharaonicIsland" type="Node3D" unique_id=1100200300]
+[node name="Environment" type="Node3D" parent="." unique_id=170851341]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=84106772]
+environment = SubResource("Environment_8im1r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=481234397]
+transform = Transform3D(0.7071067, -0.45451945, 0.5416752, 0, 0.76604444, 0.6427876, -0.7071067, -0.45451945, 0.5416752, 0, 0, 0)
+light_color = Color(0.99215686, 0.8862745, 0.72156864, 1)
+light_energy = 0.75
+light_volumetric_fog_energy = 1.5
+light_specular = 3.5
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_blur = 1.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 120.0
+
+[node name="Terrain3D" type="Terrain3D" parent="Environment" unique_id=1515622227]
+data_directory = "res://scenes/environment/terrain_data"
+material = SubResource("Terrain3DMaterial_uc4y6")
+assets = SubResource("Terrain3DAssets_lpo8v")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Props" type="Node3D" parent="." unique_id=435374738]
+
+[node name="Monuments" type="Node3D" parent="Props" unique_id=87714393]
+
+[node name="Pyramid" parent="Props/Monuments" unique_id=724320705 instance=ExtResource("12_sqrxc")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 15, 17.5, -5)
+
+[node name="Obelisk" parent="Props/Monuments" unique_id=1763355043 instance=ExtResource("13_u0b8w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230.033, 17.5, -5)
+
+[node name="Nature" type="Node3D" parent="Props" unique_id=560386435]
+script = ExtResource("14_2c50g")
+
+[node name="River" type="Node3D" parent="Props/Nature" unique_id=869652290]
+
+[node name="RiverWater" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1750369452]
+transform = Transform3D(92.54815, -0.016609572, -8.920044, 1.1989373, 1.4588931, -0.004400829, 35.13407, -0.006032211, 23.496819, -36.841805, -6.5, 160.58244)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater2" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1217025615]
+transform = Transform3D(51.77213, -0.008929806, 38.498737, 1.2110479, 1.4588931, -0.00787953, -85.54638, 0.015248738, 23.299088, -155.80524, -6.499998, -102.757164)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater21" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1568890757]
+transform = Transform3D(-21.051153, 0.054349866, 6.274838, 1.1591756, 0.99852115, -0.33012477, -12.448275, 0.0010712147, -10.642055, 67.48377, -6.5, 189.59308)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater22" type="MeshInstance3D" parent="Props/Nature/River" unique_id=423245387]
+transform = Transform3D(-21.051153, 0.054349866, 6.274838, 1.1591756, 0.99852115, -0.33012477, -12.448275, 0.0010712147, -10.642055, 109.0555, -9.993622, 200.63002)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater23" type="MeshInstance3D" parent="Props/Nature/River" unique_id=433771939]
+transform = Transform3D(98.804146, -0.023871448, 14.2188015, 5.6813583, 0.9985214, -0.66985947, -67.863556, 0.04883858, 20.645407, 110.266266, -6.5, 117.499054)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater26" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1524079546]
+transform = Transform3D(34.73008, -0.045736693, 2.0263999, 1.6487778, 0.9985214, -0.9349228, -1.97074, 0.029380394, 34.92878, 199.086, -6.5, 50.934)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater4" type="MeshInstance3D" parent="Props/Nature/River" unique_id=495597162]
+transform = Transform3D(6.934635, 0, 13.722453, 0, 1.4, 0, -34.306133, 0, 2.773854, 50.450634, -6.5000076, 194.15672)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater5" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1950494154]
+transform = Transform3D(20.816732, -0.010509479, -11.073418, 0.17999338, 0.9999408, -0.16305205, 13.843096, 0.0028021378, 16.653913, -215.414, -6.5, 51.572)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater6" type="MeshInstance3D" parent="Props/Nature/River" unique_id=615933873]
+transform = Transform3D(20.817505, -0.0013453374, -11.074448, -0.0107837375, 0.9999952, -0.06156572, 13.843096, 0.0028021373, 16.653913, -176.87009, -6.5, 77.12947)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater10" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1488602061]
+transform = Transform3D(20.817507, -0.0013453327, -5.5372233, -0.010783738, 0.99999535, -0.030782904, 13.843097, 0.0028021412, 8.326957, -177.39755, -6.5, 99.09442)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater7" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1172285047]
+transform = Transform3D(20.816732, -0.010509476, -5.5367093, 0.1799934, 0.99994105, -0.08152607, 13.843097, 0.0028021408, 8.326957, -134.96564, -6.5, 103.9197)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater15" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1036376049]
+transform = Transform3D(-22.410362, 0.010066977, 4.4310226, 0.17999348, 0.9999413, -0.08152608, -11.078947, -0.0041178986, -8.964338, -181.01152, -6.4999886, 197.30675)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater16" type="MeshInstance3D" parent="Props/Nature/River" unique_id=2071239707]
+transform = Transform3D(-16.82896, -0.00118234, -7.394973, 0.1799934, 0.99994105, -0.08152608, 18.486582, -0.010812176, -6.7311015, -158.95683, -6.4999924, 149.15521)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater31" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1601321052]
+transform = Transform3D(-16.82896, -0.00118234, -7.394973, 0.1799934, 0.99994105, -0.08152608, 18.486582, -0.010812176, -6.7311015, -177.23172, -6.4999924, 180.47926)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater32" type="MeshInstance3D" parent="Props/Nature/River" unique_id=435201457]
+transform = Transform3D(-1.0592897, -0.0077600414, -39.94265, 0.1439947, 0.9999408, -0.32610404, 19.971409, -0.0076212105, -2.116219, -101.77243, -6.4999924, -197.19373)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="RiverWater11" type="MeshInstance3D" parent="Props/Nature/River" unique_id=1993641708]
+transform = Transform3D(21.093473, -0.008671431, -10.733672, -0.1294253, 0.9996915, -0.48582822, 13.418217, 0.023274027, 16.868675, -143.92816, -6.5559235, 111.91805)
+material_override = SubResource("ShaderMaterial_dnftk")
+mesh = SubResource("PlaneMesh_8im1r")
+
+[node name="Palms" type="Node3D" parent="Props/Nature" unique_id=1580503337]
+
+[node name="VoxelPalm1" parent="Props/Nature/Palms" unique_id=702273643 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 162.40114, -2.7623315, 125.82948)
+
+[node name="VoxelPalm2" parent="Props/Nature/Palms" unique_id=265716195 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 143.51637, -2.7623315, 128.99583)
+
+[node name="VoxelPalm3" parent="Props/Nature/Palms" unique_id=1225065434 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 113.39587, -2.7623315, 144.4491)
+
+[node name="VoxelPalm4" parent="Props/Nature/Palms" unique_id=824437298 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 124.69492, -2.7623315, 137.93008)
+
+[node name="VoxelPalm5" parent="Props/Nature/Palms" unique_id=1531615656 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 98.437126, -2.7623315, 151.94263)
+
+[node name="VoxelPalm6" parent="Props/Nature/Palms" unique_id=362127261 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 102.4585, -2.7623315, 147.09933)
+
+[node name="VoxelPalm7" parent="Props/Nature/Palms" unique_id=1488383383 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 115.22812, -2.7623315, 165.59023)
+
+[node name="VoxelPalm8" parent="Props/Nature/Palms" unique_id=1258237351 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 129.19055, -2.7623315, 156.74512)
+
+[node name="VoxelPalm9" parent="Props/Nature/Palms" unique_id=1752632045 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 152.30794, -2.7623334, 157.72662)
+
+[node name="VoxelPalm10" parent="Props/Nature/Palms" unique_id=1806799653 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 153.30632, -2.7623315, 138.4195)
+
+[node name="VoxelPalm11" parent="Props/Nature/Palms" unique_id=1495637897 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 128.99126, -2.7623315, 139.87991)
+
+[node name="VoxelPalm12" parent="Props/Nature/Palms" unique_id=1616064116 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 109.40791, -2.7623315, 149.10582)
+
+[node name="VoxelPalm13" parent="Props/Nature/Palms" unique_id=992580265 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 100.04158, -2.7623315, 159.26773)
+
+[node name="VoxelPalm14" parent="Props/Nature/Palms" unique_id=360475642 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 99.87074, -2.7623315, 174.99539)
+
+[node name="VoxelPalm15" parent="Props/Nature/Palms" unique_id=1965493749 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 145.27934, -2.7623315, 163.46138)
+
+[node name="VoxelPalm16" parent="Props/Nature/Palms" unique_id=351277908 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 138.0901, -2.7623315, 149.22113)
+
+[node name="VoxelPalm17" parent="Props/Nature/Palms" unique_id=261340397 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 128.50482, -2.7623315, 129.80609)
+
+[node name="VoxelPalm18" parent="Props/Nature/Palms" unique_id=234469837 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 167.3185, -2.7623315, 113.230316)
+
+[node name="VoxelPalm19" parent="Props/Nature/Palms" unique_id=23537786 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 152.03293, -2.7623315, 123.721306)
+
+[node name="VoxelPalm20" parent="Props/Nature/Palms" unique_id=1616494098 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 109.18055, -2.7623315, 155.08499)
+
+[node name="VoxelPalm21" parent="Props/Nature/Palms" unique_id=1543360864 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 148.67201, -2.7623315, 175.32527)
+
+[node name="VoxelPalm22" parent="Props/Nature/Palms" unique_id=106273550 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 118.74768, -2.7623315, 180.29962)
+
+[node name="VoxelPalm23" parent="Props/Nature/Palms" unique_id=106950644 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 150.4757, -2.7623315, 168.71782)
+
+[node name="VoxelPalm24" parent="Props/Nature/Palms" unique_id=1339907860 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 142.32057, -2.7623315, 134.5652)
+
+[node name="VoxelPalm25" parent="Props/Nature/Palms" unique_id=746094072 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 111.01069, -2.7623315, 176.82263)
+
+[node name="VoxelPalm26" parent="Props/Nature/Palms" unique_id=1025582917 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 135.82178, -2.7623315, 173.3174)
+
+[node name="VoxelPalm27" parent="Props/Nature/Palms" unique_id=733142729 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 125.90021, -2.7623315, 169.85405)
+
+[node name="VoxelPalm28" parent="Props/Nature/Palms" unique_id=1629298004 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 131.19792, -2.7623315, 182.03061)
+
+[node name="VoxelPalm29" parent="Props/Nature/Palms" unique_id=468721382 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 158.9437, -2.7623315, 167.3385)
+
+[node name="VoxelPalm30" parent="Props/Nature/Palms" unique_id=1079588730 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 152.47842, -2.7623315, 144.26999)
+
+[node name="VoxelPalm31" parent="Props/Nature/Palms" unique_id=1472159549 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 156.59428, -2.7623315, 151.50284)
+
+[node name="VoxelPalm32" parent="Props/Nature/Palms" unique_id=471426913 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 144.8785, -2.7623315, 150.24202)
+
+[node name="VoxelPalm33" parent="Props/Nature/Palms" unique_id=1615527735 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -6.1844788, -0.668221, 138.41553)
+
+[node name="VoxelPalm34" parent="Props/Nature/Palms" unique_id=1479106981 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -20.991928, -0.668221, 136.19768)
+
+[node name="VoxelPalm35" parent="Props/Nature/Palms" unique_id=169317435 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -40.049286, -0.668221, 129.9116)
+
+[node name="VoxelPalm36" parent="Props/Nature/Palms" unique_id=1460098526 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -57.71202, -0.6682248, 123.594284)
+
+[node name="VoxelPalm37" parent="Props/Nature/Palms" unique_id=124149294 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -71.46061, -0.6682248, 119.83417)
+
+[node name="VoxelPalm38" parent="Props/Nature/Palms" unique_id=762976539 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -32.23588, -0.6682248, 134.10722)
+
+[node name="VoxelPalm39" parent="Props/Nature/Palms" unique_id=674533831 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -84.902954, -0.6682286, 113.53747)
+
+[node name="VoxelPalm40" parent="Props/Nature/Palms" unique_id=617934617 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -100.66484, -0.6682286, 102.150955)
+
+[node name="VoxelPalm41" parent="Props/Nature/Palms" unique_id=760373601 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -82.51493, -0.6682286, 107.06573)
+
+[node name="VoxelPalm42" parent="Props/Nature/Palms" unique_id=761957415 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -45.5646, -0.6682286, 121.10808)
+
+[node name="VoxelPalm43" parent="Props/Nature/Palms" unique_id=443978160 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -12.724665, -0.6682286, 140.13828)
+
+[node name="VoxelPalm44" parent="Props/Nature/Palms" unique_id=1900540145 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -94.86251, -0.66823435, 106.92867)
+
+[node name="VoxelPalm45" parent="Props/Nature/Palms" unique_id=42842074 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -125.196976, -0.6682286, 86.84078)
+
+[node name="VoxelPalm46" parent="Props/Nature/Palms" unique_id=598573912 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -145.53317, -0.6682286, 75.49582)
+
+[node name="VoxelPalm47" parent="Props/Nature/Palms" unique_id=1352738406 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -132.65742, -0.6682286, 81.80453)
+
+[node name="VoxelPalm48" parent="Props/Nature/Palms" unique_id=2138179033 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -162.14761, -0.6682439, 45.472538)
+
+[node name="VoxelPalm49" parent="Props/Nature/Palms" unique_id=819285922 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -154.39984, -0.6682515, 67.24254)
+
+[node name="VoxelPalm50" parent="Props/Nature/Palms" unique_id=258983654 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -151.8682, -0.6682439, 51.755417)
+
+[node name="VoxelPalm51" parent="Props/Nature/Palms" unique_id=1953675391 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -173.83434, -0.6682515, 39.341713)
+
+[node name="VoxelPalm52" parent="Props/Nature/Palms" unique_id=1405571759 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -121.65583, -0.6682515, 82.02127)
+
+[node name="VoxelPalm53" parent="Props/Nature/Palms" unique_id=197247710 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -110.391235, -0.6682439, 96.21215)
+
+[node name="VoxelPalm54" parent="Props/Nature/Palms" unique_id=192153807 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -75.28362, -0.6682515, 107.284225)
+
+[node name="VoxelPalm55" parent="Props/Nature/Palms" unique_id=1350333385 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -177.45236, -0.6682515, -40.668854)
+
+[node name="VoxelPalm56" parent="Props/Nature/Palms" unique_id=440526857 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -167.91745, -0.66825914, -52.853043)
+
+[node name="VoxelPalm57" parent="Props/Nature/Palms" unique_id=495316424 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -151.45694, -0.66825914, -66.77231)
+
+[node name="VoxelPalm58" parent="Props/Nature/Palms" unique_id=1266380361 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -138.80023, -0.6682515, -81.25528)
+
+[node name="VoxelPalm59" parent="Props/Nature/Palms" unique_id=1176302174 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -116.3661, -0.6682515, 150.66127)
+
+[node name="VoxelPalm60" parent="Props/Nature/Palms" unique_id=1206803175 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -98.85356, -0.6682515, 153.97005)
+
+[node name="VoxelPalm61" parent="Props/Nature/Palms" unique_id=1230888701 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -83.28944, -0.6682515, 163.60231)
+
+[node name="VoxelPalm62" parent="Props/Nature/Palms" unique_id=1680732118 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -45.395508, -1.442915, 189.06699)
+
+[node name="VoxelPalm63" parent="Props/Nature/Palms" unique_id=1259236527 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -73.28835, -0.6682515, 174.29517)
+
+[node name="VoxelPalm64" parent="Props/Nature/Palms" unique_id=1294270681 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -66.3972, -0.6682477, 174.15672)
+
+[node name="VoxelPalm65" parent="Props/Nature/Palms" unique_id=1374060659 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -29.877693, -1.8136225, 189.03256)
+
+[node name="VoxelPalm66" parent="Props/Nature/Palms" unique_id=1180369393 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -15.69669, -3.1269917, 206.29306)
+
+[node name="VoxelPalm67" parent="Props/Nature/Palms" unique_id=1223280971 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -1.7079659, -4.3343644, 209.0332)
+
+[node name="VoxelPalm68" parent="Props/Nature/Palms" unique_id=544598592 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -115.88539, -0.6682477, 161.25293)
+
+[node name="VoxelPalm69" parent="Props/Nature/Palms" unique_id=1828227786 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -69.39524, -0.6682477, 190.96803)
+
+[node name="VoxelPalm70" parent="Props/Nature/Palms" unique_id=1589317402 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -37.223, -3.7740302, 206.60826)
+
+[node name="VoxelPalm71" parent="Props/Nature/Palms" unique_id=469349586 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -107.020744, -0.6682477, 175.9737)
+
+[node name="VoxelPalm72" parent="Props/Nature/Palms" unique_id=747033386 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -134.7948, -0.6682477, 182.80542)
+
+[node name="VoxelPalm73" parent="Props/Nature/Palms" unique_id=437826349 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -109.69658, -0.6682477, 189.10945)
+
+[node name="VoxelPalm74" parent="Props/Nature/Palms" unique_id=557976272 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -171.95663, -0.6682477, 138.63226)
+
+[node name="VoxelPalm75" parent="Props/Nature/Palms" unique_id=909224282 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -176.86302, -0.6682477, 145.81947)
+
+[node name="VoxelPalm76" parent="Props/Nature/Palms" unique_id=944254517 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -183.30501, -0.6682515, 155.35396)
+
+[node name="VoxelPalm77" parent="Props/Nature/Palms" unique_id=285713893 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -171.87015, -0.6682515, 119.473854)
+
+[node name="VoxelPalm78" parent="Props/Nature/Palms" unique_id=1473719003 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -203.88728, -3.0327148, 101.23086)
+
+[node name="VoxelPalm79" parent="Props/Nature/Palms" unique_id=106464788 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -193.8767, -1.7710253, 104.65742)
+
+[node name="VoxelPalm80" parent="Props/Nature/Palms" unique_id=370417519 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -181.13617, -0.6682515, 107.90728)
+
+[node name="VoxelPalm81" parent="Props/Nature/Palms" unique_id=1684936190 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -161.57579, -0.6682515, 126.27044)
+
+[node name="VoxelPalm82" parent="Props/Nature/Palms" unique_id=1423914370 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -183.1469, -0.6682477, 165.17108)
+
+[node name="VoxelPalm83" parent="Props/Nature/Palms" unique_id=952937079 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -177.9882, -0.6682439, 152.07373)
+
+[node name="VoxelPalm84" parent="Props/Nature/Palms" unique_id=246065392 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -213.94788, -4.1047935, 97.416565)
+
+[node name="VoxelPalm85" parent="Props/Nature/Palms" unique_id=1811011719 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -188.20633, -0.66823626, 164.73466)
+
+[node name="VoxelPalm86" parent="Props/Nature/Palms" unique_id=1782852496 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -228.56142, -6.8512273, 90.81514)
+
+[node name="VoxelPalm87" parent="Props/Nature/Palms" unique_id=1579515360 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -213.52357, -2.5764203, 82.94139)
+
+[node name="VoxelPalm88" parent="Props/Nature/Palms" unique_id=363941997 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -207.97255, -2.673627, 87.542114)
+
+[node name="VoxelPalm89" parent="Props/Nature/Palms" unique_id=1259980819 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -194.72614, -2.376401, 95.90517)
+
+[node name="VoxelPalm90" parent="Props/Nature/Palms" unique_id=1304799394 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -224.63576, -7.156361, 81.1469)
+
+[node name="VoxelPalm91" parent="Props/Nature/Palms" unique_id=1888979382 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -150.94962, -2.5608659, -132.53203)
+
+[node name="VoxelPalm92" parent="Props/Nature/Palms" unique_id=853815683 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -178.43356, -4.377769, -116.599754)
+
+[node name="VoxelPalm93" parent="Props/Nature/Palms" unique_id=827605011 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -193.19423, -4.431136, -98.255165)
+
+[node name="VoxelPalm94" parent="Props/Nature/Palms" unique_id=1792522597 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -171.27718, -4.64346, -134.76947)
+
+[node name="VoxelPalm95" parent="Props/Nature/Palms" unique_id=1985667673 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -141.64767, -5.5175576, -160.9911)
+
+[node name="VoxelPalm96" parent="Props/Nature/Palms" unique_id=1370490179 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -127.44769, -0.6682515, -196.13034)
+
+[node name="VoxelPalm97" parent="Props/Nature/Palms" unique_id=201569195 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -202.0422, -4.8518744, -97.86356)
+
+[node name="VoxelPalm98" parent="Props/Nature/Palms" unique_id=1049693234 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -198.5198, -4.0352077, -105.371994)
+
+[node name="VoxelPalm99" parent="Props/Nature/Palms" unique_id=1951321286 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -184.38889, -5.1539655, -124.52044)
+
+[node name="VoxelPalm100" parent="Props/Nature/Palms" unique_id=1500354028 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -155.07971, -1.9325012, -123.52929)
+
+[node name="VoxelPalm101" parent="Props/Nature/Palms" unique_id=2131298271 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 133.66391, -3.991691, -152.5329)
+
+[node name="VoxelPalm102" parent="Props/Nature/Palms" unique_id=181650853 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 176.32956, -2.7320232, -133.59355)
+
+[node name="VoxelPalm103" parent="Props/Nature/Palms" unique_id=714592806 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 204.82153, -3.6686192, -106.883446)
+
+[node name="VoxelPalm104" parent="Props/Nature/Palms" unique_id=1607656637 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 192.33778, -4.668259, -134.47208)
+
+[node name="VoxelPalm105" parent="Props/Nature/Palms" unique_id=497147074 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 171.10905, -1.4635237, -108.90746)
+
+[node name="VoxelPalm106" parent="Props/Nature/Palms" unique_id=84783499 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 219.91254, -4.9189897, -94.92218)
+
+[node name="VoxelPalm107" parent="Props/Nature/Palms" unique_id=448871481 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 209.26344, -5.255772, -123.36363)
+
+[node name="VoxelPalm108" parent="Props/Nature/Palms" unique_id=827525590 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 171.08641, -0.6344924, -122.772675)
+
+[node name="VoxelPalm109" parent="Props/Nature/Palms" unique_id=1418260190 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 197.36821, -2.7771163, -94.22263)
+
+[node name="VoxelPalm110" parent="Props/Nature/Palms" unique_id=1899543383 instance=ExtResource("14_u0b8w")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 168.867, -4.4176407, -152.15976)
+
+[node name="palm_desert" parent="Props/Nature/Palms" unique_id=44651695 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 194.04114, 7.013276, -22.23265)
+
+[node name="palm_desert2" parent="Props/Nature/Palms" unique_id=1498306615 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 198.74808, 7.013276, -2.8198166)
+
+[node name="palm_desert3" parent="Props/Nature/Palms" unique_id=1866787505 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 177.13509, -0.4592867, 22.71)
+
+[node name="palm_desert4" parent="Props/Nature/Palms" unique_id=177181158 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 158.49854, 0.11097717, -38.401024)
+
+[node name="palm_desert5" parent="Props/Nature/Palms" unique_id=2055807705 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 174.6192, 3.1039119, -8.291285)
+
+[node name="palm_desert6" parent="Props/Nature/Palms" unique_id=1102087192 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 169.93329, 0.4959755, -28.507736)
+
+[node name="palm_desert7" parent="Props/Nature/Palms" unique_id=1441966237 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 124.922134, -1.3069916, -26.877495)
+
+[node name="palm_desert8" parent="Props/Nature/Palms" unique_id=356947873 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 105.14775, -1.3751988, -45.572224)
+
+[node name="palm_desert9" parent="Props/Nature/Palms" unique_id=1565432735 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 103.214806, -1.3751988, -81.52437)
+
+[node name="palm_desert10" parent="Props/Nature/Palms" unique_id=190552549 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 90.643555, -1.3751988, -66.106384)
+
+[node name="palm_desert11" parent="Props/Nature/Palms" unique_id=25289229 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 117.32397, -1.3751988, -70.274)
+
+[node name="palm_desert12" parent="Props/Nature/Palms" unique_id=1014322467 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 86.45779, -1.3751988, -57.45855)
+
+[node name="palm_desert13" parent="Props/Nature/Palms" unique_id=2113858493 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 67.51068, -1.3751988, -114.691444)
+
+[node name="palm_desert14" parent="Props/Nature/Palms" unique_id=346564170 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 43.897396, -1.3751988, -90.13693)
+
+[node name="palm_desert15" parent="Props/Nature/Palms" unique_id=958502237 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 78.84774, -1.3751988, -99.24538)
+
+[node name="palm_desert16" parent="Props/Nature/Palms" unique_id=1122218328 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 46.972717, -1.3751988, -123.70904)
+
+[node name="palm_desert17" parent="Props/Nature/Palms" unique_id=2006278862 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -8.844662, -1.3751988, -118.811874)
+
+[node name="palm_desert18" parent="Props/Nature/Palms" unique_id=1611212589 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 19.370827, -1.375195, -152.33368)
+
+[node name="palm_desert19" parent="Props/Nature/Palms" unique_id=2086937144 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -15.190861, -1.375195, -151.5936)
+
+[node name="palm_desert20" parent="Props/Nature/Palms" unique_id=660202898 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -38.510136, -1.3751798, -116.38134)
+
+[node name="palm_desert21" parent="Props/Nature/Palms" unique_id=1284142056 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -68.98886, -1.3751798, -93.533806)
+
+[node name="palm_desert22" parent="Props/Nature/Palms" unique_id=2044911857 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -36.215103, -1.3751798, -90.86098)
+
+[node name="palm_desert23" parent="Props/Nature/Palms" unique_id=45977479 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -98.28485, -1.3751798, -74.50885)
+
+[node name="palm_desert24" parent="Props/Nature/Palms" unique_id=753724434 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -115.41232, -1.375195, -36.67644)
+
+[node name="palm_desert25" parent="Props/Nature/Palms" unique_id=1458058894 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -89.99483, -1.375195, -51.15753)
+
+[node name="palm_desert26" parent="Props/Nature/Palms" unique_id=1882269319 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -148.78827, -1.3751798, 1.7785301)
+
+[node name="palm_desert27" parent="Props/Nature/Palms" unique_id=1626861362 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -135.45358, -1.3751798, 27.84444)
+
+[node name="palm_desert28" parent="Props/Nature/Palms" unique_id=1313932815 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -103.89203, -1.3751798, 32.594498)
+
+[node name="palm_desert29" parent="Props/Nature/Palms" unique_id=1965057708 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -97.105225, -1.3751798, 61.630142)
+
+[node name="palm_desert30" parent="Props/Nature/Palms" unique_id=1194497513 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 13.468582, -1.3752103, 107.101105)
+
+[node name="palm_desert31" parent="Props/Nature/Palms" unique_id=1694205704 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 41.907646, -1.3752103, 85.67347)
+
+[node name="palm_desert32" parent="Props/Nature/Palms" unique_id=774134725 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -34.96425, -1.3752103, 83.54868)
+
+[node name="palm_desert33" parent="Props/Nature/Palms" unique_id=848919190 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -28.508698, -1.3752103, 107.73262)
+
+[node name="palm_desert34" parent="Props/Nature/Palms" unique_id=832841994 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 57.843605, -1.3752103, 76.95374)
+
+[node name="palm_desert35" parent="Props/Nature/Palms" unique_id=2033189841 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 93.0882, -1.3752103, 52.503105)
+
+[node name="palm_desert36" parent="Props/Nature/Palms" unique_id=1763982142 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 81.81492, -1.3752103, 73.30901)
+
+[node name="palm_desert37" parent="Props/Nature/Palms" unique_id=73361636 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 105.47608, -1.3752103, 27.517326)
+
+[node name="palm_desert38" parent="Props/Nature/Palms" unique_id=462333955 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 118.57293, -1.3752103, 36.05443)
+
+[node name="palm_desert39" parent="Props/Nature/Palms" unique_id=2012552757 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 136.94516, -1.3752103, 13.204403)
+
+[node name="palm_desert40" parent="Props/Nature/Palms" unique_id=1979342226 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 101.93643, -1.3752103, 49.217316)
+
+[node name="palm_desert41" parent="Props/Nature/Palms" unique_id=1497697574 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 47.411972, -1.375195, 99.1594)
+
+[node name="palm_desert42" parent="Props/Nature/Palms" unique_id=993046589 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 68.73534, -1.375195, 44.10444)
+
+[node name="palm_desert43" parent="Props/Nature/Palms" unique_id=2120462206 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -9.395752, -1.3752027, 95.65811)
+
+[node name="palm_desert44" parent="Props/Nature/Palms" unique_id=931147097 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 37.42087, 11.254461, 47.817326)
+
+[node name="palm_desert45" parent="Props/Nature/Palms" unique_id=561843705 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 54.421875, 11.254461, 44.84199)
+
+[node name="palm_desert46" parent="Props/Nature/Palms" unique_id=1810069802 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 75.689064, 11.254461, 21.507523)
+
+[node name="palm_desert47" parent="Props/Nature/Palms" unique_id=462028685 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 72.95496, 11.254461, 1.7441177)
+
+[node name="palm_desert48" parent="Props/Nature/Palms" unique_id=1675533221 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 75.44721, 12.892993, -30.018414)
+
+[node name="palm_desert49" parent="Props/Nature/Palms" unique_id=1090209949 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 63.052155, 12.892993, -37.400444)
+
+[node name="palm_desert50" parent="Props/Nature/Palms" unique_id=1270428840 instance=ExtResource("22_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -15.000702, 3.5118399, 58.210148)
+
+[node name="Trees" type="Node3D" parent="Props/Nature" unique_id=946093866]
+
+[node name="tree_fall" parent="Props/Nature/Trees" unique_id=1112588286 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 144.37224, 1.2909889, 38.8026)
+
+[node name="tree_fall2" parent="Props/Nature/Trees" unique_id=1727122595 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 127.45207, 1.2909889, 48.85774)
+
+[node name="tree_fall3" parent="Props/Nature/Trees" unique_id=454550515 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 112.92284, -0.4240327, 44.28292)
+
+[node name="tree_fall4" parent="Props/Nature/Trees" unique_id=246260419 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 90.60547, -0.3699541, 68.755005)
+
+[node name="tree_fall5" parent="Props/Nature/Trees" unique_id=998264117 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 69.618286, -0.3699541, 93.463844)
+
+[node name="tree_fall6" parent="Props/Nature/Trees" unique_id=1957067335 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 35.0091, -0.3699541, 102.41988)
+
+[node name="tree_fall7" parent="Props/Nature/Trees" unique_id=1419830198 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 20.68774, -0.3699541, 83.76491)
+
+[node name="tree_fall8" parent="Props/Nature/Trees" unique_id=1347872269 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 122.466995, -0.050844193, 7.4961777)
+
+[node name="tree_fall9" parent="Props/Nature/Trees" unique_id=1656198180 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 119.217094, -0.009337425, -6.5268564)
+
+[node name="tree_fall10" parent="Props/Nature/Trees" unique_id=2056881071 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 131.69676, -0.009337425, -11.092133)
+
+[node name="tree_fall11" parent="Props/Nature/Trees" unique_id=536515528 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 136.47473, -1.0858831, -61.608128)
+
+[node name="tree_fall12" parent="Props/Nature/Trees" unique_id=1234266816 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 109.93637, -1.0858831, -88.25545)
+
+[node name="tree_fall13" parent="Props/Nature/Trees" unique_id=1339333460 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 51.670395, -1.0858755, -153.5524)
+
+[node name="tree_fall14" parent="Props/Nature/Trees" unique_id=277164584 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 14.250519, -1.0858831, -109.989365)
+
+[node name="tree_fall15" parent="Props/Nature/Trees" unique_id=1095919664 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 1.1961899, -1.0858831, -163.18965)
+
+[node name="tree_fall16" parent="Props/Nature/Trees" unique_id=233174774 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -54.780537, -1.0858831, -136.54288)
+
+[node name="tree_fall17" parent="Props/Nature/Trees" unique_id=691396838 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -129.35399, -1.0858984, -4.092911)
+
+[node name="tree_fall18" parent="Props/Nature/Trees" unique_id=838328110 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -141.74094, -1.0859137, -48.33921)
+
+[node name="tree_fall19" parent="Props/Nature/Trees" unique_id=52785908 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -150.2349, -1.0859137, -22.989609)
+
+[node name="tree_fall20" parent="Props/Nature/Trees" unique_id=8366335 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -115.48597, -1.0859118, 33.24437)
+
+[node name="tree_fall21" parent="Props/Nature/Trees" unique_id=1803515013 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -117.89795, -1.0859098, 66.12993)
+
+[node name="tree_fall22" parent="Props/Nature/Trees" unique_id=875621193 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -66.9409, -1.0859175, 77.3433)
+
+[node name="tree_fall23" parent="Props/Nature/Trees" unique_id=1406230417 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -89.70312, -1.3324766, 80.589745)
+
+[node name="tree_fall24" parent="Props/Nature/Trees" unique_id=1608548852 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -68.23481, -1.3324842, 99.28379)
+
+[node name="tree_fall25" parent="Props/Nature/Trees" unique_id=230156796 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -43.450287, -1.3324842, 103.53209)
+
+[node name="tree_fall26" parent="Props/Nature/Trees" unique_id=576501316 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -82.3792, -1.3324842, 58.824158)
+
+[node name="tree_fall27" parent="Props/Nature/Trees" unique_id=640357871 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -24.767387, 17.220587, -30.29859)
+
+[node name="tree_fall28" parent="Props/Nature/Trees" unique_id=1754561569 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -24.523293, 17.220587, -11.569746)
+
+[node name="tree_fall29" parent="Props/Nature/Trees" unique_id=1569858788 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -32.068512, 17.220587, 9.314768)
+
+[node name="tree_fall30" parent="Props/Nature/Trees" unique_id=1403521072 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -16.897404, 17.22059, -33.426224)
+
+[node name="tree_fall31" parent="Props/Nature/Trees" unique_id=521220451 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -14.207884, 17.22059, 18.597576)
+
+[node name="tree_fall32" parent="Props/Nature/Trees" unique_id=1018310931 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 8.967295, 17.22059, 26.209293)
+
+[node name="tree_fall33" parent="Props/Nature/Trees" unique_id=291893467 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 9.697828, 17.22059, -43.737392)
+
+[node name="tree_fall34" parent="Props/Nature/Trees" unique_id=154032829 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 27.296364, 17.22059, -34.710518)
+
+[node name="tree_fall35" parent="Props/Nature/Trees" unique_id=1854150736 instance=ExtResource("20_hfayo")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 30.590935, 17.220594, 27.191605)
+
+[node name="tree_oak" parent="Props/Nature/Trees" unique_id=1603338157 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -115.784096, -0.17273712, 142.50693)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak2" parent="Props/Nature/Trees" unique_id=1823623826 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -122.48277, -0.32779253, 141.531)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak3" parent="Props/Nature/Trees" unique_id=434596453 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -142.47665, -0.32779253, 163.45346)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak5" parent="Props/Nature/Trees" unique_id=883923520 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -151.36021, -0.32779253, 170.22128)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak6" parent="Props/Nature/Trees" unique_id=572768526 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -156.01183, -0.32779253, 177.56152)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak7" parent="Props/Nature/Trees" unique_id=405497001 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -184.55954, -0.32779253, 94.95475)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak8" parent="Props/Nature/Trees" unique_id=1714104744 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -177.08704, -0.32779253, 103.5363)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak9" parent="Props/Nature/Trees" unique_id=1682281275 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -174.44974, -0.32779253, 111.10849)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak10" parent="Props/Nature/Trees" unique_id=1413447180 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -166.5829, -0.32779253, 118.811386)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak11" parent="Props/Nature/Trees" unique_id=273639592 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -193.06523, -0.9611982, 124.41761)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak12" parent="Props/Nature/Trees" unique_id=432731969 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -186.26152, -0.9611982, 133.01859)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak13" parent="Props/Nature/Trees" unique_id=359142370 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -199.9092, -0.9611982, 117.80167)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak14" parent="Props/Nature/Trees" unique_id=510456901 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -212.1657, -4.906368, 138.02591)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak15" parent="Props/Nature/Trees" unique_id=611698938 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -198.78459, -1.4968016, 138.52666)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak16" parent="Props/Nature/Trees" unique_id=1055667098 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -194.94727, -1.4968017, 146.2409)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak17" parent="Props/Nature/Trees" unique_id=1749151820 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -164.43906, -1.0466117, -112.553055)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak18" parent="Props/Nature/Trees" unique_id=975747264 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -163.66339, -1.0466117, -117.494286)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak19" parent="Props/Nature/Trees" unique_id=2002301627 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -172.08366, -1.2650442, -106.43307)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak20" parent="Props/Nature/Trees" unique_id=1524203220 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -146.43245, -2.3006458, -134.8322)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak21" parent="Props/Nature/Trees" unique_id=1172640000 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -143.27339, -3.531475, -147.45699)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak23" parent="Props/Nature/Trees" unique_id=311938276 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -141.76782, -3.531475, -140.99353)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak24" parent="Props/Nature/Trees" unique_id=1599000840 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -137.39723, -3.531475, -169.79245)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak22" parent="Props/Nature/Trees" unique_id=1727859320 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -149.1096, -3.5933123, -162.4617)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak25" parent="Props/Nature/Trees" unique_id=1149807419 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 161.715, -3.5933123, 142.63374)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak26" parent="Props/Nature/Trees" unique_id=391146053 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 165.37938, -4.8190145, 151.6359)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak27" parent="Props/Nature/Trees" unique_id=624535749 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 167.1144, -6.414542, 166.66037)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak28" parent="Props/Nature/Trees" unique_id=1647619790 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 161.48616, -6.414542, 181.93193)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak29" parent="Props/Nature/Trees" unique_id=73204457 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 160.29503, -5.2221518, 188.57346)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak30" parent="Props/Nature/Trees" unique_id=333179544 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 124.109184, -1.8735781, 185.6743)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak31" parent="Props/Nature/Trees" unique_id=1943385331 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 122.97719, -1.7901258, 176.11221)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak32" parent="Props/Nature/Trees" unique_id=1024143568 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 111.176254, -1.7901258, 169.9081)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak33" parent="Props/Nature/Trees" unique_id=414825744 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 109.69741, -0.9465009, 160.38571)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="tree_oak4" parent="Props/Nature/Trees" unique_id=1667658133 instance=ExtResource("21_evf6v")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -133.2286, -0.32779253, 154.118)
+custom_item_drop_id = "oak_wood"
+max_health = 4
+
+[node name="Ruins" type="Node3D" parent="Props/Nature" unique_id=1195164755]
+
+[node name="tent_detailedOpen" parent="Props/Nature/Ruins" unique_id=1493531754 instance=ExtResource("19_1faj8")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 149.63133, 0.702106, 10.146685)
+
+[node name="bed" parent="Props/Nature/Ruins" unique_id=1798672886 instance=ExtResource("20_4d2gm")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 147.33081, 0.29668832, 10.399433)
+
+[node name="stone_largeA" parent="Props/Nature/Ruins" unique_id=942298043 instance=ExtResource("21_pqxyo")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 135.75389, -0.972553, 30.230766)
+
+[node name="stone_largeA2" parent="Props/Nature/Ruins" unique_id=1015129062 instance=ExtResource("21_pqxyo")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 131.07709, -0.972553, -37.949257)
+
+[node name="stone_largeA3" parent="Props/Nature/Ruins" unique_id=1656661562 instance=ExtResource("21_pqxyo")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 163.25989, -0.972553, -34.7165)
+
+[node name="stone_largeA4" parent="Props/Nature/Ruins" unique_id=1771684232 instance=ExtResource("21_pqxyo")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 171.77875, 1.2909396, 10.6183605)
+
+[node name="stone_largeA5" parent="Props/Nature/Ruins" unique_id=695431138 instance=ExtResource("21_pqxyo")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 159.93222, -1.2163274, 32.46708)
+
+[node name="stone_largeA6" parent="Props/Nature/Ruins" unique_id=116601064 instance=ExtResource("21_pqxyo")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 142.06067, -0.74737144, -57.09253)
+
+[node name="campfire_bricks" parent="Props/Nature/Ruins" unique_id=880064592 instance=ExtResource("22_utbmu")]
+transform = Transform3D(9.6, 0, 0, 0, 9.6, 0, 0, 0, 9.6, 151.09213, 0.45472932, -22.718292)
+
+[node name="campfire_logs" parent="Props/Nature/Ruins" unique_id=1161809800 instance=ExtResource("23_6p710")]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 151.132, 0.4420352, -22.775217)
+
+[node name="canoe" parent="Props/Nature/Ruins" unique_id=1115348389 instance=ExtResource("24_aqffh")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 166.12358, 6.249692, 44.699635)
+
+[node name="canoe_paddle" parent="Props/Nature/Ruins" unique_id=999915477 instance=ExtResource("25_vixvy")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 169.66139, 8.37647, 43.003017)
+
+[node name="fence_corner" parent="Props/Nature/Ruins" unique_id=178191903 instance=ExtResource("26_6p710")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 159.41315, 0.052600384, -47.303337)
+
+[node name="fence_corner2" parent="Props/Nature/Ruins" unique_id=704222996 instance=ExtResource("26_6p710")]
+transform = Transform3D(-3, 0, -2.6226832e-07, 0, 3, 0, 2.6226832e-07, 0, -3, 147.25531, 0.052600622, -29.762344)
+
+[node name="fence_corner3" parent="Props/Nature/Ruins" unique_id=937074056 instance=ExtResource("26_6p710")]
+transform = Transform3D(-1.3113416e-07, 0, 3, 0, 3, 0, -3, 0, -1.3113416e-07, 146.83624, 0.052600384, -45.316177)
+
+[node name="fence_corner4" parent="Props/Nature/Ruins" unique_id=276171134 instance=ExtResource("26_6p710")]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 158.55533, 0.052600384, -29.980064)
+
+[node name="fence_gate" parent="Props/Nature/Ruins" unique_id=1875803311 instance=ExtResource("27_vixvy")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 153.02989, 0.20944238, -27.114)
+
+[node name="fence_planks" parent="Props/Nature/Ruins" unique_id=756318023 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 155.68694, -9.536743e-07, -27.188023)
+
+[node name="fence_planks2" parent="Props/Nature/Ruins" unique_id=1339622107 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 149.92552, -9.536743e-07, -27.083572)
+
+[node name="fence_planks3" parent="Props/Nature/Ruins" unique_id=300093928 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 168.9224, -9.536743e-07, -43.178345)
+
+[node name="fence_planks4" parent="Props/Nature/Ruins" unique_id=574654734 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 172.77042, 0.82739735, -36.763424)
+
+[node name="fence_planks5" parent="Props/Nature/Ruins" unique_id=1760674020 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 174.08246, 9.536743e-07, -42.77034)
+
+[node name="fence_planks6" parent="Props/Nature/Ruins" unique_id=2026073065 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 171.34834, 0.94146633, -28.97494)
+
+[node name="fence_planks7" parent="Props/Nature/Ruins" unique_id=558071720 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 165.29218, 9.536743e-07, -48.1482)
+
+[node name="fence_planks8" parent="Props/Nature/Ruins" unique_id=1564427027 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 154.60701, 2.861023e-06, -53.511337)
+
+[node name="fence_planks9" parent="Props/Nature/Ruins" unique_id=2083585646 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 134.71664, 2.861023e-06, -54.815006)
+
+[node name="fence_planks10" parent="Props/Nature/Ruins" unique_id=1274964296 instance=ExtResource("28_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 141.21695, 2.861023e-06, -42.106544)
+
+[node name="pot_large" parent="Props/Nature/Ruins" unique_id=1339192404 instance=ExtResource("29_qlprg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 152.39331, -0.14322805, -36.706493)
+
+[node name="sign" parent="Props/Nature/Ruins" unique_id=387858405 instance=ExtResource("30_55vla")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 152.72246, -0.0378685, 3.418651)
+
+[node name="statue_obelisk" parent="Props/Nature/Ruins" unique_id=1324709073 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 99.003914, 0, -96.46026)
+
+[node name="statue_obelisk2" parent="Props/Nature/Ruins" unique_id=1419532328 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 97.620285, 0, 56.230858)
+
+[node name="statue_obelisk3" parent="Props/Nature/Ruins" unique_id=380745921 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 124.62589, 0, -73.03796)
+
+[node name="statue_obelisk4" parent="Props/Nature/Ruins" unique_id=262373446 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 116.829414, 0, 40.80123)
+
+[node name="statue_obelisk5" parent="Props/Nature/Ruins" unique_id=1883039113 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 37.567, 0, 101.609985)
+
+[node name="statue_obelisk6" parent="Props/Nature/Ruins" unique_id=1919518052 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 42.231743, 0, -111.43448)
+
+[node name="statue_obelisk7" parent="Props/Nature/Ruins" unique_id=2106687143 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 83.10901, 0, -94.12352)
+
+[node name="statue_obelisk8" parent="Props/Nature/Ruins" unique_id=1879039198 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 116.89618, 0, 3.7546005)
+
+[node name="statue_obelisk9" parent="Props/Nature/Ruins" unique_id=313836256 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 112.73563, 0, -36.79059)
+
+[node name="statue_obelisk10" parent="Props/Nature/Ruins" unique_id=2037924694 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 182.5425, 4.8202543, -2.1016617)
+
+[node name="statue_obelisk11" parent="Props/Nature/Ruins" unique_id=691381921 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 188.76982, 4.8202543, -30.628748)
+
+[node name="statue_obelisk12" parent="Props/Nature/Ruins" unique_id=1705683286 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 194.47627, 5.270314, 6.7340508)
+
+[node name="statue_obelisk13" parent="Props/Nature/Ruins" unique_id=433374764 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 201.7726, 9.053789, -14.821921)
+
+[node name="statue_obelisk14" parent="Props/Nature/Ruins" unique_id=1013064296 instance=ExtResource("31_r6kky")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 223.71693, 16.247221, -18.934898)
+
+[node name="rock_largeA" parent="Props/Nature/Ruins" unique_id=27915169 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(0.8290729, 0, -4.9307847, 0, 5, 0, 4.9307847, 0, 0.8290729, 125.49092, 13.068771, 68.22323)
+
+[node name="rock_largeA2" parent="Props/Nature/Ruins" unique_id=574689017 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(3.304397, 0, -3.7524605, 0, 5, 0, 3.7524605, 0, 3.304397, 139.05496, 10.253367, 61.13891)
+
+[node name="rock_largeA3" parent="Props/Nature/Ruins" unique_id=2040179901 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(4.8102756, 0, -1.3642758, 0, 5, 0, 1.3642758, 0, 4.8102756, 150.33862, 12.946978, 55.87203)
+
+[node name="rock_largeA4" parent="Props/Nature/Ruins" unique_id=1346881661 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(4.8102756, 0, -1.3642758, 0, 5, 0, 1.3642758, 0, 4.8102756, 111.00487, 10.575895, 77.8152)
+
+[node name="rock_largeA5" parent="Props/Nature/Ruins" unique_id=14994689 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(4.8102756, 0, -1.3642758, 0, 5, 0, 1.3642758, 0, 4.8102756, 128.6252, 1.9589415, 118.90662)
+
+[node name="rock_largeA6" parent="Props/Nature/Ruins" unique_id=1991919245 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(-0.5435803, 0, -4.970364, 0, 4.9999995, 0, 4.970364, 0, -0.5435803, 117.92495, 1.9589415, 126.116875)
+
+[node name="rock_largeA7" parent="Props/Nature/Ruins" unique_id=1298503318 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(-0.5435803, 0, -4.970364, 0, 4.9999995, 0, 4.970364, 0, -0.5435803, 105.34205, 0.95983315, 135.09322)
+
+[node name="rock_largeA8" parent="Props/Nature/Ruins" unique_id=1931062736 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(-4.495433, 0, -2.1888537, 0, 4.9999995, 0, 2.1888537, 0, -4.495433, 141.05347, 5.715719, 111.598434)
+
+[node name="rock_largeA9" parent="Props/Nature/Ruins" unique_id=1201206211 instance=ExtResource("32_f1hjj")]
+transform = Transform3D(-4.495433, 0, -2.1888537, 0, 4.9999995, 0, 2.1888537, 0, -4.495433, 159.702, 6.4495335, 102.774734)
+
+[node name="rock_smallFlatA" parent="Props/Nature/Ruins" unique_id=1869880873 instance=ExtResource("33_cmvaf")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 105.36001, -0.0440979, 154.51035)
+
+[node name="rock_smallFlatA2" parent="Props/Nature/Ruins" unique_id=1072700153 instance=ExtResource("33_cmvaf")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 87.29021, -0.044098854, 156.64287)
+
+[node name="rock_smallFlatA3" parent="Props/Nature/Ruins" unique_id=1709358616 instance=ExtResource("33_cmvaf")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 116.080666, -0.044098854, 147.17241)
+
+[node name="rock_smallFlatA4" parent="Props/Nature/Ruins" unique_id=1132509420 instance=ExtResource("33_cmvaf")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 104.83165, 1.1740198, 141.93874)
+
+[node name="rock_smallFlatA5" parent="Props/Nature/Ruins" unique_id=2039347927 instance=ExtResource("33_cmvaf")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 128.29176, -0.82147884, 153.00859)

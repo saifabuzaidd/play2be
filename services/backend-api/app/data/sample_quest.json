@@ -1,0 +1,168 @@
+{
+  "quest_id": "metals_nonmetals_01",
+  "title": "الفرق بين الفلزات واللافلزات",
+  "description": "اعرف الفرق بين الفلزات واللافلزات عن طريق البحث عنهم وتحليل خصائصهم الفيزيائية في بيئة الصحراء.",
+  "category": "MATERIAL_SCIENCE",
+  "meta": {
+	"title": "فلزات ولا لافلزات؟",
+	"category": "MATERIAL_SCIENCE",
+	"complexity_level": "EASY",
+	"core_concept": "تمييز الفلزات عن اللافلزات بناءً على خصائصها الفيزيائية الظاهرة مثل اللمعان والتوصيل الحراري.",
+	"icon_id": "icon_default"
+  },
+  "skill_rewards": {
+	"engineering": 7,
+	"logic": 8,
+	"creativity": 5,
+	"mathematics": 3,
+	"planning": 6
+  },
+  "prerequisites": {
+	"required_quest_ids": [],
+	"required_tool_id": null,
+	"min_player_level": 1
+  },
+  "environment_setup": {
+	"landmark_id": "desert_zone_1",
+	"spawns": [
+	  {
+		"entity_type": "PROP",
+		"entity_id": "sign",
+		"grid_position": {
+		  "x": 0,
+		  "y": 0,
+		  "z": 0
+		},
+		"rotation_y": 0
+	  },
+	  {
+		"entity_type": "VOXEL",
+		"entity_id": "copper",
+		"grid_position": {
+		  "x": -3,
+		  "y": -1,
+		  "z": 2
+		},
+		"rotation_y": 0
+	  },
+	  {
+		"entity_type": "VOXEL",
+		"entity_id": "coal",
+		"grid_position": {
+		  "x": 3,
+		  "y": -1,
+		  "z": -2
+		},
+		"rotation_y": 0
+	  },
+	  {
+		"entity_type": "PROP",
+		"entity_id": "pot_large",
+		"grid_position": {
+		  "x": 0.5,
+		  "y": 0,
+		  "z": 1.5
+		},
+		"rotation_y": 45
+	  }
+	],
+	"initial_inventory": [],
+	"clear_area": {
+	  "radius": 8
+	}
+  },
+  "constraints": {
+	"time_limit_sec": 600,
+	"allowed_zones": [
+      "desert_zone_1"
+	],
+	"forbidden_items": [
+      "basalt"
+	]
+  },
+  "pedagogical_feedback": {
+	"concept_tested": "تحديد الفروقات الأساسية بين الفلزات واللافلزات من خلال الملاحظة العملية للخصائص الفيزيائية.",
+	"global_success_message": "مبروك! قدرت تحدد خصائص الفلزات واللافلزات وتفرق بينهم وتفهم أساسيات المواد في عالمنا!",
+	"misconceptions_map": {
+	  "basalt": "البازلت حجر بركاني، ليه خصائص واستخدامات مختلفة تمامًا عن الفلزات واللافلزات!"
+	}
+  },
+  "hints": [
+	{
+	  "trigger_time_sec": 30,
+	  "text": "ركز في الكلام اللي على اليافطة، هتلاقي مفتاح حل المهمة هناك. دور حوالين منطقة الصحراء دي، الفلزات واللافلزات بتكون موجودة في الصخور."
+	},
+	{
+	  "trigger_time_sec": 90,
+	  "text": "النحاس (فلز) بيلمع بلون محمر وممكن تلاقيه في عروق بالصخور، أما الفحم (لافلز) بيبقى لونه غامق ومطفي وممكن تلاقيه على شكل كتل سودا."
+	}
+  ],
+  "objectives": [
+	{
+	  "id": "step_1_metals_lesson",
+	  "type": "DISCOVER_SIGN",
+	  "title": "اقرأ عن الفلزات واللافلزات",
+	  "description": "اقرا اليافطة الأثرية عشان تفهم إيه الفرق بين الفلزات واللافلزات وخصائص كل نوع.",
+	  "payload": {
+		"sign_id": "sign",
+		"story_text": "يا مسافر في الأرض، جزيرتنا كانت غنية بالمعادن، زي النحاس والدهب اللي بيلمعوا ويوصلوا الكهربا والحرارة كويس. دي بنسميها 'فلزات'. بس مش كل حاجة بتلمع تبقى معدن، وفي حاجات مابتلمعش خالص زي الفحم وبتتكسر بسهولة ومابتنقلش كهربا، دي بنسميها 'لافلزات'.",
+		"sequence_list": [
+		  {
+			"sign_id": "sign",
+			"story_text": "يا مسافر في الأرض، جزيرتنا كانت غنية بالمعادن، زي النحاس والدهب اللي بيلمعوا ويوصلوا الكهربا والحرارة كويس. دي بنسميها 'فلزات'. بس مش كل حاجة بتلمع تبقى معدن، وفي حاجات مابتلمعش خالص زي الفحم وبتتكسر بسهولة ومابتنقلش كهربا، دي بنسميها 'لافلزات'.",
+			"next_hint": "الخطوة الجاية إنك تلاقي أمثلة من اللي قريته بنفسك وتشوف خصائصها."
+		  }
+		],
+		"enforce_sequence": true
+	  }
+	},
+	{
+	  "id": "step_2_harvest_copper",
+	  "type": "HARVEST",
+	  "title": "اجمع فلز النحاس",
+	  "description": "جمع 2 قطعة من النحاس عشان تشوف خصائصه كفلز، وتلاحظ لمعانه.",
+	  "payload": {
+		"target_id": "copper",
+		"required_count": 2
+	  }
+	},
+	{
+	  "id": "step_3_harvest_coal",
+	  "type": "HARVEST",
+	  "title": "اجمع لافلز الفحم",
+	  "description": "جمع 2 قطعة من الفحم عشان تشوف خصائصه كلافلز، وتلاحظ افتقاره للمعان.",
+	  "payload": {
+		"target_id": "coal",
+		"required_count": 2
+	  }
+	},
+	{
+	  "id": "step_4_examine_materials",
+	  "type": "PROXIMITY_SETTLE",
+	  "title": "قارن بين الفلز واللافلز",
+	  "description": "اقف جنب الوعاء الكبير اللي جمعت عنده المواد عشان تقارن بين النحاس والفحم وتثبت فهمك للفرق بينهم.",
+	  "payload": {
+		"core_entity": "player",
+		"proximity_rules": [
+		  {
+			"target_entity": "pot_large",
+			"rule": "NEAR",
+			"max_distance": 2.5
+		  }
+		]
+	  }
+	}
+  ],
+  "rewards": [
+	{
+	  "id": "reward_copper",
+	  "item_id": "copper",
+	  "amount": 5
+	},
+	{
+	  "id": "reward_coal",
+	  "item_id": "coal",
+	  "amount": 5
+	}
+  ]
+}

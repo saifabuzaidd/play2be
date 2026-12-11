@@ -1,0 +1,74 @@
+{
+  "manifest_version": 1,
+  "custom_audio_dirs": [
+    "user://custom_audio",
+    "<executable_dir>/custom_audio"
+  ],
+  "extensions": [
+    "ogg",
+    "wav",
+    "mp3"
+  ],
+  "actions": [
+    {
+      "action_id": "ui_click",
+      "label_ar": "نقرة الواجهة",
+      "default_freq_hz": 660,
+      "duration_sec": 0.05
+    },
+    {
+      "action_id": "quest_start",
+      "label_ar": "بدء المهمة",
+      "default_freq_hz": 523,
+      "duration_sec": 0.3
+    },
+    {
+      "action_id": "objective_complete",
+      "label_ar": "إنجاز هدف",
+      "default_freq_hz": 784,
+      "duration_sec": 0.3
+    },
+    {
+      "action_id": "quest_complete",
+      "label_ar": "إتمام المهمة",
+      "default_freq_hz": 1047,
+      "duration_sec": 0.8
+    },
+    {
+      "action_id": "error_gentle",
+      "label_ar": "تنبيه لطيف للخطأ",
+      "default_freq_hz": 220,
+      "duration_sec": 0.28
+    },
+    {
+      "action_id": "hint_open",
+      "label_ar": "فتح التلميح",
+      "default_freq_hz": 880,
+      "duration_sec": 0.16
+    },
+    {
+      "action_id": "item_pickup",
+      "label_ar": "التقاط عنصر",
+      "default_freq_hz": 740,
+      "duration_sec": 0.12
+    },
+    {
+      "action_id": "craft_success",
+      "label_ar": "نجاح الصناعة",
+      "default_freq_hz": 659,
+      "duration_sec": 0.22
+    },
+    {
+      "action_id": "station_activate",
+      "label_ar": "تشغيل المحطة",
+      "default_freq_hz": 440,
+      "duration_sec": 0.2
+    },
+    {
+      "action_id": "lab_checkin",
+      "label_ar": "تسجيل دخول المعمل",
+      "default_freq_hz": 587,
+      "duration_sec": 0.25
+    }
+  ]
+}

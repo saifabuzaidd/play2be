@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://b885vk7ynti3u"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_tni3l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xksp"]
+albedo_color = Color(0.2901961, 0.30588236, 0.4117647, 1)
+metallic = 0.65
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_pm0ov"]
+material = SubResource("StandardMaterial3D_7xksp")
+
+[resource]
+script = ExtResource("1_tni3l")
+id = "iron"
+display_name = "خام الحديد الأسواني"
+item_drop_id = "iron_ore_item"
+mesh = SubResource("BoxMesh_pm0ov")
+hardness = 3

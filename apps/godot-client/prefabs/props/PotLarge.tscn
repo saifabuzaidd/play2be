@@ -1,0 +1,111 @@
+[gd_scene format=4 uid="uid://dmt6rvv1uq1um"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_qe4b4"]
+[ext_resource type="PackedScene" uid="uid://cen2lty2eyohr" path="res://assets/models/kenney_nature_kit/pot_large.glb" id="2_s3d51"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdkt7"]
+resource_name = "wood"
+albedo_color = Color(1, 0.7716358, 0.6532799, 1)
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5u65l"]
+resource_name = "woodBarkDark"
+albedo_color = Color(0.9063318, 0.71026444, 0.6410877, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_aphoo"]
+_surfaces = [{
+"aabb": AABB(-0.2817982, -3.2560233e-32, -0.24404442, 0.5635964, 0.2, 0.48808885),
+"format": 34896613377,
+"index_count": 192,
+"index_data": PackedByteArray("AAABAAIAAwABAAAAAQADAAQAAAAFAAMABAADAAUABAAGAAEABgACAAEAAgAHAAAABgAIAAIAAgAIAAkACQAIAAYACQAHAAIACgAGAAQABgAKAAkABAALAAoABQALAAQADAAJAAoADAAKAAsADQALAAUADQAMAAsABwAJAA4AAAAHAA4ADAAPAAkACQAPAA4ADwAMABAAEAAMAA0ABQAAABEAAAAOABEABQASAA0AEQASAAUAEwARAA4AEgARABMADgAPABQAEAAUAA8ADQASABUAEwAVABIAFQAWAA0ADQAWABAAFwAVABMAFgAVABcADgAYABMAFAAYAA4AGQAQABYAFwAZABYAGgAUABAAGAAUABoAGQAbABAAGwAaABAAHAAbABkAGgAbABwAGQAdABwAHgAdABkAGQAXAB4AHAAfABoAIAAeABcAIQAaAB8AGAAaACEAHwAiACEAIQAiACAAGAAhACMAIAAjACEAFwAjACAAEwAYACMAEwAjABcA"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("IE3/f0AaAACTUgAAJyUAAGutAAAnJQAAJyUAAP9/AACTUgAA19oAAEAa/3//fwAAa60AANfaAADesv9/QBoAANfaAAD/fwAAvuX/f/9/AADesv9/vuUAACBN/3++5QAA/7//f///AAD/P/9///8AAP+//38AAAAA////f/9/AAD/v/////8AAP8//38AAAAAAAD/f/9/AAD/P///AAAAAP//////fwAAAAD///9/AAD/P/////8AAEAa////fwAA/7///wAAAAAgTf//vuUAAL7l////fwAA3rL//77lAADesv+/vuUAACBN/7++5QAAQBr/v/9/AAC+5f+//38AACBN/79AGgAA3rL//0AaAADesv+/QBoAACBN//9AGgAA")
+}, {
+"aabb": AABB(-0.22399999, 0.15, -0.19398968, 0.44799998, 1e-05, 0.38797936),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAgAEAAMABAAFAAMA"),
+"name": "woodBarkDark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("/z8AAP//AAAAAAAA/38AAP8/AAAAAAAA/78AAP//AAD/vwAAAAAAAP//AAD/fwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_in3ui"]
+resource_name = "pot_large_Mesh pot_large"
+_surfaces = [{
+"aabb": AABB(-0.2817982, -3.2560233e-32, -0.24404442, 0.5635964, 0.2, 0.48808885),
+"attribute_data": PackedByteArray("3rLMSmutUnuTUlJ7IE3MSpNSUnsgTcxK3rLMSmutUnv/v49c/z+PXP8/Di3/vw4t3rIOLd6yzkQgTc5EIE0OLSBNDi3esg4t3rLORCBNzkT/vyEY//8QjL7lEIz/v///3rLpL96yN+j/PyEY/z///yBN6S8gTTfoQBoQjAAAEIwgTcxK3rLMSmutUnuTUlJ7a61Se5NSUnsgTcxK3rLMSv8///8AABCMQBoQjP8/IRggTTfoIE3pL/+/////vyEY3rI36N6y6S++5RCM//8QjN6yzEprrVJ7k1JSeyBNzEresg4t3rLORCBNzkQgTQ4t/78OLf+/j1z/P49c/z8OLf+/j1z/P49c/z8OLf+/Di3ess5EIE3ORCBNDi3esg4ta63IOdfaEIxrrVjek1JY3pNSyDknJRCMIE3MSt6yzEprrVJ7k1JSe/+/Di3/v49c/z+PXP8/Di3/Pw4t/78OLf+/j1z/P49cIE0OLd6yDi3ess5EIE3ORN6yzkQgTc5EIE0OLd6yDi3/Pw4t/78OLf+/j1z/P49c"),
+"format": 34896613399,
+"index_count": 192,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAVABcAFgAYABQAFwAZABYAGAAaABQAFwAbABkAGAAcABoAGwAdABkAHAAeABoAGwAeAB0AHgAfABoAGwAfAB4AIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgApACsAKgAsACgAKwAtACoALAAuACgAKwAvAC0ALAAwAC4ALwAxAC0AMAAyAC4ALwAyADEAMgAzAC4ALwAzADIANAA1ADYANgA3ADQAOAA5ADoAOgA7ADgAPAA9AD4APgA/ADwAQABBAEIAQgBDAEAARABFAEYARgBHAEQASABJAEoASgBLAEgASwBMAEgASwBNAEwATgBPAFAAUABRAE4AUgBTAFQAVABVAFIAVgBXAFgAWABZAFYAWgBbAFwAXABdAFoAXgBfAGAAYABhAF4AYgBjAGQAZABlAGIA"),
+"material": SubResource("StandardMaterial3D_hdkt7"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(22.188837, 21.216097, 0, 0),
+"vertex_count": 102,
+"vertex_data": PackedByteArray("IE3/f0Aa//+TUgAAJyX//2utAAAnJf//3rL/f0Aa//9rrQAA19pmq96y/3++5WarvuX/f/9/ZqvX2gAA/39mq/+//38AAFTV////f/9/VNX//////39U1f+///8AAFTV3rL//0AaAIDesv+/QBoAgCBN/79AGgCAIE3//0AaAIC+5f///39U1d6y//++5VTV3rL/v77lVNW+5f+//39U1f8//38AAP//AAD/f/9///9AGv9//3////8//3//////IE3/f0Aa//8gTf9/vuX///+//38AAP///7//f//////esv9/QBr//96y/3++5f//vuX/f/9///////9//3///yBN/39AGpPVQBr/f/9/k9UnJQAA/3+T1ZNSAAAnJZPVa60AACclk9XX2gAA/3+T1b7l/3//f5PV3rL/f0Aak9X/P///////vwAA////f/+/QBr///9//7//P///AAD/vyBN//++5f+/IE3//0Aa/7//v///////v/+///8AAP+/3rL//77l/7/esv//QBr/v77l////f/+///////9//7/esv9/vuVYiGutAADX2liIk1IAANfaWIggTf9/vuVYiCBN//++5f//IE3/v77l///esv+/vuX//96y//++5f///z///wAA////P/9/AAD///+//38AAP///7///wAA//////9//3+qqv+//3///6qq/7//////qqr//////3+qqkAa/7//f1TVIE3/v77lVNUgTf//vuVU1UAa////f1TVk1IAACcl//8nJQAA/3///5NSAADX2v//a60AANfa//9rrQAAJyX//9faAAD/f///QBr/f/9/ZqsgTf9/vuVmq5NSAADX2marJyUAAP9/Zqv/v/////8AgP+//3///wCA/z//f///AID/P/////8AgP8///8AAFTVAAD///9/VNUAAP9//39U1f8//38AAFTV3rL//0Aaqqq+5f///3+qqr7l/7//f6qq3rL/v0AaqqogTf+/QBqqqkAa/7//f6qqQBr///9/qqogTf//QBqqqgAA////f6qq/z//////qqr/P/9///+qqgAA/3//f6qq7ov//+6L///ui///7ov//zNuEhwzbhIcM24SHDNuEhz/fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z8ibnX5Im51+SJudfkibnX5dXncEXV53BF1edwRdXncEf///3////9/////f////3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/3//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/3//P/9//z//f/8//3//P/9//z//f/8/7WMz7u1jM+7tYzPu7WMz7v9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///")
+}, {
+"aabb": AABB(-0.22399999, 0.15, -0.19398968, 0.44799998, 1e-05, 0.38797936),
+"attribute_data": PackedByteArray("/z///wAA0Y7/P6Md/7////+/ox3//9GO"),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAgAEAAMABAAFAAMA"),
+"material": SubResource("StandardMaterial3D_5u65l"),
+"name": "woodBarkDark",
+"primitive": 3,
+"uv_scale": Vector4(17.637794, 17.274778, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("/z8AAP///78AAAAA/3//v/8/AAAAAP+//78AAP///7//vwAAAAD/v///AAD/f/+/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_aphoo")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qe4b4"]
+resource_name = "wood"
+albedo_color = Color(1, 0.7716358, 0.6532799, 1)
+metallic = 0.05
+roughness = 0.5
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3d51"]
+resource_name = "woodBarkDark"
+albedo_color = Color(0.9063318, 0.71026444, 0.6410877, 1)
+metallic = 0.05
+roughness = 0.5
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_owat2"]
+height = 0.2
+radius = 0.2817982
+
+[node name="pot_large" type="StaticBody3D" unique_id=1339192404]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+script = ExtResource("1_qe4b4")
+custom_item_drop_id = "water_pot_large"
+metadata/category = "PROP"
+metadata/mass = 3.0
+metadata/volume = 10.0
+metadata/capacity = 10.0
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=1059390513 instance=ExtResource("2_s3d51")]
+
+[node name="pot_large2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1215564024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_in3ui")
+surface_material_override/0 = SubResource("StandardMaterial3D_qe4b4")
+surface_material_override/1 = SubResource("StandardMaterial3D_s3d51")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1024136916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("CylinderShape3D_owat2")

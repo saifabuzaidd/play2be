@@ -1,0 +1,131 @@
+[gd_scene format=4 uid="uid://cotm660dsqrrm"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_uu2di"]
+[ext_resource type="PackedScene" uid="uid://ctxdribiorgkx" path="res://assets/models/kenney_nature_kit/cliff_waterfall_rock.glb" id="2_0yh50"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rho2c"]
+resource_name = "dirt"
+albedo_color = Color(0.9482425, 0.7443257, 0.6190008, 1)
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2asg6"]
+resource_name = "water"
+albedo_color = Color(0.8489776, 0.9807934, 1, 1)
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jy3ui"]
+resource_name = "_defaultMat"
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vxded"]
+_surfaces = [{
+"aabb": AABB(-0.5, -1.7706456e-16, 0.3315, 1, 1, 0.1685),
+"format": 34896613377,
+"index_count": 87,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAADAAIAAgAFAAQABgAFAAIABAAFAAYAAgABAAYAAwAEAAcABgAHAAQABwAAAAMABwAGAAgAAQAIAAYACAAJAAcABwAJAAAACgALAAgAAQAKAAgAAQAMAAoAAQANAAwACQAOAAAAAQAPAA0ADgANAA8AAQAQAA8AEAABAAAADwARAA4AEQAPABAADgARAAAAEAASABEAEQASAAAAAAASABAA"),
+"name": "dirt",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 19,
+"vertex_data": PackedByteArray("////////AAD//wAA//8AAAAAAAD//wAAAAD/////AAAAAP//AAAAAAAAAAAAAAAAqioAABFoAACqKv//EWgAAP8/AAAINAAA/z///wg0AAD/fwAAEWgAAKpqAAAINAAAVJUAAAg0AAD/vwAACDQAAP+///8INAAAVNUAABFoAAD//wAAAAAAAFTV//8RaAAA/////wAAAAA=")
+}, {
+"aabb": AABB(-0.25, -1.7706456e-16, 0.36575, 0.5, 1, 1e-05),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAwAEAAAABAADAAUA"),
+"name": "water",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AAD//wAAAAAAAAAAAAAAAFRVAAAAAAAAqqoAAAAAAAD/////AAAAAP//AAAAAAAA")
+}, {
+"aabb": AABB(-0.083333336, -1.3194509e-16, 0.36575, 0.16666667, 1e-05, 0.03424999),
+"format": 34896613377,
+"index_count": 3,
+"index_data": PackedByteArray("AAABAAIA"),
+"name": "_defaultMat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray("//8AAAAAAAAAAAAAAAAAAP9/AAD//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_btdv4"]
+resource_name = "cliff_waterfall_rock_Mesh cliff_waterfall_rock"
+_surfaces = [{
+"aabb": AABB(-0.5, -1.7706456e-16, 0.3315, 1, 1, 0.1685),
+"attribute_data": PackedByteArray("//8AAP//VYMAAFWDAAAAACIrVYMAAFWDAAAAACIrAAAAAADFAADfrqoq3rf//wDF/z9es/+/XrNU1d63///frv//AMUAAADFVNXet///367/v16z/3/et1SVXrOqal6z/z9es6oq3rcAAN+uNSEAADUhVYMlClWDJQoAAP9XAAD/V1WD3ilVg94pAADZ9QAA2fVVg8neVYPJ3gAA3NQAAP//AAD//1WD3NRVgyDWAAAg1lWD/6dVg/+nAAA="),
+"format": 34896613399,
+"index_count": 87,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgACgAMAAsADAANAAsADQAOAAsADgAPAAsAEAARABIAEgATABAAEQAUABIAFQAWABQAEQAVABQAEQAXABUAEQAYABcAEQAZABgAEQAaABkAGwAcAB0AHQAeABsAHwAgACEAIQAiAB8AIwAkACUAJQAmACMAJwAoACkAKQAqACcAKwAsAC0ALQAuACsA"),
+"material": SubResource("StandardMaterial3D_rho2c"),
+"name": "dirt",
+"primitive": 3,
+"uv_scale": Vector4(39.37008, 76.74016, 0, 0),
+"vertex_count": 47,
+"vertex_data": PackedByteArray("////////AID//wAA//8AgAAAAAD//wCAAAD/////AID//wAAAAD/v///AAD///+//////////7//////AAD/vwAA//////+/AAD//wAA/7+qKv//EWj/v/////////+//z///wg0/7//v///CDT/v1TV//8RaP+//////wAA/78AAAAA////////AAD/////qioAABFo//8AAAAAAAD///8/AAAINP///38AABFo//+qagAACDT//1SVAAAINP///78AAAg0//9U1QAAEWj/////AAAAAP///7///wg0G/D/vwAACDQb8FTVAAARaBvwVNX//xFoG/BU1f//EWgb8FTVAAARaBvw//8AAAAAG/D/////AAAb8Koq//8RaBvwqioAABFoG/D/PwAACDQb8P8///8INBvwAAD//wAA/78AAP//////vwAAAAD///+/AAAAAAAA/78AAP//AAAb8AAAAAAAABvwqioAABFoG/CqKv//EWgb8P9/////f////3////9/////fwAA/38AAP9/AAD/fwAA////f////3////9/////f////3////9/////f////3//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.25, -1.7706456e-16, 0.36575, 0.5, 1, 1e-05),
+"attribute_data": PackedByteArray("//8AAP//VYOqqlWDVFVVgwAAAAAAAFWD"),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAwAEAAAABAADAAUA"),
+"material": SubResource("StandardMaterial3D_2asg6"),
+"name": "water",
+"primitive": 3,
+"uv_scale": Vector4(19.68504, 76.74016, 0, 0),
+"vertex_count": 6,
+"vertex_data": PackedByteArray("AAD//wAA//8AAAAAAAD//1RVAAAAAP//qqoAAAAA////////AAD/////AAAAAP///3////9/////f////3////9/////f///")
+}, {
+"aabb": AABB(-0.083333336, -1.3194509e-16, 0.36575, 0.16666667, 1e-05, 0.03424999),
+"attribute_data": PackedByteArray("AABVgwAAAAAMGQAA"),
+"format": 34896613399,
+"index_count": 3,
+"index_data": PackedByteArray("AAABAAIA"),
+"material": SubResource("StandardMaterial3D_jy3ui"),
+"name": "_defaultMat",
+"primitive": 3,
+"uv_scale": Vector4(36.249367, 76.74016, 0, 0),
+"vertex_count": 3,
+"vertex_data": PackedByteArray("//8AAAAAhsEAAAAAAACGwf9/AAD//4bBHhI9pB4SPaQeEj2k")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_vxded")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu2di"]
+resource_name = "dirt"
+albedo_color = Color(0.9482425, 0.7443257, 0.6190008, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yh50"]
+resource_name = "water"
+albedo_color = Color(0.8489776, 0.9807934, 1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lm5wm"]
+resource_name = "_defaultMat"
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r72xk"]
+size = Vector3(1, 1, 0.1685)
+
+[node name="cliff_waterfall_rock" type="StaticBody3D" unique_id=1191715929]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+script = ExtResource("1_uu2di")
+custom_item_drop_id = "water_basin"
+metadata/category = "PROP"
+metadata/is_zone = true
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=1558834984 instance=ExtResource("2_0yh50")]
+
+[node name="cliff_waterfall_rock2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1205496285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_btdv4")
+surface_material_override/0 = SubResource("StandardMaterial3D_uu2di")
+surface_material_override/1 = SubResource("StandardMaterial3D_0yh50")
+surface_material_override/2 = SubResource("StandardMaterial3D_lm5wm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1879657092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.41575)
+shape = SubResource("BoxShape3D_r72xk")

@@ -1,0 +1,149 @@
+{
+  "schema_version": 2,
+  "description": "Telemetry envelope sent to /api/v1/student/telemetry. No PII: only student_uuid. v2 is backward compatible: v1 events remain valid; new payload fields are mandatory on quest-scoped events emitted by quest_manager.gd.",
+  "envelope": {
+    "required": [
+      "student_uuid",
+      "event_type",
+      "quest_id",
+      "payload"
+    ],
+    "payload_always_includes": [
+      "client_ts"
+    ],
+    "quest_event_payload_required": [
+      "schema_version",
+      "session_mode",
+      "mechanic_type",
+      "attempt_number",
+      "hint_used",
+      "duration_ms",
+      "is_correct"
+    ],
+    "error_event_payload_required": [
+      "distractor_id"
+    ],
+    "field_types": {
+      "schema_version": "int",
+      "session_mode": "home|lab",
+      "mechanic_type": "objective type id or empty",
+      "attempt_number": "int>=1",
+      "hint_used": "bool",
+      "duration_ms": "int>=0",
+      "is_correct": "bool",
+      "distractor_id": "string"
+    },
+    "quest_scoped_events": [
+      "quest_started",
+      "item_placed",
+      "craft_success",
+      "station_activated",
+      "sign_read",
+      "hint_requested",
+      "hint_shown",
+      "quick_travel",
+      "objective_completed",
+      "misconception_triggered",
+      "error",
+      "socratic_prompt",
+      "quest_completed",
+      "quest_failed"
+    ],
+    "error_events": [
+      "error",
+      "misconception_triggered"
+    ]
+  },
+  "events": [
+    {
+      "event_type": "session_started",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "student_joined_class",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "student_authenticated",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "quest_rejected",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "quest_started",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "item_placed",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "craft_success",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "station_activated",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "sign_read",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "hint_requested",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "hint_shown",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "quick_travel",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "objective_completed",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "misconception_triggered",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "error",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "socratic_prompt",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "quest_completed",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    },
+    {
+      "event_type": "quest_failed",
+      "description": "Emitted by the Godot client",
+      "payload_fields": []
+    }
+  ]
+}

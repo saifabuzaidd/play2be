@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_phase12_flow.gd" id="1_t"]
+
+[node name="Phase12Flow" type="Node"]
+script = ExtResource("1_t")

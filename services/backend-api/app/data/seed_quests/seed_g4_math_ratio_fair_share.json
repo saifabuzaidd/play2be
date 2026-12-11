@@ -1,0 +1,198 @@
+{
+  "quest_id": "seed_g4_math_ratio_fair_share",
+  "title": "الخلطة الظابطة",
+  "description": "«أم سلمى» بتعمل خلطة طوب لبيت الجيران: نص كوم رمل ونص كوم فحم بنسبة 1 إلى 2. مساعدتك هتخلي الخلطة متظبطة!",
+  "category": "GEOMETRIC_ARCHITECTURE",
+  "meta": {
+    "title": "الخلطة الظابطة",
+    "category": "GEOMETRIC_ARCHITECTURE",
+    "complexity_level": "EASY",
+    "core_concept": "النسبة بتقارن كميتين، ولازم نحافظ عليها لما نكبّر الخلطة.",
+    "icon_id": "icon_default",
+    "grade_id": "g4",
+    "subject_id": "math",
+    "grade_name_ar": "الصف الرابع الابتدائي"
+  },
+  "skill_rewards": {
+    "engineering": 3,
+    "logic": 6,
+    "creativity": 2,
+    "mathematics": 9,
+    "planning": 5
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "tent_spawn",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "campfire_bricks",
+        "grid_position": {
+          "x": 3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "rock_smalla",
+        "grid_position": {
+          "x": -3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "sandstone",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "coal",
+        "grid_position": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 900,
+    "allowed_zones": [
+      "tent_spawn"
+    ],
+    "forbidden_items": [
+      "gold"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "النسبة بتقارن كميتين، ولازم نحافظ عليها لما نكبّر الخلطة.",
+    "global_success_message": "ممتاز! النسبة 1 إلى 2 اتحافظ عليها لما كبرت الخلطة.",
+    "misconceptions_map": {
+      "gold": "الدهب مش جزء من الخلطة، والنسبة بتتحسب بالمكونات المطلوبة بس."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "لو واخد حتة رمل واحدة، كام حتة فحم تقابلها؟"
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "النسبة 1 إلى 2 يعني الفحم ضعف الرمل."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "RATIO_BALANCE",
+      "title": "اظبط النسبة",
+      "description": "اجمع حجر رملي وفحم بنسبة 1 إلى 2.",
+      "payload": {
+        "target_inventory_ratios": [
+          {
+            "item_id": "sandstone",
+            "ratio_parts": 1
+          },
+          {
+            "item_id": "coal",
+            "ratio_parts": 2
+          }
+        ]
+      },
+      "id": "step_1_ratio_balance"
+    },
+    {
+      "type": "MEASURE_BALANCE",
+      "title": "وزّع الخلطة",
+      "description": "حط 2 رمل جنب الموقد و4 فحم جنب الصخرة.",
+      "payload": {
+        "mode": "EXACT",
+        "zones": [
+          {
+            "zone_id": "zone_a",
+            "label": "الرمل",
+            "anchor_entity": "campfire_bricks",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "item_ids": [
+              "sandstone"
+            ],
+            "target_count": 2
+          },
+          {
+            "zone_id": "zone_b",
+            "label": "الفحم",
+            "anchor_entity": "rock_smalla",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "item_ids": [
+              "coal"
+            ],
+            "target_count": 4
+          }
+        ]
+      },
+      "id": "step_2_measure_balance"
+    },
+    {
+      "type": "SEQUENCE_ORDER",
+      "title": "رتّب الخطوات",
+      "description": "اتحرك للمكانين بالترتيب الصح.",
+      "payload": {
+        "mode": "ACTIVATE",
+        "reset_on_error": true,
+        "activation_radius": 3.5,
+        "sequence": [
+          {
+            "step_id": "s1",
+            "label": "حط الرمل",
+            "target_entity": "campfire_bricks",
+            "anchor_index": 0
+          },
+          {
+            "step_id": "s2",
+            "label": "حط الفحم",
+            "target_entity": "rock_smalla",
+            "anchor_index": 0
+          }
+        ]
+      },
+      "id": "step_3_sequence_order"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 10
+    }
+  ]
+}

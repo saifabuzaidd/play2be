@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dq3kdohqk1r3s"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_5ye5c"]
+[ext_resource type="PackedScene" uid="uid://c4abpisyjngkn" path="res://assets/models/nature/trees/tree_detailed_fall.glb" id="2_5k2ix"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ppt3m"]
+height = 1.332417
+radius = 0.42355752
+
+[node name="tree_fall" type="StaticBody3D" unique_id=1112588286]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+script = ExtResource("1_5ye5c")
+custom_item_drop_id = "fall_tree"
+metadata/category = "TREE"
+metadata/hardness = 1
+metadata/item_drop_id = "fall_wood"
+
+[node name="tree_detailed_fall2" type="Node3D" parent="." unique_id=1251403682 instance=ExtResource("2_5k2ix")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=708695197]
+transform = Transform3D(0.25, 0, 0, 0, 0.5, 0, 0, 0, 0.25, -0.00892508, 0.6662085, 0.008665293)
+shape = SubResource("CylinderShape3D_ppt3m")

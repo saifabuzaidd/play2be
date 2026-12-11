@@ -1,0 +1,10 @@
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+httpx>=0.27
+jsonschema>=4.21
+python-dotenv>=1.0
+pytest>=8
+pytest-asyncio>=0.24
+# Optional production database drivers (selected by DATABASE_URL; SQLite needs nothing):
+#   pip install "pymysql>=1.1"          for mysql://user:pass@host:3306/play2be
+#   pip install "psycopg[binary]>=3.1"  for postgresql://user:pass@host:5432/play2be

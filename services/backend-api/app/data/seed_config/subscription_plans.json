@@ -1,0 +1,58 @@
+{
+  "legacy_plan_map": {
+    "FREE": "FREE_TRIAL",
+    "PRO": "SCHOOL_PRO",
+    "MAX": "ENTERPRISE"
+  },
+  "default_plan_id": "FREE_TRIAL",
+  "plans": [
+    {
+      "plan_id": "FREE_TRIAL",
+      "name_ar": "تجربة مجانية",
+      "price_egp_monthly": 0,
+      "max_classrooms": 2,
+      "max_students": 40,
+      "monthly_ai_quests": 3,
+      "max_concurrent_labs": 1,
+      "custom_audio_enabled": 0,
+      "is_active": 1,
+      "sort_order": 1
+    },
+    {
+      "plan_id": "SCHOOL_BASIC",
+      "name_ar": "المدرسة الأساسية",
+      "price_egp_monthly": 499,
+      "max_classrooms": 10,
+      "max_students": 400,
+      "monthly_ai_quests": 30,
+      "max_concurrent_labs": 2,
+      "custom_audio_enabled": 0,
+      "is_active": 1,
+      "sort_order": 2
+    },
+    {
+      "plan_id": "SCHOOL_PRO",
+      "name_ar": "المدرسة المتقدمة",
+      "price_egp_monthly": 1499,
+      "max_classrooms": 40,
+      "max_students": 1500,
+      "monthly_ai_quests": 150,
+      "max_concurrent_labs": 5,
+      "custom_audio_enabled": 1,
+      "is_active": 1,
+      "sort_order": 3
+    },
+    {
+      "plan_id": "ENTERPRISE",
+      "name_ar": "مؤسسات ومجموعات مدارس",
+      "price_egp_monthly": 4999,
+      "max_classrooms": 500,
+      "max_students": 20000,
+      "monthly_ai_quests": 1000,
+      "max_concurrent_labs": 50,
+      "custom_audio_enabled": 1,
+      "is_active": 1,
+      "sort_order": 4
+    }
+  ]
+}

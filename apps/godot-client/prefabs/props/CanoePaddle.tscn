@@ -1,0 +1,71 @@
+[gd_scene format=4 uid="uid://fhq3e4sb11ns"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_ejrui"]
+[ext_resource type="PackedScene" uid="uid://d38yynw6pl0n0" path="res://assets/models/kenney_nature_kit/canoe_paddle.glb" id="2_ybnu2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6mmq"]
+resource_name = "wood"
+albedo_color = Color(1, 0.7716358, 0.6532799, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s6xcr"]
+_surfaces = [{
+"aabb": AABB(-0.0383607, 0, -0.3347648, 0.0767214, 0.03610419, 0.590192),
+"format": 34896613377,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAAADAAQABAADAAIAAgAFAAQABgAFAAIABAAFAAYAAgABAAYABAAHAAAABgAHAAQAAQAAAAgACAAAAAcACQAHAAYABwAJAAgACgAGAAEABgAKAAkAAQALAAoACAALAAEACQAKAAwADAAKAAsADQAIAAkACwAIAA0ADAAOAAkACQAOAA0ACwAPAAwADQAPAAsADgAMABAAEAAMAA8AEQANAA4ADgAQABEADQARAA8ADwARABAA"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 18,
+"vertex_data": PackedByteArray("dLR0tLurAACKS3S0u6sAAIpLdLQAAAAAdLR0tAAAAAB0tIpLAAAAAIpLiksAAAAAikuKS7urAAB0tIpLu6sAAP////+UvAAA//8AAJS8AAAAAAAAlLwAAAAA//+UvAAAAAAAAE7qAAD/////TuoAAP//AABO6gAAAAD//07qAAD/f+dG//8AAP9/F7n//wAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ogjc6"]
+resource_name = "canoe_paddle_Mesh canoe_paddle"
+_surfaces = [{
+"aabb": AABB(-0.0383607, 0, -0.3347648, 0.0767214, 0.03610419, 0.590192),
+"attribute_data": PackedByteArray("AobPo/x5z6P8eQAAAoYAAAKG+n8ChhmG/HkZhvx5+n8Chr6hqo5oslRxaLL8eb6hY7WRe3vNtH97zV6GY7WBisNZgYpzMYGKczGRe8NZkXs6l/p/aqiRe2qogYo6lxmGqo4pN1RxKTf/fxAiqo6A31RxgN9UceGzqo7hs1Rxp16qjqdeAoZRb/x5UW+bSoGKgzJehoMytH+bSpF7/HkAAAKGAAAChs+j/HnPowAA+n9hl/p/YZcZhgAAGYbEaBmGlFeBipRXkXvEaPp/VHHhs6qO4bOqjoDfVHGA3zumkXuLzpF7i86BijumgYqqjuva/38E8FRx69r//xmGnWgZhp1o+n////p/"),
+"format": 34896613399,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGwAcAB0AHQAeABsAHwAgACEAIQAiAB8AIwAkACUAJQAmACMAJwAoACkAKQAqACcAKwAsAC0ALQAuACsALwAwADEAMQAyAC8AMwA0ADUANQA2ADMANwA4ADkAOQA6ADcAOwA8AD0APgA/AEAAQABBAD4A"),
+"material": SubResource("StandardMaterial3D_n6mmq"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(26.359434, 24.359434, 0, 0),
+"vertex_count": 66,
+"vertex_data": PackedByteArray("dLR0tLur/7+KS3S0u6v/v4pLdLQAAP+/dLR0tAAA/7+KS3S0AAD//4pLiksAAP//dLSKSwAA//90tHS0AAD//4pLiku7q///AAAAAJS8/////wAAlLz//3S0iku7q///AAD//07qVaX/fxe5//9Vpf9/50b//1WlAAAAAE7qVaX//wAAlLz/v///AABO6v+//////07q/7//////lLz/v4pLdLS7q3/VAAD//5S8f9UAAAAAlLx/1YpLiku7q3/V//8AAE7q9LcAAAAATur0t/9/50b///S3/////07q/78AAP//Tur/vwAA//+UvP+//////5S8/7//////lLz//wAA//+UvP//ikt0tLur//90tHS0u6v/////AABO6lWl/3/nRv//VaX/fxe5//9Vpf////9O6lWldLSKSwAA//+KS4pLAAD//4pLiku7q///dLSKS7ur//+KS3S0AAD/v4pLdLS7q/+/ikuKS7ur/7+KS4pLAAD/v3S0iku7q3/V//8AAJS8f9X/////lLx/1XS0dLS7q3/V//8AAJS8//8AAAAAlLz//wAAAABO6v////8AAE7q//8AAP//lLz/vwAA//9O6v+/AAAAAE7q/78AAAAAlLz/v/////9O6vS3/38Xuf//9LcAAP//Tur0t3S0iksAAP+/dLSKS7ur/790tHS0u6v/v3S0dLQAAP+/////f////3////9/////f/9/////f////3////9///9ht///Ybf//2G3//9ht////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///AAD/fwAA/38AAP9/////f////3////9/////f/9/ncj/f53I/3+dyP9/ncj/fwAA/38AAP9/AAD/fwAA/3//P/9//z//f/8//3//P/9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/3//P/9//z//f/8//3//P/9/////f////3////9///////9/////f////3//fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_s6xcr")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejrui"]
+resource_name = "wood"
+albedo_color = Color(1, 0.7716358, 0.6532799, 1)
+metallic = 0.2
+roughness = 0.45
+rim_enabled = true
+rim = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ybnu2"]
+size = Vector3(0.1, 0.1, 0.590192)
+
+[node name="canoe_paddle" type="StaticBody3D" unique_id=999915477]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+script = ExtResource("1_ejrui")
+custom_item_drop_id = "canoe_paddle"
+metadata/category = "PROP"
+metadata/tool_type = "PADDLE"
+metadata/durability = 100
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=81751582 instance=ExtResource("2_ybnu2")]
+
+[node name="canoe_paddle2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1545434783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_ogjc6")
+surface_material_override/0 = SubResource("StandardMaterial3D_ejrui")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1885956293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018052096, -0.0396688)
+shape = SubResource("BoxShape3D_ybnu2")

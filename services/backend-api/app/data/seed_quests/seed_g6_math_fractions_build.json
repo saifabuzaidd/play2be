@@ -1,0 +1,221 @@
+{
+  "quest_id": "seed_g6_math_fractions_build",
+  "title": "الكسور والنسب",
+  "description": "المقاول «حسن» بيبني قاعدة بنسبة 2 إلى 3. اظبط المقادير وقيس واتحقق من الشكل.",
+  "category": "GEOMETRIC_ARCHITECTURE",
+  "meta": {
+    "title": "الكسور والنسب",
+    "category": "GEOMETRIC_ARCHITECTURE",
+    "complexity_level": "MEDIUM",
+    "core_concept": "النسبة والتناسب بيحافظوا على العلاقة لما نكبّر أو نصغّر.",
+    "icon_id": "icon_default",
+    "grade_id": "g6",
+    "subject_id": "math",
+    "grade_name_ar": "الصف السادس الابتدائي"
+  },
+  "skill_rewards": {
+    "engineering": 5,
+    "logic": 7,
+    "creativity": 3,
+    "mathematics": 10,
+    "planning": 6
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "obelisk_main",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "statue_obelisk",
+        "grid_position": {
+          "x": 3,
+          "y": 0.0,
+          "z": 3
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "rock_smalla",
+        "grid_position": {
+          "x": -3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "limestone",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "sandstone",
+        "grid_position": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 1500,
+    "allowed_zones": [
+      "obelisk_main"
+    ],
+    "forbidden_items": [
+      "gold"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "النسبة والتناسب بيحافظوا على العلاقة لما نكبّر أو نصغّر.",
+    "global_success_message": "ممتاز! حافظت على النسبة 2 إلى 3 لما كبّرت.",
+    "misconceptions_map": {
+      "gold": "كمية الدهب مالهاش دخل بالنسبة، النسبة بتتحسب بالمكونات المحددة."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "النسبة 2:3 يعني كل 2 جير يقابلهم 3 رملي."
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "لو الكمية زادت، النسبة لازم تفضل زي ما هي."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "RATIO_BALANCE",
+      "title": "اظبط الخلطة",
+      "description": "اجمع الجير والحجر الرملي بنسبة 2 إلى 3.",
+      "payload": {
+        "target_inventory_ratios": [
+          {
+            "item_id": "limestone",
+            "ratio_parts": 2
+          },
+          {
+            "item_id": "sandstone",
+            "ratio_parts": 3
+          }
+        ]
+      },
+      "id": "step_1_ratio_balance"
+    },
+    {
+      "type": "GEOMETRY_BUILD",
+      "title": "ابنِ القاعدة",
+      "description": "ابنِ قاعدة مقفولة بمحيط 12.",
+      "payload": {
+        "required_items": [
+          {
+            "id": "limestone",
+            "count": 12
+          }
+        ],
+        "geometry_rules": {
+          "is_closed_shape": true,
+          "expected_perimeter": 12
+        },
+        "validation_error_text": "📐 القاعدة مش مقفولة."
+      },
+      "id": "step_2_geometry_build"
+    },
+    {
+      "type": "MEASURE_BALANCE",
+      "title": "قيس النسبة",
+      "description": "حط الأحجار بنسبة 2 إلى 3.",
+      "payload": {
+        "mode": "RATIO",
+        "zones": [
+          {
+            "zone_id": "zone_a",
+            "label": "جير",
+            "anchor_entity": "statue_obelisk",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "item_ids": [
+              "limestone"
+            ],
+            "target_count": 2
+          },
+          {
+            "zone_id": "zone_b",
+            "label": "رملي",
+            "anchor_entity": "rock_smalla",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "item_ids": [
+              "sandstone"
+            ],
+            "target_count": 3
+          }
+        ],
+        "ratio": [
+          2,
+          3
+        ]
+      },
+      "id": "step_3_measure_balance"
+    },
+    {
+      "type": "SEQUENCE_ORDER",
+      "title": "رتّب القياس",
+      "description": "قيس الأول وبعدين سجّل.",
+      "payload": {
+        "mode": "ACTIVATE",
+        "reset_on_error": true,
+        "activation_radius": 3.5,
+        "sequence": [
+          {
+            "step_id": "s1",
+            "label": "قيس",
+            "target_entity": "statue_obelisk",
+            "anchor_index": 0
+          },
+          {
+            "step_id": "s2",
+            "label": "سجّل",
+            "target_entity": "rock_smalla",
+            "anchor_index": 0
+          }
+        ]
+      },
+      "id": "step_4_sequence_order"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 20
+    }
+  ]
+}

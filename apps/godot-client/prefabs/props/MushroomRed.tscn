@@ -1,0 +1,104 @@
+[gd_scene format=4 uid="uid://dp4tovqv1h1lb"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_m8njp"]
+[ext_resource type="PackedScene" uid="uid://bhmx5d1jcjtt3" path="res://assets/models/kenney_nature_kit/mushroom_red.glb" id="2_l8wek"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pwqi3"]
+resource_name = "_defaultMat"
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dijs7"]
+resource_name = "colorRed"
+albedo_color = Color(0.9445336, 0.57504845, 0.59585094, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xanh6"]
+_surfaces = [{
+"aabb": AABB(-0.08607133, 0, -0.09540864, 0.17396721, 0.12636, 0.20087999),
+"format": 34359742465,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAgAEAAAABAACAAMAAQAFAAMABgAFAAEAAwAFAAYAAQAAAAYAAwAHAAQABgAHAAMAAAAEAAgACQAGAAAACAAJAAAACQAKAAYACwAKAAkACQAMAAsADAAJAAgACgALAA0ACAAOAAwADwAOAAgACgAQAAYADQAQAAoABwAGABAAEAANABEACAASAA8AEgAIAAQAEwARAA8ADwASABMAEQATABAABAATABIABwAQABMABAAHABMA"),
+"name": "_defaultMat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("4f8OvflwyT3d/w49GW5AvQAAAAAZbkA9GW5AvQAAAAAZbkC9GW5APQAAAAAZbkC94f8OvflwyT3g/w69GW5APQAAAAAZbkA92/8OPflwyT3d/w492/8OPflwyT3g/w69Cb2DvflwyT1h4i49FSZvOvlwyT1/lKQ9oXmHPflwyT1h4i49wgK0PYRkAT5BT2I9FSZvOoRkAT5eAdg9wgK0PYRkAT65Fzm9KkawvYRkAT5BT2I9KkawvYRkAT65Fzm9oXmHPflwyT3aqgW9FSZvOoRkAT6bZcO9Cb2DvflwyT3aqgW9FSZvOvlwyT28+I+9")
+}, {
+"aabb": AABB(-0.08607133, 0.12636, -0.09540864, 0.17396721, 0.07644001, 0.20087999),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAADAAIAAAADAAQAAgAFAAQABAAFAAYABgAHAAQAAAAEAAcABwAGAAgAAQAAAAkACQAAAAcACQAKAAEACAALAAcABwALAAkACwAIAAoACgAJAAsA"),
+"name": "colorRed",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("/3///2lhAAD/fwAAAAAAAP//AAD/PwAAlZ7//7RwAACVnv//So8AAP//AAD/vwAA/38AAP//AAD/f///lZ4AAAAAAAD/vwAAaWH//7RwAAAAAAAA/z8AAGlh//9KjwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pjy8f"]
+resource_name = "mushroom_red_Mesh mushroom_red"
+_surfaces = [{
+"aabb": AABB(-0.08607133, 0, -0.09540864, 0.17396721, 0.12636, 0.20087999),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAACAP45h9L8kjCS/BRvPvun2k8BHVgo/6faTwI5h9L8kjCS/BRvPvun2k8BHVgo/6faTwJmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vpmnK7/9PY/AX3iMPv09j8DnuOM/fIn9vjkdEz3Yo4E+Zq1aP9DDOT9mrVo/zNPVPzkdEz3Yo4E+Zq1aP9DDOT9mrVo/zNPVP/jiAsCoDsq+RFYKv08GjMAKG88+TwaMwPjiAsCoDsq+RFYKv08GjMAKG88+TwaMwPjiAsCoDsq+RFYKv08GjMAKG88+TwaMwPjiAsCoDsq+RFYKv08GjMAKG88+TwaMwA=="),
+"format": 34359742487,
+"index_count": 96,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACwAMAA0ADgAPABAAEQASABMAFAAVABYAFwAYABkAGgAbABwAHQAeAB8AIAAhACIAIwAkACUAJgAnACgAKQAqACsALAAtAC4ALwAwADEAMgAzADQANQA2ADcAOAA5ADoAOwA8AD0APgA/AEAAQQBCAEMARABFAEYARwBIAEkASgBLAEwATQBOAE8AUABRAFIAUwBUAFUAVgBXAFgAWQBaAFsA"),
+"material": SubResource("StandardMaterial3D_pwqi3"),
+"name": "_defaultMat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 92,
+"vertex_data": PackedByteArray("4f8OvflwyT3d/w49GW5AvQAAAAAZbkA9GW5AvQAAAAAZbkC94f8OvflwyT3g/w69KkawvYRkAT65Fzm9Cb2DvflwyT3aqgW9FSZvOvlwyT28+I+9FSZvOoRkAT6bZcO9KkawvYRkAT65Fzm9KkawvYRkAT5BT2I9Cb2DvflwyT1h4i49Cb2DvflwyT1h4i49Cb2DvflwyT3aqgW9KkawvYRkAT65Fzm9Cb2DvflwyT3aqgW9Cb2DvflwyT1h4i494f8OvflwyT3g/w694f8OvflwyT3g/w69FSZvOvlwyT28+I+9Cb2DvflwyT3aqgW94f8OvflwyT3g/w692/8OPflwyT3g/w69FSZvOvlwyT28+I+92/8OPflwyT3g/w69oXmHPflwyT3aqgW9FSZvOvlwyT28+I+92/8OPflwyT3g/w692/8OPflwyT3d/w49oXmHPflwyT3aqgW9Cb2DvflwyT1h4i49FSZvOvlwyT1/lKQ94f8OvflwyT3d/w494f8OvflwyT3d/w494f8OvflwyT3g/w69Cb2DvflwyT1h4i49FSZvOvlwyT1/lKQ92/8OPflwyT3d/w494f8OvflwyT3d/w49FSZvOvlwyT1/lKQ9oXmHPflwyT1h4i492/8OPflwyT3d/w49oXmHPflwyT1h4i49oXmHPflwyT3aqgW92/8OPflwyT3d/w49GW5APQAAAAAZbkC9GW5APQAAAAAZbkA92/8OPflwyT3d/w492/8OPflwyT3d/w492/8OPflwyT3g/w69GW5APQAAAAAZbkC9FSZvOoRkAT6bZcO9FSZvOvlwyT28+I+9oXmHPflwyT3aqgW9oXmHPflwyT3aqgW9wgK0PYRkAT65Fzm9FSZvOoRkAT6bZcO9oXmHPflwyT1h4i49wgK0PYRkAT5BT2I9wgK0PYRkAT65Fzm9wgK0PYRkAT65Fzm9oXmHPflwyT3aqgW9oXmHPflwyT1h4i492/8OPflwyT3d/w49GW5APQAAAAAZbkA9GW5AvQAAAAAZbkA9GW5AvQAAAAAZbkA94f8OvflwyT3d/w492/8OPflwyT3d/w49FSZvOoRkAT5eAdg9FSZvOvlwyT1/lKQ9Cb2DvflwyT1h4i49Cb2DvflwyT1h4i49KkawvYRkAT5BT2I9FSZvOoRkAT5eAdg9wgK0PYRkAT5BT2I9oXmHPflwyT1h4i49FSZvOvlwyT1/lKQ9FSZvOvlwyT1/lKQ9FSZvOoRkAT5eAdg9wgK0PYRkAT5BT2I94f8OvflwyT3g/w69GW5AvQAAAAAZbkC9GW5APQAAAAAZbkC9GW5APQAAAAAZbkC92/8OPflwyT3g/w694f8OvflwyT3g/w69GW5APQAAAAAZbkC9GW5AvQAAAAAZbkC9GW5AvQAAAAAZbkA9GW5AvQAAAAAZbkA9GW5APQAAAAAZbkA9GW5APQAAAAAZbkC9/A38jf///7/8DfyN////v/wN/I3///+//A38jf///79lLt4d////v2Uu3h3///+/ZS7eHf///79lLt4d////v/M3C0h4xlaW8zcLSHjGVpbzNwtIeMZWlvM3C0iGOajp8zcLSIY5qOnzNwtIhjmo6f9/AAD/f/+//38AAP9//7//fwAA/3//v/9/AAD//8zf/38AAP//zN//fwAA///M3/9/AAD///+//38AAP///7//fwAA////v/9/AABL9/+//38AAEv3/7//fwAAS/f/v/9/AAD/f/+//38AAP9//7//fwAA/3//v/9/AAAl0f+//38AACXR/7//fwAAJdH/v/9/AAD//////38AAP//////fwAA//////9/AAD//5vk/38AAP//m+T/fwAA//+b5P9/AAD//2zX/38AAP//bNf/fwAA//9s1/9/AAD//////38AAP//////fwAA/////wLy/I3/f/+/AvL8jf9//78C8vyN/3//vwLy/I3/////AvL8jf////8C8vyN/////5nR3h3/f0GemdHeHf9/QZ6Z0d4d/39BnpnR3h14xqjpmdHeHXjGqOmZ0d4deMao6QvIC0isrMLcC8gLSKyswtwLyAtIrKzC3AvIC0hSUzujC8gLSFJTO6MLyAtIUlM7o/9//I2bjJuM/3/8jZuMm4z/f/yNm4ybjP9//I03mbD5/3/8jTeZsPn/f/yNN5mw+SFimlGDvACAIWKaUYO8AIAhYppRg7wAgCFimlFSU8LcIWKaUVJTwtwhYppRUlPC3N2dmlH8zOaJ3Z2aUfzM5ondnZpR/Mzmid2dmlFCUrjO3Z2aUUJSuM7dnZpRQlK4zgLy//////+/AvL//////78C8v//////vwLy//8AAP+/AvL//wAA/78C8v//AAD/v/9/AAD/f/+//38AAP9//7//fwAA/3//v/9/AAD//////38AAP//////fwAA/////w==")
+}, {
+"aabb": AABB(-0.08607133, 0.12636, -0.09540864, 0.17396721, 0.07644001, 0.20087999),
+"attribute_data": PackedByteArray("I5SmAK7s227/A9tuilymAMufAABW+DRupw80bjJoAACv6EpyAABKcopYFQQkkBUEHIJRu/VRPa71URWUHIIBh0OyPa5DshWUdKM3Bv/7bHRQE2x022s3BsyX3gZX8BJ1qAcSdTNg3gZ0p8gC///9cE8X/XDab8gC"),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwADwAQAAwADwARABAAEgATABQAFAAVABIAFgAXABgAGAAZABYAGgAbABwAHAAdABoA"),
+"material": SubResource("StandardMaterial3D_dijs7"),
+"name": "colorRed",
+"primitive": 3,
+"uv_scale": Vector4(4.350501, 9.247781, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("/3///2lhCez/fwAAAAAJ7P//AAD/PwnslZ7//7RwCexpYf//tHAJ7AAAAAD/Pwns/38AAAAACez/f///aWEJ7P//AAD/P/vE//8AAP+/+8SVnv//So/7xJWe//+0cPvE/3///5We/79pYf//So//v2lh//+0cP+//3///2lh/7+Vnv//So//v5We//+0cP+//3///5WeyqP/fwAA///KowAAAAD/v8qjaWH//0qPyqOVnv//So/Ko///AAD/v8qj/38AAP//yqP/f///lZ7Ko2lh//9Kj/vEAAAAAP+/+8QAAAAA/z/7xGlh//+0cPvEFamuCBWprggVqa4IFamuCK6I6dauiOnWrojp1q6I6dastlYbrLZWG6y2VhustlYb////f/7//3////9/////f/7//3////9/bcBNrm3ATa5twE2ubcBNrrDRbUCw0W1AsNFtQLDRbUBVm1LJVZtSyVWbUslVm1LJ")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xanh6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m8njp"]
+resource_name = "_defaultMat"
+roughness = 0.6
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l8wek"]
+resource_name = "colorRed"
+albedo_color = Color(0.9445336, 0.57504845, 0.59585094, 1)
+roughness = 0.6
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cbioj"]
+size = Vector3(0.17396721, 0.2028, 0.20087999)
+
+[node name="mushroom_red" type="StaticBody3D" unique_id=230731426]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+script = ExtResource("1_m8njp")
+custom_item_drop_id = "toxic_mushroom"
+metadata/category = "PLANT"
+metadata/is_poisonous = true
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=1503496941 instance=ExtResource("2_l8wek")]
+
+[node name="mushroom_red2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1311612187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_pjy8f")
+surface_material_override/0 = SubResource("StandardMaterial3D_m8njp")
+surface_material_override/1 = SubResource("StandardMaterial3D_l8wek")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=421836001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0009122789, 0.1014, 0.0050313547)
+shape = SubResource("BoxShape3D_cbioj")

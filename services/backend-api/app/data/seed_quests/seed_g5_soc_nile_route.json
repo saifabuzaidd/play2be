@@ -1,0 +1,164 @@
+{
+  "quest_id": "seed_g5_soc_nile_route",
+  "title": "طريق النيل",
+  "description": "عايزين نوصّل مركب من المخيم للنيل عن طريق ممر. وبعدين نزرع على الأرض الخصبة.",
+  "category": "RESOURCE_MANAGEMENT",
+  "meta": {
+    "title": "طريق النيل",
+    "category": "RESOURCE_MANAGEMENT",
+    "complexity_level": "MEDIUM",
+    "core_concept": "النيل هو شريان الحياة وبيحدد أماكن المدن والمزارع.",
+    "icon_id": "icon_default",
+    "grade_id": "g5",
+    "subject_id": "soc",
+    "grade_name_ar": "الصف الخامس الابتدائي"
+  },
+  "skill_rewards": {
+    "engineering": 4,
+    "logic": 4,
+    "creativity": 5,
+    "mathematics": 3,
+    "planning": 9
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "tent_spawn",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "canoe",
+        "grid_position": {
+          "x": 4,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "tent_detailedopen",
+        "grid_position": {
+          "x": -4,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "clay_silt",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "sandstone",
+        "grid_position": {
+          "x": 0,
+          "y": -1,
+          "z": -3
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 1200,
+    "allowed_zones": [
+      "tent_spawn"
+    ],
+    "forbidden_items": [
+      "basalt"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "النيل هو شريان الحياة وبيحدد أماكن المدن والمزارع.",
+    "global_success_message": "ما شاء الله! فهمت إن الطمي والنيل أساس الزراعة في مصر.",
+    "misconceptions_map": {
+      "basalt": "البازلت مش أرض زراعية، الطمي بتاع النيل هو اللي بيخصّب."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "إيه اللي بيخلي أرض النيل خصبة؟"
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "الجزر بيتزرع على الطمي مش على الرمل."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "DISCOVER_SIGN",
+      "title": "اقرا اللوحة",
+      "description": "قرّب من اللوحة واقرا الحكاية للآخر.",
+      "payload": {
+        "sign_id": "sign",
+        "story_text": "النيل بيجيب الطمي الخصب اللي بيزرعوا عليه من آلاف السنين، وعلى ضفافه قامت المدن.",
+        "sequence_list": [
+          {
+            "sign_id": "sign",
+            "story_text": "النيل بيجيب الطمي الخصب اللي بيزرعوا عليه من آلاف السنين، وعلى ضفافه قامت المدن.",
+            "next_hint": "ابنِ الممر بين المخيم والمركب."
+          }
+        ],
+        "enforce_sequence": true
+      },
+      "id": "step_1_discover_sign"
+    },
+    {
+      "type": "ROUTE_BUILD",
+      "title": "ابنِ الممر",
+      "description": "وصّل المخيم بالمركب بأقل عدد أحجار.",
+      "payload": {
+        "unit_id": "sandstone",
+        "max_allowed_units": 5,
+        "required_length": 4,
+        "start_entity": "tent_detailedopen",
+        "end_entity": "canoe"
+      },
+      "id": "step_2_route_build"
+    },
+    {
+      "type": "PLACE_BIOME",
+      "title": "ازرع على الطمي",
+      "description": "حط الجزر على الأرض الطمي بس.",
+      "payload": {
+        "target_prop": "crop_carrot",
+        "surface_voxel_required": "clay_silt",
+        "required_count": 2
+      },
+      "id": "step_3_place_biome"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 15
+    }
+  ]
+}

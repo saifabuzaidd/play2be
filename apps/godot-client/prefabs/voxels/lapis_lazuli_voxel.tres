@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://3k3psuggbdxf"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_qkhya"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yw6jg"]
+albedo_color = Color(0.11764706, 0.22745098, 0.5411765, 1)
+metallic = 0.2
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_e61qi"]
+material = SubResource("StandardMaterial3D_yw6jg")
+
+[resource]
+script = ExtResource("1_qkhya")
+id = "lapis_lazuli"
+display_name = "خام اللازورد الأزرق"
+item_drop_id = "lapis_item"
+mesh = SubResource("BoxMesh_e61qi")
+hardness = 4

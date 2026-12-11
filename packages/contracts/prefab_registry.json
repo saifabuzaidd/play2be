@@ -1,0 +1,242 @@
+{
+  "registry_version": 1,
+  "description": "Canonical index of the 30 dynamic prop scenes and 9 voxel definitions currently shipped by the Godot client. IDs are normalized from filenames by removing extensions and the _voxel suffix.",
+  "props": [
+    {
+      "id": "bed",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/Bed.tscn",
+      "display_name_ar": "سرير"
+    },
+    {
+      "id": "bridge_wood",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/BridgeWood.tscn",
+      "display_name_ar": "جسر خشبي"
+    },
+    {
+      "id": "campfire_bricks",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/CampfireBricks.tscn",
+      "display_name_ar": "موقد طوب"
+    },
+    {
+      "id": "campfire_logs",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/CampfireLogs.tscn",
+      "display_name_ar": "موقد خشب"
+    },
+    {
+      "id": "canoe",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/Canoe.tscn",
+      "display_name_ar": "قارب"
+    },
+    {
+      "id": "canoe_paddle",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/CanoePaddle.tscn",
+      "display_name_ar": "مجداف"
+    },
+    {
+      "id": "cliff_waterfall_rock",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/CliffWaterfallRock.tscn",
+      "display_name_ar": "صخرة شلال"
+    },
+    {
+      "id": "crop_carrot",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/CropCarrot.tscn",
+      "display_name_ar": "جزر"
+    },
+    {
+      "id": "crops_dirtsingle",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/CropsDirtSingle.tscn",
+      "display_name_ar": "تربة زراعية"
+    },
+    {
+      "id": "fence_corner",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/FenceCorner.tscn",
+      "display_name_ar": "زاوية سور"
+    },
+    {
+      "id": "fence_gate",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/FenceGate.tscn",
+      "display_name_ar": "بوابة سور"
+    },
+    {
+      "id": "fence_planks",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/FencePlanks.tscn",
+      "display_name_ar": "سور خشب"
+    },
+    {
+      "id": "flower_purplea",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/FlowerPurpleA.tscn",
+      "display_name_ar": "وردة بنفسجي"
+    },
+    {
+      "id": "flower_reda",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/FlowerRedA.tscn",
+      "display_name_ar": "وردة حمرا"
+    },
+    {
+      "id": "flower_yellowa",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/FlowerYellowA.tscn",
+      "display_name_ar": "وردة صفرا"
+    },
+    {
+      "id": "mushroom_red",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/MushroomRed.tscn",
+      "display_name_ar": "مشروم أحمر"
+    },
+    {
+      "id": "palm_desert",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/PalmDesert.tscn",
+      "display_name_ar": "نخلة صحراوي"
+    },
+    {
+      "id": "plant_flattall",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/PlantFlatTall.tscn",
+      "display_name_ar": "نبات طويل"
+    },
+    {
+      "id": "pot_large",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/PotLarge.tscn",
+      "display_name_ar": "زير فخار"
+    },
+    {
+      "id": "rock_largea",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/RockLargeA.tscn",
+      "display_name_ar": "صخرة كبيرة"
+    },
+    {
+      "id": "rock_smalla",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/RockSmallA.tscn",
+      "display_name_ar": "صخرة صغيرة"
+    },
+    {
+      "id": "rock_smallflata",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/RockSmallFlatA.tscn",
+      "display_name_ar": "حجر مسطح"
+    },
+    {
+      "id": "rock_smallflatb",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/RockSmallFlatB.tscn",
+      "display_name_ar": "حجر مسطح ٢"
+    },
+    {
+      "id": "sign",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/Sign.tscn",
+      "display_name_ar": "لافتة"
+    },
+    {
+      "id": "statue_obelisk",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/StatueObelisk.tscn",
+      "display_name_ar": "مسلة"
+    },
+    {
+      "id": "stone_largea",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/StoneLargeA.tscn",
+      "display_name_ar": "حجر كبير"
+    },
+    {
+      "id": "tent_detailedopen",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/TentDetailedOpen.tscn",
+      "display_name_ar": "خيمة"
+    },
+    {
+      "id": "tree_fall",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/TreeFall.tscn",
+      "display_name_ar": "شجرة خريف"
+    },
+    {
+      "id": "tree_oak",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/TreeOak.tscn",
+      "display_name_ar": "شجرة بلوط"
+    },
+    {
+      "id": "voxel_palm_1",
+      "entity_type": "PROP",
+      "resource_path": "res://prefabs/props/VoxelPalm1.tscn",
+      "display_name_ar": "نخلة"
+    }
+  ],
+  "voxels": [
+    {
+      "id": "basalt",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/basalt_voxel.tres",
+      "display_name_ar": "بازلت"
+    },
+    {
+      "id": "clay_silt",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/clay_silt_voxel.tres",
+      "display_name_ar": "طمي النيل"
+    },
+    {
+      "id": "coal",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/coal_voxel.tres",
+      "display_name_ar": "فحم"
+    },
+    {
+      "id": "copper",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/copper_voxel.tres",
+      "display_name_ar": "نحاس"
+    },
+    {
+      "id": "gold",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/gold_voxel.tres",
+      "display_name_ar": "ذهب"
+    },
+    {
+      "id": "iron",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/iron_voxel.tres",
+      "display_name_ar": "حديد"
+    },
+    {
+      "id": "lapis_lazuli",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/lapis_lazuli_voxel.tres",
+      "display_name_ar": "لازورد"
+    },
+    {
+      "id": "limestone",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/limestone_voxel.tres",
+      "display_name_ar": "حجر جيري"
+    },
+    {
+      "id": "sandstone",
+      "entity_type": "VOXEL",
+      "resource_path": "res://prefabs/voxels/sandstone_voxel.tres",
+      "display_name_ar": "حجر رملي"
+    }
+  ]
+}

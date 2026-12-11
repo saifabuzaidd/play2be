@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://bnjeb35ktelds"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_are8h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x2b8y"]
+albedo_color = Color(0.12941177, 0.14509805, 0.16078432, 1)
+metallic = 0.05
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_nfxsg"]
+material = SubResource("StandardMaterial3D_x2b8y")
+
+[resource]
+script = ExtResource("1_are8h")
+id = "coal"
+display_name = "فحم أحفوري"
+item_drop_id = "coal_item"
+mesh = SubResource("BoxMesh_nfxsg")
+hardness = 2

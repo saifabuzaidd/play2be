@@ -1,0 +1,108 @@
+[gd_scene format=4 uid="uid://leadxapfrxnl"]
+
+[ext_resource type="Script" uid="uid://pq64bf1q7rdh" path="res://scripts/core/voxel_resource.gd" id="1_u7tx3"]
+[ext_resource type="PackedScene" uid="uid://d2nhdyo1wmnge" path="res://assets/models/kenney_nature_kit/statue_obelisk.glb" id="2_216ro"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5bgyr"]
+resource_name = "stoneDark"
+albedo_color = Color(0.80005556, 0.8595907, 0.87003416, 1)
+metallic = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c55qy"]
+resource_name = "stone"
+albedo_color = Color(0.8658767, 0.9482425, 0.9592555, 1)
+metallic = 1.0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ls31v"]
+_surfaces = [{
+"aabb": AABB(-0.13048288, 0.09427352, -0.13048288, 0.26096576, 0.34903657, 0.26096576),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAACAAEAAQAFAAQAAgAGAAMABQADAAcABgAHAAMABQAHAAQACAAGAAIABwAGAAgAAgAJAAgACQACAAQACAAKAAcABAALAAkABwAKAAsACwAEAAcA"),
+"name": "stoneDark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAAAAAAAAAFcmAACn2QAA//8AAP//AABXJgAAVyYAAP//AAAAAAAAp9kAAKfZAACn2QAAVyYAALjH//+4xwAARjj//7jHAAC4x///RjgAAEY4//9GOAAA")
+}, {
+"aabb": AABB(-0.15350933, 0, -0.15350933, 0.30701867, 0.87539715, 0.30701867),
+"format": 34896613377,
+"index_count": 66,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgAEAAAABAACAAUAAAAEAAYABQAGAAQABgAHAAAABQACAAgABgAFAAgAAwAIAAIABwAGAAgACAADAAcACQAKAAsACwAMAAkADQAKAAkACwAKAA0ACQAOAA0ADAALAA8ADQAPAAsADwAQAAwADQAOABAAEAAPAA0A"),
+"name": "stone",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 17,
+"vertex_data": PackedByteArray("9ryjgQhDAAD2vKOB9rwAALittee4rQAACEOjgfa8AAC4rbXnRlIAAP9/////fwAARlK150ZSAAAIQ6OBCEMAAEZStee4rQAAy+yRG8vsAAD//wAA//8AAAAAAAD//wAAMxORG8vsAAD//wAAAAAAAMvskRszEwAAAAAAAAAAAAAzE5EbMxMAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_clyma"]
+resource_name = "statue_obelisk_Mesh statue_obelisk"
+_surfaces = [{
+"aabb": AABB(-0.13048288, 0.09427352, -0.13048288, 0.26096576, 0.34903657, 0.26096576),
+"attribute_data": PackedByteArray("AABAsAAAd19XJiek//9AsFcmkWun2Sek//93X6fZkWu4xwAAp9kybFcmMmxGOAAAuMcAAKfZMmxXJjJsRjgAAKfZMmxXJjJsRjgAALjHAAC4xwAAp9kybFcmMmxGOAAA"),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAACAAEAAgAFAAMAAQAGAAQABQAHAAMABgAHAAQABgADAAcACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQA"),
+"material": SubResource("StandardMaterial3D_5bgyr"),
+"name": "stoneDark",
+"primitive": 3,
+"uv_scale": Vector4(10.274243, 32.557446, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP///78AAAAAAAD/v1cmAACn2f+///8AAP///79XJgAAVyb/v6fZAACn2f+///8AAAAA/7+n2QAAVyb/v0Y4//9GOP//VyYAAFcm//+n2QAAVyb//7jH//9GOP//uMf//7jHIYKn2QAAp9khglcmAACn2SGCRjj//7jHIYKn2QAAVyYGwKfZAACn2QbAuMf//7jHBsC4x///RjgGwEY4//+4xwbAVyYAAKfZBsBXJgAAVyYGwEY4//9GOAbA/v//f////3/+//9/////f////3/+//9/////f////3//f7v8/3+7/P9/u/z/f7v8////f////3////9/////f12GLgNdhi4DXYYuA12GLgMug6H5LoOh+S6Dofkug6H5")
+}, {
+"aabb": AABB(-0.15350933, 0, -0.15350933, 0.30701867, 0.87539715, 0.30701867),
+"attribute_data": PackedByteArray("9ryiOghDojpGUgAAuK0AAP9/tQm4rWcaRlJnGritAAD2vKI6CEOiOkZSAAD/f7UJuK1nGkZSZxrL7BZ6//9eigAAXoozExZ6RlJnGv9/tQm4rWcay+wWev//XooAAF6KMxMWeritAAD2vKI6CEOiOkZSAAAAAIFq//+Bav//Ap4AAAKeuK1nGkZSZxr/f7UJy+wWev//XooAAF6KMxMWev//XooAAF6KMxMWesvsFnq4rQAA9ryiOghDojpGUgAA"),
+"format": 34896613399,
+"index_count": 66,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABwAIAAkACQAKAAcACwAMAA0ADgAPABAAEAARAA4AEgATABQAFQAWABcAFwAYABUAGQAaABsAGwAcABkAHQAeAB8AHwAgAB0AIQAiACMAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwA"),
+"material": SubResource("StandardMaterial3D_c55qy"),
+"name": "stone",
+"primitive": 3,
+"uv_scale": Vector4(12.087349, 60.0783, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("9ryjgQhDBsD2vKOB9rwGwLittee4rQbAuK2150ZSBsD/f////3/Gl7ittee4rcaXRlK157itxpe4rbXnuK0hgva8o4H2vCGCCEOjgfa8IYJGUrXnuK0hgv9/////f///RlK150ZS//+4rbXnRlL//8vskRvL7MKJ//8AAP//wokAAAAA///CiTMTkRvL7MKJRlK150ZSX8P/f////39fw0ZStee4rV/DMxORGzMT//8AAAAAAAD/////AAAAAP//y+yRGzMT//9GUrXnRlL//whDo4EIQ///9ryjgQhD//+4rbXnRlL/////AAAAAP//AAAAAAAA//8AAAAA////////AAD/////uK2150ZSX8O4rbXnuK1fw/9/////f1/DMxORG8vslMAAAAAA//+UwAAAAAAAAJTAMxORGzMTlMD//wAAAACUwP//AAD//5TAy+yRG8vslMDL7JEbMxOUwEZStee4rQbACEOjgfa8BsAIQ6OBCEMGwEZStedGUgbAXYYuA12GLgNdhi4DXYYuA////3////9/////f////3////9/////f////3//f27i/39u4v9/buL///9/////f////3////9/BJj1zwSY9c8EmPXP/38+8v9/PvL/fz7y/38+8v9/u/z/f7v8/3+7/P9/u/z/f/8//3//P/9//z//f/8/CLAEGAiwBBgIsAQYaowp52qMKedqjCnnaowp59SYagzUmGoM1JhqDNSYagwug6H5LoOh+S6Dofkug6H5")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ls31v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7tx3"]
+resource_name = "stoneDark"
+albedo_color = Color(0.80005556, 0.8595907, 0.87003416, 1)
+metallic = 0.05
+roughness = 0.7
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_216ro"]
+resource_name = "stone"
+albedo_color = Color(0.8658767, 0.9482425, 0.9592555, 1)
+metallic = 0.05
+roughness = 0.7
+rim_enabled = true
+rim = 0.35
+rim_tint = 0.3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fr6pj"]
+size = Vector3(0.30701867, 0.87539715, 0.30701867)
+
+[node name="statue_obelisk" type="StaticBody3D" unique_id=1324709073]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+script = ExtResource("1_u7tx3")
+custom_item_drop_id = "statue_obelisk"
+metadata/category = "PROP"
+metadata/is_anchor = true
+
+[node name="MeshInstance3D" type="Node3D" parent="." unique_id=717431682 instance=ExtResource("2_216ro")]
+
+[node name="statue_obelisk2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1918875916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("ArrayMesh_clyma")
+surface_material_override/0 = SubResource("StandardMaterial3D_u7tx3")
+surface_material_override/1 = SubResource("StandardMaterial3D_216ro")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=962898636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43769857, 0)
+shape = SubResource("BoxShape3D_fr6pj")

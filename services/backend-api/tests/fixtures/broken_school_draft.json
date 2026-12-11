@@ -1,0 +1,89 @@
+{
+  "quest_id": "nile_workshop_sci5",
+  "meta": {
+    "title": "ورشة النيل: فرز ووزن وتوصيل",
+    "category": "MATERIAL_SCIENCE",
+    "complexity_level": "MEDIUM",
+    "core_concept": "تصنيف المواد إلى فلزات ولافلزات، ترتيب خطوات التجربة، توصيل مسار الماء، وموازنة النسب.",
+    "icon_id": "icon_default"
+  },
+  "skill_rewards": {"engineering": 9, "logic": 8, "creativity": 4, "mathematics": 9, "planning": 7},
+  "prerequisites": {"required_quest_ids": [], "required_tool_id": null, "min_player_level": 1},
+  "environment_setup": {
+    "landmark_id": "tent_spawn",
+    "spawns": [
+      {"entity_type": "PROP", "entity_id": "pot_large.tscn", "grid_position": {"x": 55, "y": 0, "z": -3}, "rotation_y": 0},
+      {"entity_type": "PROP", "entity_id": "pot_large.tscn", "grid_position": {"x": 55, "y": 0, "z": -3}, "rotation_y": 0},
+      {"entity_type": "PROP", "entity_id": "spaceship_x9.tscn", "grid_position": {"x": 1, "y": 0, "z": 1}, "rotation_y": 0},
+      {"entity_type": "VOXEL", "entity_id": "unobtanium_voxel.tres", "grid_position": {"x": 2, "y": 0, "z": 2}, "rotation_y": 0}
+    ],
+    "initial_inventory": []
+  },
+  "constraints": {"time_limit_sec": 900, "allowed_zones": ["tent_spawn"], "forbidden_items": []},
+  "pedagogical_feedback": {
+    "concept_tested": "تصنيف الفلزات واللافلزات والنسب",
+    "global_success_message": "عاش يا بطل! فرزت الخامات ورتبت التجربة ووصلت الميه ووزنت النسبة صح.",
+    "misconceptions_map": {"coal": "الفحم مش فلز! مطفي ومش بيوصل الكهربا كويس، مكانه مع اللافلزات."}
+  },
+  "hints": [
+    {"trigger_time_sec": 240, "text": "الفلزات بتلمع وبتوصل الحرارة... بص على لون كل خامة."},
+    {"trigger_time_sec": 480, "text": "النسبة ١ : ٢ معناها كل حتة حديد قصادها حتتين نحاس."}
+  ],
+  "objectives": [
+    {
+      "objective_id": "sort_metals",
+      "type": "SORT_CLASSIFY",
+      "title": "افرز الخامات",
+      "description": "حط الفلزات جنب الزلعة الأولى واللافلزات جنب الزلعة التانية.",
+      "payload": {
+        "zones": [
+          {"zone_id": "metals", "label": "فلزات", "anchor_entity": "pot_large.tscn", "anchor_index": 0, "accepts": ["copper_voxel.tres", "iron", "unobtanium"], "required_count": 2},
+          {"zone_id": "nonmetals", "label": "لافلزات", "anchor_entity": "pot_large", "anchor_index": 1, "accepts": ["coal"], "required_count": 1}
+        ]
+      }
+    },
+    {
+      "objective_id": "experiment_order",
+      "type": "SEQUENCE_ORDER",
+      "title": "رتّب خطوات التجربة",
+      "description": "فعّل المحطات بالترتيب: النار، بعدين المسلة، بعدين الخيمة.",
+      "payload": {
+        "mode": "ACTIVATE",
+        "reset_on_error": true,
+        "activation_radius": 40,
+        "sequence": [
+          {"step_id": "fire", "label": "١- ولّع النار", "target_entity": "campfire_logs"},
+          {"step_id": "obelisk", "label": "٢- اقرأ المسلة", "target_entity": "statue_obelisk.tscn"},
+          {"step_id": "tent", "label": "٣- سجّل في الخيمة", "target_entity": "tent_detailedOpen"}
+        ]
+      }
+    },
+    {
+      "objective_id": "water_channel",
+      "type": "FLOW_CONNECT",
+      "title": "وصّل قناة الميه",
+      "description": "ابني مسار متصل من الصخرة للأرض المزروعة بالحجر الرملي.",
+      "payload": {
+        "source_entity": "cliff_waterfall_rock",
+        "target_entity": "crops_dirtSingle.tscn",
+        "unit_ids": ["sandstone_voxel.tres"],
+        "max_units": 1
+      }
+    },
+    {
+      "objective_id": "balance_ratio",
+      "type": "MEASURE_BALANCE",
+      "title": "وازن النسبة ١ : ٢",
+      "description": "حط حديد في الكفة الشمال ونحاس في الكفة اليمين بنسبة ١ إلى ٢.",
+      "payload": {
+        "mode": "RATIO",
+        "ratio": [1, 2],
+        "zones": [
+          {"zone_id": "left", "label": "كفة الحديد", "anchor_entity": "rock_smallFlatA", "item_ids": ["iron"]},
+          {"zone_id": "right", "label": "كفة النحاس", "anchor_entity": "rock_smallFlatB", "item_ids": ["copper"]}
+        ]
+      }
+    }
+  ],
+  "rewards": [{"item_id": "gold", "amount": 3}]
+}

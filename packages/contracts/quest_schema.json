@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://play2be.local/contracts/quest_schema.json",
+  "title": "Play2Be Offline Quest",
+  "description": "Shared contract for curator-approved quests loaded by the Godot client. Gameplay evaluation is deterministic and offline; this schema is enforced by the backend before activation and mirrored by apps/godot-client/scripts/quests/quest_parser.gd.",
+  "type": "object",
+  "required": ["quest_id", "meta", "environment_setup", "objectives"],
+  "$defs": {
+    "vec3": {
+      "type": "object",
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } },
+      "additionalProperties": false
+    },
+    "offset": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number", "minimum": -10, "maximum": 10 },
+        "y": { "type": "number", "minimum": -10, "maximum": 10 },
+        "z": { "type": "number", "minimum": -10, "maximum": 10 }
+      },
+      "additionalProperties": false
+    },
+    "inventory_item": {
+      "type": "object",
+      "anyOf": [{ "required": ["item_id"] }, { "required": ["id"] }],
+      "properties": {
+        "id": { "type": "string" },
+        "item_id": { "type": "string" },
+        "amount": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "skill_points": { "type": "integer", "minimum": 0, "maximum": 15 }
+  },
+  "properties": {
+    "quest_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "title": { "type": "string" },
+    "description": { "type": "string" },
+    "category": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "SPATIAL_PUZZLE", "MATERIAL_SCIENCE", "SYSTEM_ENGINEERING", "LOGICAL_DEDUCTION", "SURVIVAL_LOGIC",
+            "GEOMETRIC_ARCHITECTURE", "RESOURCE_MANAGEMENT", "FLUID_DYNAMICS", "ECOLOGICAL_BALANCE",
+            "STRUCTURAL_MECHANICS", "AGRICULTURAL_SCIENCE", "PHYSICAL_CHEMISTRY", "TEST"
+          ]
+        },
+        "complexity_level": { "type": "string", "enum": ["EASY", "MEDIUM", "HARD"] },
+        "core_concept": { "type": "string" },
+        "icon_id": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "skill_rewards": {
+      "type": "object",
+      "properties": {
+        "engineering": { "$ref": "#/$defs/skill_points" },
+        "logic": { "$ref": "#/$defs/skill_points" },
+        "creativity": { "$ref": "#/$defs/skill_points" },
+        "mathematics": { "$ref": "#/$defs/skill_points" },
+        "planning": { "$ref": "#/$defs/skill_points" }
+      },
+      "additionalProperties": false
+    },
+    "prerequisites": {
+      "type": "object",
+      "properties": {
+        "required_quest_ids": { "type": "array", "items": { "type": "string" } },
+        "required_tool_id": { "type": ["string", "null"] },
+        "min_player_level": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "environment_setup": {
+      "type": "object",
+      "required": ["landmark_id"],
+      "properties": {
+        "landmark_id": { "type": "string", "minLength": 1 },
+        "spawns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["entity_type", "entity_id"],
+            "properties": {
+              "entity_type": { "type": "string", "enum": ["PROP", "VOXEL", "SIGN"] },
+              "entity_id": { "type": "string", "minLength": 1 },
+              "grid_position": { "$ref": "#/$defs/offset" },
+              "rotation_y": { "type": "number" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "initial_inventory": { "type": "array", "items": { "$ref": "#/$defs/inventory_item" } },
+        "clear_area": {
+          "type": "object",
+          "properties": {
+            "center": { "$ref": "#/$defs/vec3" },
+            "radius": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "time_limit_sec": { "type": ["integer", "number"], "minimum": 0 },
+        "allowed_zones": { "type": "array", "items": { "type": "string" } },
+        "forbidden_items": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "pedagogical_feedback": {
+      "type": "object",
+      "properties": {
+        "concept_tested": { "type": "string" },
+        "global_success_message": { "type": "string" },
+        "misconceptions_map": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trigger_time_sec", "text"],
+        "properties": {
+          "trigger_time_sec": { "type": "number", "minimum": 0 },
+          "text": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "payload"],
+        "anyOf": [{ "required": ["objective_id"] }, { "required": ["id"] }],
+        "properties": {
+          "objective_id": { "type": "string" },
+          "id": { "type": "string", "description": "Legacy identifier accepted by existing quest data." },
+          "type": {
+            "type": "string",
+            "enum": ["HARVEST", "VOXEL_DIG", "PLACE_VOXEL", "GEOMETRY_BUILD", "PLACE_BIOME", "DISCOVER_SIGN", "CRAFT_COMBINE", "PROXIMITY_SETTLE", "ROUTE_BUILD", "SORT_CLASSIFY", "RATIO_BALANCE", "SEQUENCE_ORDER", "FLOW_CONNECT", "MEASURE_BALANCE"]
+          },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "payload": { "type": "object", "description": "Type-specific payload evaluated deterministically by the Godot ObjectiveEvaluator." }
+        },
+        "additionalProperties": true
+      }
+    },
+    "rewards": { "type": "array", "items": { "$ref": "#/$defs/inventory_item" } }
+  },
+  "additionalProperties": true
+}

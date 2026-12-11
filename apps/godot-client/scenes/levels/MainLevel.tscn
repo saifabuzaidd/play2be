@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://rm30cpst2ycr"]
+
+[ext_resource type="Script" uid="uid://cp0rcq1svwqc8" path="res://scenes/levels/main_level.gd" id="1_qd7ug"]
+[ext_resource type="Script" uid="uid://bcwca5yjce4b1" path="res://scripts/world_gen/voxel_manager.gd" id="12_1x1s3"]
+[ext_resource type="PackedScene" uid="uid://dhil6232mhdox" path="res://prefabs/characters/Player.tscn" id="12_qb1ua"]
+[ext_resource type="Script" uid="uid://cn8nwm65y0ukr" path="res://scripts/ui/hud.gd" id="15_7j3l0"]
+[ext_resource type="Script" uid="uid://b15smja7u4b4u" path="res://scripts/quests/quest_manager.gd" id="36_nd63h"]
+[ext_resource type="Script" uid="uid://dp51ngmn3ream" path="res://scripts/world_gen/environment_baker.gd" id="38_jqnh3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MainMenu.tscn" id="menu_scene"]
+[sub_resource type="GDScript" id="GDScript_evf6v"]
+
+[sub_resource type="GDScript" id="GDScript_hfayo"]
+script/source = "@tool
+extends Node3D
+
+# ================= ================= =================
+#  1. المراجع والإعدادات
+# ================= ================= =================
+
+@export var voxel_manager: VoxelManager
+@export_dir var voxel_definitions_path: String = \"res://prefabs/voxels/\"
+
+@export_group(\"Mountain Generation Settings\")
+@export var ground_y_offset: int = 1 # إزاحة رأسية لرفع الجبل فوق مستوى الأرضية
+@export var default_base_radius: int = 8
+@export var default_max_height: int = 10
+
+@export_group(\"Editor Actions\")
+@export var GENERATE_TEST_MOUNTAIN: bool = false:
+	set(val):
+		if val:
+			GENERATE_TEST_MOUNTAIN = false
+			if Engine.is_editor_hint():
+				generate_resource_mountain(0, 0, default_base_radius, default_max_height)
+
+var terrain: Node # مرجع لنود Terrain3D
+var voxel_types: Dictionary = {} # قاموس يحتوي على كل تعاريف البوكسل
+
+# ================= ================= =================
+#  2. التهيأة والتحميل
+# ================= ================= =================
+
+func _ready() -> void:
+	_init_references()
+
+func _init_references() -> void:
+	if not voxel_manager:
+		voxel_manager = get_tree().get_first_node_in_group(\"voxel_manager\") as VoxelManager
+	_find_terrain_node()
+	_load_all_voxel_definitions()
+
+func _find_terrain_node() -> void:
+	var root = get_tree().edited_scene_root if Engine.is_editor_hint() else get_tree().current_scene
+	if root:
+		terrain = root.find_child(\"Terrain3D\", true, false)
+
+func _load_all_voxel_definitions() -> void:
+	voxel_types.clear()
+	var dir = DirAccess.open(voxel_definitions_path)
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != \"\":
+			if not dir.current_is_dir() and file_name.ends_with(\".tres\"):
+				var res_path = voxel_definitions_path.path_join(file_name)
+				var res = load(res_path) as VoxelType
+				if res and res.id != \"\":
+					voxel_types[res.id] = res
+			file_name = dir.get_next()
+
+	if voxel_types.is_empty():
+		push_warning(\"⚠️ لم يتم العثور على ملفات تعاريف داخل: \" + voxel_definitions_path)
+	else:
+		print(\"📦 تم تحميل \", voxel_types.size(), \" أنواع بوكسل بنجاح.\")
+
+# ================= ================= =================
+#  3. جلب ارتفاع الأرض (Terrain3D + Raycast Fallback)
+# ================= ================= =================
+
+func _get_fast_terrain_height(world_x: float, world_z: float) -> float:
+	if not terrain:
+		_find_terrain_node()
+
+	# 1. القراءة المباشرة من ذاكرة Terrain3D (سريعة وخفيفة جداً)
+	if terrain:
+		var world_pos = Vector3(world_x, 0, world_z)
+		var height: float = NAN
+
+		if terrain.has_method(\"get_storage\") and terrain.get_storage():
+			height = terrain.get_storage().get_height(world_pos)
+		elif \"storage\" in terrain and terrain.storage:
+			height = terrain.storage.get_height(world_pos)
+		elif \"data\" in terrain and terrain.data:
+			height = terrain.data.get_height(world_pos)
+
+		if not is_nan(height) and height != 0.0:
+			return height
+
+	# 2. خطة بديلة (Fallback): فحص الأشعة الفيزيائية Raycast إذا لم يتوفر Terrain3D
+	var world_3d = get_world_3d()
+	if world_3d and world_3d.direct_space_state:
+		var space_state = world_3d.direct_space_state
+		var query = PhysicsRayQueryParameters3D.create(
+			Vector3(world_x, 500.0, world_z),
+			Vector3(world_x, -200.0, world_z)
+		)
+		var result = space_state.intersect_ray(query)
+		if result:
+			return result.position.y
+
+	return 0.0
+
+# ================= ================= =================
+#  4. خوارزمية بناء الجبل وتطعيمه بالمعادن
+# ================= ================= =================
+
+func generate_resource_mountain(
+	center_x: int,
+	center_z: int,
+	base_radius: int = 8,
+	max_height: int = 10,
+	primary_rock_id: String = \"sandstone\"
+) -> void:
+
+	_init_references()
+
+	if not voxel_manager:
+		push_error(\"❌ خطأ: VoxelManager غير متوفر في المشهد!\")
+		return
+
+	if voxel_types.is_empty():
+		push_error(\"❌ خطأ: لم يتم تحميل أي ملفات VoxelType من \" + voxel_definitions_path)
+		return
+
+	# تحديد نوع صخر الجبل الرئيسي
+	var main_rock: VoxelType = voxel_types.get(primary_rock_id, voxel_types.values()[0])
+	var grid_size = voxel_manager.grid_size
+
+	var rng = RandomNumberGenerator.new()
+	rng.randomize()
+	var created_count = 0
+
+	print(\"⛰️ جاري بناء جبل بوكسل بمركز شبكي: (\", center_x, \", \", center_z, \")...\")
+
+	for x in range(-base_radius, base_radius + 1):
+		for z in range(-base_radius, base_radius + 1):
+			var dist_sq = x * x + z * z
+			if dist_sq <= (base_radius * base_radius):
+				var dist = sqrt(dist_sq)
+				var norm_dist = dist / float(base_radius)
+
+				# انحدار Smoothstep انسيابي لشكل الجبل
+				var smooth_factor = (1.0 - norm_dist) * (1.0 - norm_dist) * (3.0 - 2.0 * (1.0 - norm_dist))
+				var column_height = int(round(smooth_factor * max_height))
+
+				if column_height <= 0:
+					continue
+
+				var current_x = center_x + x
+				var current_z = center_z + z
+
+				# حساب ارتفاع نقطة الأرض المحددة
+				var col_world_x = current_x * grid_size
+				var col_world_z = current_z * grid_size
+				var col_raw_h = _get_fast_terrain_height(col_world_x, col_world_z)
+				var col_ground_y = voxel_manager.world_to_grid(Vector3(0, col_raw_h, 0)).y + ground_y_offset
+
+				# بناء العمود رأسيًا
+				for y in range(column_height):
+					var target_pos = Vector3i(current_x, col_ground_y + y, current_z)
+					var chosen_type = _select_voxel_for_layer(y, column_height, norm_dist, main_rock, rng)
+
+					voxel_manager.place_voxel(target_pos, chosen_type)
+					created_count += 1
+
+	print(\"✅ اكتمل توليد الجبل بنجاح! عدد المكعبات المصنوعة: \", created_count)
+
+
+# دالة ذكية لتوزيع البوكسل بحسب العمق والمكان داخل الجبل
+func _select_voxel_for_layer(
+	current_y: int,
+	total_column_h: int,
+	norm_dist_from_center: float,
+	default_rock: VoxelType,
+	rng: RandomNumberGenerator
+) -> VoxelType:
+
+	var roll = rng.randf()
+
+	# 1. القلب العميق للجبل (الذهب واللازورد)
+	if norm_dist_from_center < 0.35 and current_y < (total_column_h * 0.5):
+		if roll < 0.10 and voxel_types.has(\"lapis_lazuli\"):
+			return voxel_types[\"lapis_lazuli\"]
+		elif roll < 0.25 and voxel_types.has(\"gold\"):
+			return voxel_types[\"gold\"]
+
+	# 2. عروق الطبقات الوسطى (الحديد، النحاس، الفحم)
+	if roll < 0.15 and voxel_types.has(\"copper\"):
+		return voxel_types[\"copper\"]
+	elif roll < 0.30 and voxel_types.has(\"iron\"):
+		return voxel_types[\"iron\"]
+	elif roll < 0.45 and voxel_types.has(\"coal\"):
+		return voxel_types[\"coal\"]
+
+	# 3. الصخر الخارجي الأساسي للجبل
+	return default_rock
+"
+
+[node name="MainLevel" type="Node3D" unique_id=1336987136]
+script = ExtResource("1_qd7ug")
+
+[node name="Gameplay" type="Node3D" parent="." unique_id=96017403]
+script = SubResource("GDScript_evf6v")
+
+[node name="SpawnPoint" type="Node3D" parent="Gameplay" unique_id=587454570]
+
+[node name="VoxelManager" type="Node3D" parent="Gameplay" unique_id=1394038139]
+script = ExtResource("12_1x1s3")
+metadata/_custom_type_script = "uid://bcwca5yjce4b1"
+
+[node name="WorldGenerator" type="Node3D" parent="Gameplay" unique_id=1359650808 node_paths=PackedStringArray("voxel_manager")]
+script = SubResource("GDScript_hfayo")
+voxel_manager = NodePath("../VoxelManager")
+
+[node name="QuestManager" type="Node3D" parent="Gameplay" unique_id=651163594]
+script = ExtResource("36_nd63h")
+
+[node name="UI" type="Control" parent="." unique_id=442380963]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HUD" type="Control" parent="UI" unique_id=818862713]
+anchors_preset = 0
+script = ExtResource("15_7j3l0")
+
+[node name="InfoLabel" type="Label" parent="UI/HUD" unique_id=1311460923]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 3.3660002
+anchor_bottom = 2.9050002
+offset_left = -442.0
+offset_top = -195.0
+offset_right = -536.64
+offset_bottom = -288.2
+
+[node name="Crosshair" type="Label" parent="UI/HUD" unique_id=1150437829]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 4.5600004
+anchor_bottom = 4.9110003
+offset_left = -20.0
+offset_top = -18.0
+offset_right = -162.40002
+offset_bottom = -179.44
+theme_override_font_sizes/font_size = 25
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartMenuCanvas" parent="UI" unique_id=1784102337 instance=ExtResource("menu_scene")]
+[node name="Player" parent="." unique_id=1796092493 instance=ExtResource("12_qb1ua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.12846, 0.99999905, 10.094658)
+palm_scene = null
+fall_tree_scene = null
+oak_tree_scene = null
+palm_desert_scene = null
+fence_scene = null
+campfire_scene = null
+
+[node name="EnvironmentBaker" type="Node3D" parent="." unique_id=103340283]
+script = ExtResource("38_jqnh3")
+main_chains_count = 33
+points_per_chain = 17
+center_clear_radius = 35.0
+edge_margin = 20.0
+physics_activation_radius = 10.0

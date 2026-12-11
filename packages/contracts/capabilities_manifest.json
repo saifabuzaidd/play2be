@@ -1,0 +1,150 @@
+{
+  "manifest_version": 1,
+  "description": "Canonical production objective modes. Godot loads handler_script via load(); no directory scanning. Backend treats payloads as opaque JSON.",
+  "modes": [
+    {
+      "type": "DISCOVER_SIGN",
+      "handler_id": "discover_sign",
+      "handler_script": "res://scripts/quests/handlers/handler_discover_sign.gd",
+      "display_name_ar": "اكتشف اللافتة",
+      "required_payload_keys": [
+        "sign_id|sequence_list"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "HARVEST",
+      "handler_id": "harvest",
+      "handler_script": "res://scripts/quests/handlers/handler_harvest.gd",
+      "display_name_ar": "اجمع الموارد",
+      "required_payload_keys": [
+        "target_id"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "CRAFT_COMBINE",
+      "handler_id": "craft_combine",
+      "handler_script": "res://scripts/quests/handlers/handler_craft_combine.gd",
+      "display_name_ar": "اصنع وادمج",
+      "required_payload_keys": [
+        "output_entity_id",
+        "craft_station_prop"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "PROXIMITY_SETTLE",
+      "handler_id": "proximity_settle",
+      "handler_script": "res://scripts/quests/handlers/handler_proximity_settle.gd",
+      "display_name_ar": "استقر بالقرب",
+      "required_payload_keys": [
+        "proximity_rules"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "ROUTE_BUILD",
+      "handler_id": "route_build",
+      "handler_script": "res://scripts/quests/handlers/handler_route_build.gd",
+      "display_name_ar": "ابنِ طريقاً",
+      "required_payload_keys": [
+        "unit_id",
+        "max_allowed_units"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "PLACE_BIOME",
+      "handler_id": "place_biome",
+      "handler_script": "res://scripts/quests/handlers/handler_place_biome.gd",
+      "display_name_ar": "ازرع البيئة",
+      "required_payload_keys": [
+        "target_prop",
+        "surface_voxel_required"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "VOXEL_DIG",
+      "handler_id": "voxel_dig",
+      "handler_script": "res://scripts/quests/handlers/handler_voxel_dig.gd",
+      "display_name_ar": "احفر الأرض",
+      "required_payload_keys": [
+        "target_voxel_id"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "RATIO_BALANCE",
+      "handler_id": "ratio_balance",
+      "handler_script": "res://scripts/quests/handlers/handler_ratio_balance.gd",
+      "display_name_ar": "وازن النسب",
+      "required_payload_keys": [
+        "target_inventory_ratios"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "PLACE_VOXEL",
+      "handler_id": "place_voxel",
+      "handler_script": "res://scripts/quests/handlers/handler_place_voxel.gd",
+      "display_name_ar": "ضع المكعبات",
+      "required_payload_keys": [
+        "target_id|target_voxel_id"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "GEOMETRY_BUILD",
+      "handler_id": "geometry_build",
+      "handler_script": "res://scripts/quests/handlers/handler_geometry_build.gd",
+      "display_name_ar": "ابنِ شكلاً هندسياً",
+      "required_payload_keys": [
+        "required_items"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "SORT_CLASSIFY",
+      "handler_id": "sort_classify",
+      "handler_script": "res://scripts/quests/handlers/handler_sort_classify.gd",
+      "display_name_ar": "صنّف الأشياء",
+      "required_payload_keys": [
+        "zones"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "SEQUENCE_ORDER",
+      "handler_id": "sequence_order",
+      "handler_script": "res://scripts/quests/handlers/handler_sequence_order.gd",
+      "display_name_ar": "رتّب الخطوات",
+      "required_payload_keys": [
+        "sequence"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "FLOW_CONNECT",
+      "handler_id": "flow_connect",
+      "handler_script": "res://scripts/quests/handlers/handler_flow_connect.gd",
+      "display_name_ar": "صل المصدر بالهدف",
+      "required_payload_keys": [
+        "source_entity",
+        "target_entity"
+      ],
+      "status": "production"
+    },
+    {
+      "type": "MEASURE_BALANCE",
+      "handler_id": "measure_balance",
+      "handler_script": "res://scripts/quests/handlers/handler_measure_balance.gd",
+      "display_name_ar": "قِس واتزن",
+      "required_payload_keys": [
+        "zones"
+      ],
+      "status": "production"
+    }
+  ]
+}

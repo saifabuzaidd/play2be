@@ -1,0 +1,207 @@
+{
+  "quest_id": "seed_g7_sci_geology_dig",
+  "title": "جيولوجيا الحفر",
+  "description": "فريق الجيولوجيا محتاج عينات من تحت الأرض. احفر وجمّع وصنّف وصنع.",
+  "category": "MATERIAL_SCIENCE",
+  "meta": {
+    "title": "جيولوجيا الحفر",
+    "category": "MATERIAL_SCIENCE",
+    "complexity_level": "HARD",
+    "core_concept": "طبقات الأرض بتتميز بالخواص وبنستخرج منها الخامات.",
+    "icon_id": "icon_default",
+    "grade_id": "g7",
+    "subject_id": "sci",
+    "grade_name_ar": "الصف الأول الإعدادي"
+  },
+  "skill_rewards": {
+    "engineering": 9,
+    "logic": 7,
+    "creativity": 3,
+    "mathematics": 4,
+    "planning": 6
+  },
+  "prerequisites": {
+    "required_quest_ids": [],
+    "required_tool_id": null,
+    "min_player_level": 1
+  },
+  "environment_setup": {
+    "landmark_id": "obelisk_main",
+    "spawns": [
+      {
+        "entity_type": "PROP",
+        "entity_id": "sign",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 0
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "campfire_bricks",
+        "grid_position": {
+          "x": 3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "pot_large",
+        "grid_position": {
+          "x": -3,
+          "y": 0.0,
+          "z": 1
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "PROP",
+        "entity_id": "rock_largea",
+        "grid_position": {
+          "x": 0,
+          "y": 0.0,
+          "z": 3
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "copper",
+        "grid_position": {
+          "x": 2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "iron",
+        "grid_position": {
+          "x": -2,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      },
+      {
+        "entity_type": "VOXEL",
+        "entity_id": "coal",
+        "grid_position": {
+          "x": 0,
+          "y": -1,
+          "z": -2
+        },
+        "rotation_y": 0
+      }
+    ],
+    "initial_inventory": [],
+    "clear_area": {
+      "radius": 8
+    }
+  },
+  "constraints": {
+    "time_limit_sec": 1800,
+    "allowed_zones": [
+      "obelisk_main"
+    ],
+    "forbidden_items": [
+      "gold"
+    ]
+  },
+  "pedagogical_feedback": {
+    "concept_tested": "طبقات الأرض بتتميز بالخواص وبنستخرج منها الخامات.",
+    "global_success_message": "ممتاز! ربطت الحفر بالخواص والتصنيف.",
+    "misconceptions_map": {
+      "gold": "الدهب موجود بس ده مش معناه إنه الأهم، كل خامة ليها استخدام."
+    }
+  },
+  "hints": [
+    {
+      "trigger_time_sec": 30,
+      "text": "الحفر بيبدأ من فوق لتحت."
+    },
+    {
+      "trigger_time_sec": 90,
+      "text": "الفحم لافلز."
+    }
+  ],
+  "objectives": [
+    {
+      "type": "VOXEL_DIG",
+      "title": "احفر الحديد",
+      "description": "استخرج حجم محدد.",
+      "payload": {
+        "target_voxel_id": "iron",
+        "expected_volume": 3,
+        "min_depth_y": -1.5
+      },
+      "id": "step_1_voxel_dig"
+    },
+    {
+      "type": "HARVEST",
+      "title": "اجمع النحاس",
+      "description": "هات 3.",
+      "payload": {
+        "target_id": "copper",
+        "required_count": 3
+      },
+      "id": "step_2_harvest"
+    },
+    {
+      "type": "SORT_CLASSIFY",
+      "title": "صنّف",
+      "description": "وزّع.",
+      "payload": {
+        "zones": [
+          {
+            "zone_id": "z_met",
+            "label": "فلزات",
+            "anchor_entity": "pot_large",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "accepts": [
+              "copper",
+              "iron"
+            ],
+            "required_count": 2
+          },
+          {
+            "zone_id": "z_non",
+            "label": "لافلزات",
+            "anchor_entity": "rock_largea",
+            "anchor_index": 0,
+            "radius": 2.5,
+            "accepts": [
+              "coal"
+            ],
+            "required_count": 1
+          }
+        ]
+      },
+      "id": "step_3_sort_classify"
+    },
+    {
+      "type": "CRAFT_COMBINE",
+      "title": "اصنع",
+      "description": "استخدم الموقد.",
+      "payload": {
+        "output_entity_id": "stone_largea",
+        "craft_station_prop": "campfire_bricks",
+        "required_count": 1
+      },
+      "id": "step_4_craft_combine"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "gold",
+      "item_id": "gold",
+      "amount": 25
+    }
+  ]
+}

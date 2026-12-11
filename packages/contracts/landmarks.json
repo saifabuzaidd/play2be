@@ -1,0 +1,19 @@
+{
+  "landmarks": {
+    "pyramid_main": { "name": "منطقة نشاط الهرم", "pos": [50.0, 17.5, -5.25], "size": [8.0, 4.0, 8.0], "environment_type": "DESERT_ANCIENT" },
+    "obelisk_main": { "name": "منطقة نشاط المسلة", "pos": [232.0, 17.5, -16.0], "size": [3.0, 4.0, 3.0], "environment_type": "HIGH_ALTITUDE_TIGHT" },
+    "tent_spawn": { "name": "منطقة الخيمة وبداية اللعب", "pos": [150.0, 0.0, -4.5], "size": [5.0, 3.0, 5.0], "environment_type": "STARTING_CAMP" },
+    "river_zone_1": { "name": "منطقة النهر 1", "pos": [-21.5, 0.0, 120.0], "size": [4.0, 3.0, 4.0], "environment_type": "RIVERBANK" },
+    "river_zone_2": { "name": "منطقة النهر 2", "pos": [-137.0, 0.0, 60.0], "size": [4.0, 3.0, 4.0], "environment_type": "RIVERBANK" },
+    "river_zone_3": { "name": "منطقة النهر 3", "pos": [-151.0, 0.0, -38.0], "size": [4.0, 3.0, 4.0], "environment_type": "RIVERBANK" },
+    "desert_zone_1": { "name": "منطقة الصحراء 1", "pos": [-171.0, 0.0, 1.5], "size": [4.0, 3.0, 4.0], "environment_type": "DESERT" },
+    "desert_zone_2": { "name": "منطقة الصحراء 2", "pos": [1.3, -1.0, -150.0], "size": [4.0, 3.0, 4.0], "environment_type": "DESERT_LOW" },
+    "dry_island": { "name": "منطقة جزيرة جافة النهر", "pos": [180.0, -1.0, -114.0], "size": [5.0, 3.0, 5.0], "requires_bridge": true, "environment_type": "ISLAND_DRY" },
+    "fertile_island_1": { "name": "منطقة جزيرة نابتة 1", "pos": [132.0, -1.0, 148.0], "size": [8.0, 4.0, 8.0], "requires_bridge": true, "environment_type": "ISLAND_FERTILE" },
+    "fertile_island_2": { "name": "منطقة جزيرة نابتة 2", "pos": [-99.0, -0.5, 180.0], "size": [8.0, 4.0, 8.0], "requires_bridge": true, "environment_type": "ISLAND_FERTILE" },
+    "fertile_island_3": { "name": "منطقة جزيرة نابتة 3", "pos": [-190.0, -1.0, 130.0], "size": [8.0, 4.0, 8.0], "requires_bridge": false, "environment_type": "ISLAND_FERTILE" },
+    "ratio_test_zone": { "name": "منطقة التجارب", "pos": [158.0, 0.0, 6.0], "size": [6.0, 3.0, 6.0], "environment_type": "TEST" }
+  },
+  "default_landmark_id": "tent_spawn",
+  "offset_bounds": { "min": -10.0, "max": 10.0, "primary_target_min": -4.0, "primary_target_max": 4.0 }
+}

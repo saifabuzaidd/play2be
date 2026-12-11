@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="VoxelType" format=3 uid="uid://boo4it13tryln"]
+
+[ext_resource type="Script" uid="uid://6usuk1imao2g" path="res://scripts/core/voxel_type.gd" id="1_qw0pu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c73n4"]
+albedo_color = Color(1, 0.84313726, 0, 1)
+metallic = 0.9
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_ofmsk"]
+material = SubResource("StandardMaterial3D_c73n4")
+
+[resource]
+script = ExtResource("1_qw0pu")
+id = "gold"
+display_name = "خام الذهب الملكي"
+item_drop_id = "gold_ore_item"
+mesh = SubResource("BoxMesh_ofmsk")
+hardness = 3
