@@ -237,6 +237,12 @@ To report a security issue, contact the repository owner privately. Do not publi
 
 The latest recorded temporary-server journey covered all five roles and completed with **30 Godot checks passed and 0 failed**. Browser CDP verification remains environment-dependent. The Windows client is not included as an exported release binary in this repository.
 
+## Team
+
+- [Youanes Maher Tadros Attia](https://github.com/YouanesAttia) — Team member
+- [Norhan-Elgamel](https://github.com/Norhan-Elgamel) — Team member
+- [mohamed-osama12680](https://github.com/mohamed-osama12680) — Team member
+
 ## License
 
 The source is published for project review, demonstration, and continued development. Commercial use, redistribution, and licensing terms are controlled by the project owner. Contact the repository owner before using Play2Be in a commercial product.
