@@ -59,8 +59,8 @@ outputs/                  Handoff and verification documentation
 Clone the repository and create a local environment file from the safe template:
 
 ```powershell
-git clone https://github.com/saifabuzaidd/play2be-education-platform.git
-cd play2be-education-platform
+git clone https://github.com/saifabuzaidd/play2be.git
+cd play2be
 Copy-Item .env.example .env
 ```
 
@@ -145,4 +145,4 @@ Report security issues privately to the repository owner rather than opening a p
 
 ## Project status
 
-This repository is a working updated platform build. The automated multi-role temporary-server journey verifies Super-Admin, Principal, Teacher, Student, and Guardian flows. The authenticated Godot gameplay run completed with 30 passed and 0 failed in the latest recorded checkpoint. Browser CDP verification remains environment-dependent and is reported separately in `PROJECT_MEMORY.md`.
+This repository is a working updated platform build. The automated multi-role temporary-server journey verifies Super-Admin, Principal, Teacher, Student, and Guardian flows. The authenticated Godot gameplay run completed with 30 passed and 0 failed in the latest recorded checkpoint. Browser CDP verification remains environment-dependent.
