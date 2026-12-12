@@ -9,7 +9,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12+-3776ab?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Owner%20controlled-lightgrey)](#license)
 
-[View the repository](https://github.com/saifabuzaidd/play2be) · [Report a security issue](mailto:saifabuzaidd@gmail.com)
+[View the repository](https://github.com/saifabuzaidd/play2be) · 
 
 </div>
 
